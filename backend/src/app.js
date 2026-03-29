@@ -12,6 +12,9 @@ require('./config/passport');
 
 const app = express();
 
+// Trust reverse proxy for rate limiters (Render/Vercel)
+app.set('trust proxy', 1);
+
 // ─── Security & Parsing ───────────────────────────
 app.use(helmet());
 app.use(cors({
