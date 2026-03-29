@@ -1,0 +1,72 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        nature: {
+          50: '#f4f7f4',
+          100: '#e5eee6',
+          200: '#cbdad0',
+          300: '#a3bea9',
+          400: '#75997e',
+          500: '#547b5f',
+          600: '#40604a',
+          700: '#344e3d',
+          800: '#2c3f32',
+          900: '#25342a',
+        },
+        earth: {
+          50: '#f9f6f0',
+          100: '#eee8dc',
+          200: '#ded0b8',
+          300: '#cbb08e',
+          400: '#b89269',
+          500: '#a8794d',
+          600: '#996241',
+          700: '#804d36',
+          800: '#68402f',
+          900: '#543628',
+        },
+        glass: {
+          light: 'rgba(255, 255, 255, 0.1)',
+          DEFAULT: 'rgba(255, 255, 255, 0.2)',
+          dark: 'rgba(0, 0, 0, 0.2)',
+          border: 'rgba(255, 255, 255, 0.15)',
+        }
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
+      },
+      backgroundImage: {
+        'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0))',
+        'forest-mist': 'linear-gradient(to bottom, #f4f7f4, #e5eee6)',
+      },
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'fade-in': 'fadeIn 1s ease-out forwards',
+        'slide-up': 'slideUp 0.8s ease-out forwards',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        }
+      }
+    },
+  },
+  plugins: [],
+}

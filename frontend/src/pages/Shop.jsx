@@ -1,0 +1,148 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Search, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import ProductCard from '../components/common/ProductCard';
+import AnimatedList from '../components/ui/AnimatedList';
+
+// Placeholder data - replace with API fetch later
+const mockProducts = [
+  {
+    _id: '1',
+    title: "Handwoven Cotton Saree",
+    price: 1500,
+    images: ["https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=800"],
+    category: "Clothing",
+    maker: { name: "Sunita" }
+  },
+  {
+    _id: '2',
+    title: "Organic Honey 500g",
+    price: 450,
+    images: ["https://images.unsplash.com/photo-1587049352847-4d4b12b14185?q=80&w=800"],
+    category: "Food",
+    maker: { name: "Raju" }
+  },
+  {
+    _id: '3',
+    title: "Handcrafted Bamboo Basket",
+    price: 850,
+    images: ["https://images.unsplash.com/photo-1599813580459-3fb76f18dd1b?q=80&w=800"],
+    category: "Home",
+    maker: { name: "Ramesh" }
+  },
+  {
+    _id: '4',
+    title: "Eco-Friendly Tote Bag",
+    price: 350,
+    images: ["https://images.unsplash.com/photo-1597404294360-feeeda0aa431?q=80&w=800"],
+    category: "Accessories",
+    maker: { name: "Kasturi" }
+  },
+  {
+    _id: '5',
+    title: "Wooden Desk Organizer",
+    price: 1200,
+    images: ["https://images.unsplash.com/photo-1585806287413-43169e54a8e2?q=80&w=800"],
+    category: "Home",
+    maker: { name: "Vijay" }
+  },
+  {
+    _id: '6',
+    title: "Organic Turmeric Powder",
+    price: 200,
+    images: ["https://images.unsplash.com/photo-1615486171448-4cbab1bf1dc3?q=80&w=800"],
+    category: "Food",
+    maker: { name: "Farm Team" }
+  }
+];
+
+const categories = ["All", "Clothing", "Food", "Home", "Accessories"];
+
+const Shop = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProducts = mockProducts.filter(p => {
+    const matchCategory = activeCategory === "All" || p.category === activeCategory;
+    const matchSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCategory && matchSearch;
+  });
+
+  return (
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50">
+      
+      {/* Header Banner */}
+      <div className="bg-nature-900 text-white py-16 px-4 relative overflow-hidden mb-12">
+        <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1469504512102-900f29606341?q=80&w=2000')] bg-cover bg-center"></div>
+        <div className="max-w-7xl mx-auto relative z-10 text-center">
+          <h1 className="font-serif font-bold text-4xl md:text-6xl mb-4 tracking-tight">Artisan Shop</h1>
+          <p className="text-xl text-earth-200 max-w-2xl mx-auto">
+            Every piece tells a story of an unbroken spirit. Shop our premium, handcrafted, and organic goods.
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Filters and Search */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 glass-panel p-4 md:px-8 md:py-6">
+          
+          <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-6 py-2 rounded-full whitespace-nowrap transition-all font-medium ${
+                  activeCategory === cat 
+                    ? 'bg-nature-600 text-white shadow-md transform -translate-y-0.5' 
+                    : 'bg-white text-earth-600 hover:bg-nature-50 border border-transparent'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex w-full md:w-auto gap-4">
+            <div className="relative w-full md:w-64">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400" />
+              <input 
+                type="text" 
+                placeholder="Search products..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-earth-200 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
+              />
+            </div>
+            <button className="p-3 bg-white rounded-full border border-earth-200 text-earth-600 hover:bg-earth-100 transition-colors flex items-center justify-center flex-shrink-0">
+              <SlidersHorizontal className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        {filteredProducts.length > 0 ? (
+          <AnimatedList 
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            items={filteredProducts}
+            renderItem={(product) => <ProductCard product={product} />}
+          />
+        ) : (
+          <div className="text-center py-20 bg-white rounded-3xl glass-panel">
+            <h3 className="text-2xl font-serif text-earth-800 mb-2">No products found</h3>
+            <p className="text-earth-500">Try adjusting your filters or search query.</p>
+            <button 
+              onClick={() => { setActiveCategory("All"); setSearchQuery(""); }}
+              className="mt-6 btn-outline"
+            >
+              Clear Filters
+            </button>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+};
+
+export default Shop;
