@@ -35,7 +35,7 @@ const FeaturedProducts = () => {
   ];
 
   return (
-    <section className="py-24 bg-earth-50 relative overflow-hidden">
+    <section className="py-24 bg-earth-50 relative overflow-hidden products-section">
       <div className="absolute top-0 right-0 w-64 h-64 bg-nature-200 rounded-full blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -47,7 +47,7 @@ const FeaturedProducts = () => {
             </p>
           </AnimatedContent>
           <AnimatedContent direction="right" delay={0.2} className="mt-6 md:mt-0">
-            <Link to="/shop" className="btn-outline">
+            <Link to="/shop" className="btn-outline view-all-btn">
               View All Products
             </Link>
           </AnimatedContent>

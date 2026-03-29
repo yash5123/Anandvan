@@ -313,3 +313,134 @@
 .dark [style*="background-color: #fff"] {
   background-color: var(--bg-secondary) !important;
 }
+
+/* --- DARK MODE VISIBILITY FIXES (Prompt 2) --- */
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  color: #A8B8A4;
+  background-color: #060D08;
+}
+
+/* Fix 1 — "Since 2010" Badge */
+.dark .since-badge,
+.dark .overlay-card {
+  background: rgba(6, 13, 8, 0.82) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(201, 147, 47, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.dark .since-badge h3,
+.dark .since-badge .year,
+.dark .since-badge strong,
+.dark .since-badge p.font-bold {
+  color: #C9932F !important;
+  text-shadow: 0 0 20px rgba(201, 147, 47, 0.3);
+}
+
+.dark .since-badge p,
+.dark .since-badge span {
+  color: #A8B8A4 !important;
+}
+
+/* Fix 2 — "Featured Creations" Section */
+.dark .products-section {
+  background-color: #0C1810 !important;
+  background-image: none !important;
+}
+
+.dark .products-section h2,
+.dark .products-section h1 {
+  color: #EEE8DC !important;
+}
+
+.dark .products-section p {
+  color: #A8B8A4 !important;
+}
+
+.dark .view-all-btn {
+  color: #4DD9D0 !important;
+  border-color: #4DD9D0 !important;
+  background: transparent !important;
+}
+
+.dark .view-all-btn:hover {
+  background: rgba(77, 217, 208, 0.1) !important;
+}
+
+/* Fix 3 — Vision / About Section Text */
+.dark .vision-section,
+.dark .about-section {
+  background-color: #0C1810 !important;
+}
+
+.dark .vision-section p {
+  color: #A8B8A4 !important;
+}
+
+.dark .vision-section blockquote {
+  color: #C9B99A !important;
+  border-left-color: #C9932F !important;
+  font-style: italic;
+}
+
+.dark .vision-section .label,
+.dark .section-eyebrow,
+.dark .eyebrow-label {
+  color: #4DD9D0 !important;
+}
+
+/* Fix 4 — Nuclear Option (Catch-All) */
+.dark p,
+.dark span,
+.dark li,
+.dark td {
+  color: var(--text-secondary, #A8B8A4);
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4 {
+  color: var(--text-primary, #EEE8DC);
+}
+
+.dark [style*="color: #2C"],
+.dark [style*="color: #1B"],
+.dark [style*="color: #3B"],
+.dark [style*="color: rgb(44"],
+.dark [style*="color: rgb(27"] {
+  color: #A8B8A4 !important;
+}
+
+.dark .text-earth-900,
+.dark .text-earth-800,
+.dark .text-earth-700,
+.dark .text-nature-900,
+.dark .text-nature-800,
+.dark .text-nature-700 {
+  color: #A8B8A4 !important;
+}
+
+.dark h1.text-earth-900,
+.dark h2.text-earth-900,
+.dark h3.text-earth-800,
+.dark h2.text-earth-800,
+.dark .font-bold.text-earth-800,
+.dark .font-bold.text-earth-900 {
+  color: #EEE8DC !important;
+}
+
+/* Fix 5 — The Beige/Cream Section Background */
+.dark .bg-earth-50,
+.dark .bg-earth-100,
+.dark .bg-nature-50,
+.dark .bg-white {
+  background-color: #0C1810 !important;
+  background-image: none !important;
+}
