@@ -83,7 +83,7 @@ const optionalAuth = async (req, res, next) => {
  */
 const generateToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+    expiresIn: '7d',
   });
 };
 
