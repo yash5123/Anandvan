@@ -29,11 +29,11 @@ const StatCounter = ({ endValue, label, suffix = "" }) => {
   }, [isInView, endValue]);
 
   return (
-    <div ref={ref} className="text-center p-6 rounded-2xl glass-panel bg-white/10 border-white/20">
-      <h3 className="text-5xl font-serif font-bold text-white mb-2 tracking-tight">
+    <div ref={ref} className="text-center p-6 rounded-2xl glass-panel bg-white/10 border-white/20 stat-card">
+      <h3 className="text-5xl font-serif font-bold text-white mb-2 tracking-tight stat-number">
         {value}{suffix}
       </h3>
-      <p className="text-earth-100 font-medium uppercase tracking-widest text-sm">{label}</p>
+      <p className="text-earth-100 font-medium uppercase tracking-widest text-sm stat-label">{label}</p>
     </div>
   );
 };

@@ -6,7 +6,7 @@ import BorderGlow from '../ui/BorderGlow';
 
 const ResidentSpotlight = () => {
   return (
-    <section className="py-24 bg-earth-100 relative overflow-hidden">
+    <section className="py-24 bg-earth-100 relative overflow-hidden artisan-spotlight-section">
       <div className="absolute -left-32 -top-32 w-96 h-96 bg-white/40 rounded-full blur-3xl" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -14,7 +14,7 @@ const ResidentSpotlight = () => {
           
           <div className="w-full lg:w-1/2 relative">
             <AnimatedContent direction="left">
-              <BorderGlow className="aspect-[3/4] lg:aspect-square overflow-hidden rounded-[2rem]">
+              <BorderGlow className="aspect-[3/4] lg:aspect-square overflow-hidden rounded-[2rem] artisan-image-wrapper">
                 <img 
                   src="https://images.unsplash.com/photo-1549488344-c6a655761a29?q=80&w=1000&auto=format&fit=crop" 
                   alt="AnandVan Artisan"
@@ -38,7 +38,7 @@ const ResidentSpotlight = () => {
 
           <div className="w-full lg:w-1/2">
             <AnimatedContent direction="right">
-              <span className="text-sm font-semibold tracking-wider text-nature-600 uppercase mb-4 block">
+              <span className="text-sm font-semibold tracking-wider text-nature-600 uppercase mb-4 block section-label">
                 Artisan Spotlight
               </span>
               <h2 className="heading-section mb-8">

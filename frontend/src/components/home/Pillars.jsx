@@ -24,7 +24,7 @@ const Pillars = () => {
   ];
 
   return (
-    <section className="py-24 bg-white relative">
+    <section className="py-24 bg-white relative values-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <AnimatedContent direction="up" className="text-center mb-16">
@@ -43,8 +43,8 @@ const Pillars = () => {
               className="h-full"
             >
               <BorderGlow className="h-full">
-                <div className="p-8 h-full flex flex-col items-start bg-earth-50/50">
-                  <div className="p-3 rounded-xl bg-nature-100 mb-6">
+                <div className="p-8 h-full flex flex-col items-start bg-earth-50/50 value-card">
+                  <div className="p-3 rounded-xl bg-nature-100 mb-6 icon-wrapper">
                     {pillar.icon}
                   </div>
                   <h3 className="text-2xl font-serif font-semibold text-earth-800 mb-4">
