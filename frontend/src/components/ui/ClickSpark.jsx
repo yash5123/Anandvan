@@ -1,64 +1,125 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef, useEffect, useCallback } from 'react';
 
-/**
- * ClickSpark adds a small burst of particles when the user clicks anywhere on the screen.
- * Adds a magical, tactile feel to the interface.
- */
-const ClickSpark = () => {
-  const [sparks, setSparks] = useState([]);
+const ClickSpark = ({
+  sparkColor = '#fff',
+  sparkSize = 10,
+  sparkRadius = 15,
+  sparkCount = 8,
+  duration = 400,
+  easing = 'ease-out',
+  extraScale = 1.0,
+}) => {
+  const canvasRef = useRef(null);
+  const sparksRef = useRef([]);
+  const startTimeRef = useRef(null);
 
   useEffect(() => {
-    const handleClick = (e) => {
-      const newSpark = {
-        id: Date.now(),
-        x: e.clientX,
-        y: e.clientY,
-      };
-      setSparks(prev => [...prev, newSpark]);
-      
-      // Cleanup the spark after animation finishes
-      setTimeout(() => {
-        setSparks(prev => prev.filter(spark => spark.id !== newSpark.id));
-      }, 1000);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const parent = canvas.parentElement;
+    if (!parent) return;
+
+    let resizeTimeout;
+
+    const resizeCanvas = () => {
+      const { width, height } = parent.getBoundingClientRect();
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
     };
 
-    window.addEventListener('click', handleClick);
-    return () => window.removeEventListener('click', handleClick);
+    resizeCanvas();
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(resizeCanvas, 100);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+  const easeFunction = easing === 'ease-out' ? easeOutQuart : (x) => x;
+
+  const animate = useCallback((timestamp) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    if (!startTimeRef.current) startTimeRef.current = timestamp;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let activeSparks = false;
+
+    sparksRef.current = sparksRef.current.map((sparkGroup) => {
+      const elapsed = timestamp - sparkGroup.startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress = easeFunction(progress);
+
+      if (progress < 1) {
+        activeSparks = true;
+        const currentRadius = sparkRadius + (sparkRadius * 2 * easedProgress) * extraScale;
+        const currentSize = sparkSize * (1 - easedProgress);
+
+        sparkGroup.particles.forEach((particle) => {
+          const x = sparkGroup.x + Math.cos(particle.angle) * currentRadius;
+          const y = sparkGroup.y + Math.sin(particle.angle) * currentRadius;
+
+          ctx.beginPath();
+          ctx.arc(x, y, currentSize, 0, Math.PI * 2);
+          ctx.fillStyle = sparkColor;
+          ctx.fill();
+        });
+      }
+      return { ...sparkGroup, progress };
+    }).filter(group => group.progress < 1);
+
+    if (activeSparks) {
+      requestAnimationFrame(animate);
+    } else {
+      startTimeRef.current = null;
+    }
+  }, [duration, easeFunction, extraScale, sparkColor, sparkRadius, sparkSize]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleClick = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const newParticles = Array.from({ length: sparkCount }).map((_, i) => ({
+        angle: (Math.PI * 2 * i) / sparkCount
+      }));
+
+      sparksRef.current.push({
+        x,
+        y,
+        startTime: performance.now(),
+        particles: newParticles,
+        progress: 0
+      });
+
+      requestAnimationFrame(animate);
+    };
+
+    // Attach to document to catch clicks anywhere.
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [animate, sparkCount]);
+
   return (
-    <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
-      <AnimatePresence>
-        {sparks.map(spark => (
-          <React.Fragment key={spark.id}>
-            {[...Array(6)].map((_, i) => (
-              <motion.div
-                key={`${spark.id}-${i}`}
-                initial={{ 
-                  x: spark.x, 
-                  y: spark.y, 
-                  opacity: 1, 
-                  scale: 0 
-                }}
-                animate={{ 
-                  x: spark.x + (Math.cos((i * 60) * (Math.PI / 180)) * 40), 
-                  y: spark.y + (Math.sin((i * 60) * (Math.PI / 180)) * 40), 
-                  opacity: 0, 
-                  scale: Math.random() * 0.5 + 0.5 
-                }}
-                exit={{ opacity: 0 }}
-                transition={{ 
-                  duration: 0.6, 
-                  ease: "easeOut" 
-                }}
-                className="absolute w-2 h-2 rounded-full bg-nature-400"
-              />
-            ))}
-          </React.Fragment>
-        ))}
-      </AnimatePresence>
-    </div>
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-[9999]"
+      style={{ width: '100vw', height: '100vh' }}
+    />
   );
 };
 

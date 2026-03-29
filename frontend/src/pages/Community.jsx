@@ -23,25 +23,25 @@ const galleryImages = [
 
 const ResidentCard = ({ resident }) => {
   return (
-    <div className="group relative bg-white/60 backdrop-blur-md rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-white/40">
+    <div className="group relative bg-white/60 dark:bg-nature-900/40 backdrop-blur-md rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-white/40 dark:border-nature-700/30">
       <div className="aspect-square overflow-hidden relative">
         <img 
           src={resident.img} 
           alt={resident.name}
           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
-          <p className="text-white text-sm font-medium leading-relaxed transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+        <div className="absolute inset-0 bg-gradient-to-t from-earth-900/80 dark:from-nature-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+          <p className="text-white dark:text-nature-50 text-sm font-medium leading-relaxed transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             {resident.story}
           </p>
         </div>
       </div>
-      <div className="p-6">
-        <h3 className="font-serif text-xl font-bold text-earth-900 mb-1">{resident.name}</h3>
-        <p className="text-sm font-semibold text-nature-600 mb-3 flex items-center gap-1">
+      <div className="p-6 transition-colors duration-300">
+        <h3 className="font-serif text-xl font-bold text-earth-900 dark:text-nature-50 mb-1">{resident.name}</h3>
+        <p className="text-sm font-semibold text-nature-600 dark:text-nature-400 mb-3 flex items-center gap-1">
           <Award className="w-4 h-4" /> {resident.role}
         </p>
-        <p className="text-xs text-earth-500 flex items-center gap-1">
+        <p className="text-xs text-earth-500 dark:text-nature-400/80 flex items-center gap-1">
           <MapPin className="w-3 h-3" /> {resident.location}
         </p>
       </div>
@@ -59,13 +59,13 @@ const Community = () => {
   );
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-earth-50">
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedContent direction="up">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 mb-6">Our Family</h1>
-          <p className="text-xl text-earth-600 leading-relaxed">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Our Family</h1>
+          <p className="text-xl text-earth-600 dark:text-nature-200 leading-relaxed transition-colors duration-300">
             Meet the resilient hearts uniting under the AnandVan canopy. 
             Every face is a story of triumph, every skill a testament to human potential.
           </p>
@@ -74,13 +74,13 @@ const Community = () => {
 
       {/* Tabs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-center">
-        <div className="bg-earth-200/50 p-1 rounded-full inline-flex">
+        <div className="bg-earth-200/50 dark:bg-nature-800/50 p-1 rounded-full inline-flex transition-colors duration-300">
           <button 
             onClick={() => setActiveTab('directory')}
             className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${
               activeTab === 'directory' 
-                ? 'bg-white text-nature-700 shadow-md transform scale-105' 
-                : 'text-earth-600 hover:text-earth-900'
+                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105' 
+                : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
             }`}
           >
             Resident Directory
@@ -89,8 +89,8 @@ const Community = () => {
             onClick={() => setActiveTab('gallery')}
             className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${
               activeTab === 'gallery' 
-                ? 'bg-white text-nature-700 shadow-md transform scale-105' 
-                : 'text-earth-600 hover:text-earth-900'
+                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105' 
+                : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
             }`}
           >
             Photo Gallery
@@ -112,13 +112,13 @@ const Community = () => {
             >
               <div className="flex justify-center mb-10">
                 <div className="relative w-full max-w-md">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400 dark:text-nature-500" />
                   <input 
                     type="text" 
                     placeholder="Search by name or role..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-earth-200 focus:outline-none focus:border-nature-500 shadow-sm transition-all font-medium"
+                    className="w-full pl-12 pr-4 py-3 rounded-full bg-white dark:bg-nature-800 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-500 shadow-sm transition-all font-medium"
                   />
                 </div>
               </div>
@@ -130,7 +130,7 @@ const Community = () => {
                   renderItem={(resident) => <ResidentCard resident={resident} />}
                 />
               ) : (
-                <div className="text-center py-20 text-earth-500">
+                <div className="text-center py-20 text-earth-500 dark:text-nature-400">
                   No residents found matching your search.
                 </div>
               )}

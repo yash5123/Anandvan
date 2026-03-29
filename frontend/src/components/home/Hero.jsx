@@ -6,7 +6,7 @@ import WeatherWidget from '../common/WeatherWidget';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 transition-colors duration-300">
       <LightRays />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 md:mt-0 flex flex-col items-center">
@@ -14,9 +14,9 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="inline-block mb-6 px-6 py-2 rounded-full border border-nature-300 bg-white/30 backdrop-blur-sm shadow-sm"
+          className="inline-block mb-6 px-6 py-2 rounded-full border border-nature-300 dark:border-nature-700/50 bg-white/30 dark:bg-nature-900/40 backdrop-blur-sm shadow-sm transition-colors duration-300"
         >
-          <span className="text-nature-700 font-medium tracking-wider text-sm uppercase">
+          <span className="text-nature-700 dark:text-nature-200 font-medium tracking-wider text-sm uppercase transition-colors duration-300">
             A Community of Resilience
           </span>
         </motion.div>
@@ -28,13 +28,13 @@ const Hero = () => {
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
         >
           Beauty Born from <br className="hidden md:block"/>
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-nature-600 to-earth-500">
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-nature-600 to-earth-500 dark:from-nature-300 dark:to-earth-300">
             Unbroken Spirits
           </span>
         </motion.h1>
 
         <motion.p 
-          className="text-lg md:text-xl text-earth-700 mb-12 max-w-2xl mx-auto leading-relaxed"
+          className="text-lg md:text-xl text-earth-700 dark:text-earth-200 mb-12 max-w-2xl mx-auto leading-relaxed transition-colors duration-300"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
@@ -52,7 +52,7 @@ const Hero = () => {
           <Link to="/shop" className="btn-primary w-full sm:w-auto text-lg px-8 py-4">
             Shop the Collection
           </Link>
-          <Link to="/community" className="btn-outline w-full sm:w-auto text-lg px-8 py-4 bg-white/50 backdrop-blur-sm">
+          <Link to="/community" className="btn-outline w-full sm:w-auto text-lg px-8 py-4 bg-white/50 dark:bg-nature-900/50 backdrop-blur-sm">
             Meet the Artisans
           </Link>
         </motion.div>
@@ -70,7 +70,7 @@ const Hero = () => {
 
       {/* Atmospheric foreground elements */}
       <motion.div 
-        className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-earth-50 to-transparent z-10 pointer-events-none"
+        className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-earth-50 dark:from-nature-900 to-transparent z-10 pointer-events-none transition-colors duration-300"
       />
     </section>
   );

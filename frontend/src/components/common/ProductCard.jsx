@@ -7,11 +7,11 @@ import BorderGlow from '../ui/BorderGlow';
 const ProductCard = ({ product }) => {
   return (
     <BorderGlow className="h-full">
-      <div className="p-4 bg-white/70 h-full flex flex-col relative group">
+      <div className="p-4 bg-white/70 dark:bg-nature-900/70 transition-colors duration-300 h-full flex flex-col relative group">
         
         {/* Category Badge */}
         <div className="absolute top-6 left-6 z-10">
-          <span className="px-3 py-1 bg-white/80 backdrop-blur-md text-nature-800 text-xs font-bold rounded-full shadow-sm">
+          <span className="px-3 py-1 bg-white/80 dark:bg-nature-800/80 backdrop-blur-md text-nature-800 dark:text-nature-100 text-xs font-bold rounded-full shadow-sm transition-colors duration-300">
             {product.category}
           </span>
         </div>
@@ -36,15 +36,15 @@ const ProductCard = ({ product }) => {
         <div className="flex-grow flex flex-col justify-between">
           <div>
             <Link to={`/shop/${product._id}`}>
-              <h3 className="font-serif font-bold text-lg text-earth-900 group-hover:text-nature-600 transition-colors">
+              <h3 className="font-serif font-bold text-lg text-earth-900 dark:text-nature-50 group-hover:text-nature-600 dark:group-hover:text-nature-400 transition-colors">
                 {product.title}
               </h3>
             </Link>
-            <p className="text-sm text-earth-600 font-medium mt-1">
+            <p className="text-sm text-earth-600 dark:text-nature-400 font-medium mt-1 transition-colors duration-300">
               By {product.maker?.name || 'AnandVan Artisan'}
             </p>
           </div>
-          <p className="font-bold text-xl text-nature-800 mt-4">₹{product.price}</p>
+          <p className="font-bold text-xl text-nature-800 dark:text-nature-200 mt-4 transition-colors duration-300">₹{product.price}</p>
         </div>
       </div>
     </BorderGlow>

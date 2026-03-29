@@ -69,11 +69,11 @@ const Shop = () => {
   });
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-earth-50">
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
       {/* Header Banner */}
-      <div className="bg-nature-900 text-white py-16 px-4 relative overflow-hidden mb-12">
-        <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1469504512102-900f29606341?q=80&w=2000')] bg-cover bg-center"></div>
+      <div className="bg-nature-900 dark:bg-nature-950 text-white py-16 px-4 relative overflow-hidden mb-12 transition-colors duration-300">
+        <div className="absolute inset-0 opacity-20 dark:opacity-10 bg-[url('https://images.unsplash.com/photo-1469504512102-900f29606341?q=80&w=2000')] bg-cover bg-center"></div>
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <h1 className="font-serif font-bold text-4xl md:text-6xl mb-4 tracking-tight">Artisan Shop</h1>
           <p className="text-xl text-earth-200 max-w-2xl mx-auto">
@@ -94,8 +94,8 @@ const Shop = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-6 py-2 rounded-full whitespace-nowrap transition-all font-medium ${
                   activeCategory === cat 
-                    ? 'bg-nature-600 text-white shadow-md transform -translate-y-0.5' 
-                    : 'bg-white text-earth-600 hover:bg-nature-50 border border-transparent'
+                    ? 'bg-nature-600 dark:bg-nature-500 text-white shadow-md transform -translate-y-0.5' 
+                    : 'bg-white dark:bg-nature-800 text-earth-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 border border-transparent dark:border-nature-700/50'
                 }`}
               >
                 {cat}
@@ -105,16 +105,16 @@ const Shop = () => {
 
           <div className="flex w-full md:w-auto gap-4">
             <div className="relative w-full md:w-64">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400 dark:text-nature-400" />
               <input 
                 type="text" 
                 placeholder="Search products..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-earth-200 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
+                className="w-full pl-12 pr-4 py-3 rounded-full bg-white dark:bg-nature-800 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-earth-100 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
               />
             </div>
-            <button className="p-3 bg-white rounded-full border border-earth-200 text-earth-600 hover:bg-earth-100 transition-colors flex items-center justify-center flex-shrink-0">
+            <button className="p-3 bg-white dark:bg-nature-800 rounded-full border border-earth-200 dark:border-nature-700 text-earth-600 dark:text-nature-300 hover:bg-earth-100 dark:hover:bg-nature-700 transition-colors flex items-center justify-center flex-shrink-0">
               <SlidersHorizontal className="w-5 h-5" />
             </button>
           </div>
@@ -128,9 +128,9 @@ const Shop = () => {
             renderItem={(product) => <ProductCard product={product} />}
           />
         ) : (
-          <div className="text-center py-20 bg-white rounded-3xl glass-panel">
-            <h3 className="text-2xl font-serif text-earth-800 mb-2">No products found</h3>
-            <p className="text-earth-500">Try adjusting your filters or search query.</p>
+          <div className="text-center py-20 bg-white dark:bg-nature-800/80 rounded-3xl glass-panel transition-colors duration-300">
+            <h3 className="text-2xl font-serif text-earth-800 dark:text-nature-100 mb-2">No products found</h3>
+            <p className="text-earth-500 dark:text-nature-400">Try adjusting your filters or search query.</p>
             <button 
               onClick={() => { setActiveCategory("All"); setSearchQuery(""); }}
               className="mt-6 btn-outline"

@@ -13,7 +13,6 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import LoadingScreen from './components/common/LoadingScreen';
-import CustomCursor from './components/common/CustomCursor';
 import ScrollProgress from './components/common/ScrollProgress';
 import ClickSpark from './components/ui/ClickSpark';
 import { Toaster } from 'react-hot-toast';
@@ -24,7 +23,7 @@ function App() {
   return (
     <BrowserRouter>
       <LoadingScreen />
-      <CustomCursor />
+
       <ScrollProgress />
       <ClickSpark />
       
@@ -34,7 +33,7 @@ function App() {
         cartItems={[]} 
       />
 
-      <div className="flex flex-col min-h-screen bg-earth-50 text-earth-900 selection:bg-nature-500 selection:text-white">
+      <div className="flex flex-col min-h-screen bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-earth-50 selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-earth-900 transition-colors duration-300">
         {/* Pass state setter to Navbar if it needs to open the cart */}
         <Navbar onCartClick={() => setIsCartOpen(true)} />
         <main className="flex-grow">
