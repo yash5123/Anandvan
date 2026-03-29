@@ -40,6 +40,10 @@ export default {
           border: 'rgba(255, 255, 255, 0.15)',
         }
       },
+      opacity: {
+        '4': '0.04',
+        '8': '0.08',
+      },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         serif: ['Playfair Display', 'serif'],
