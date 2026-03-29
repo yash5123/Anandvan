@@ -22,9 +22,9 @@ const About = () => {
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10">
           <AnimatedContent direction="up">
-            <span className="text-earth-300 font-bold tracking-widest uppercase mb-4 block">Our Story</span>
-            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6">Healing the Earth,<br/>Healing Ourselves</h1>
-            <p className="text-xl text-earth-100 max-w-3xl mx-auto leading-relaxed">
+            <span className="text-earth-300 font-bold tracking-widest uppercase mb-4 block text-sm">Our Story</span>
+            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8">Healing the Earth,<br/>Healing Ourselves</h1>
+            <p className="font-serif text-xl md:text-2xl text-earth-100 max-w-3xl mx-auto leading-loose italic opacity-90">
               AnandVan (Forest of Joy) is more than a sanctuary. It is a thriving ecosystem where marginalized communities and degraded environments are simultaneously restored to their full potential and dignity.
             </p>
           </AnimatedContent>
@@ -41,8 +41,9 @@ const About = () => {
                 <Sprout className="w-8 h-8 text-nature-600 dark:text-nature-400" />
               </div>
               <h2 className="heading-section mb-4 text-3xl transition-colors duration-300">Our Mission</h2>
-              <p className="text-earth-700 dark:text-nature-300 leading-relaxed text-lg transition-colors duration-300">
-                To create a replicable model of sustainable living where individuals recovering from social ostracization or severe illness can find purpose, community, and economic independence through organic agriculture and traditional craftsmanship.
+              <p className="text-earth-700 dark:text-gray-300 leading-loose text-lg md:text-xl font-medium transition-colors duration-300">
+                To create a replicable model of sustainable living where individuals recovering from social ostracization or severe illness can find
+                <span className="text-nature-600 dark:text-nature-400 font-semibold"> purpose, community, and economic independence</span> through organic agriculture and traditional craftsmanship.
               </p>
             </div>
           </AnimatedContent>
@@ -53,8 +54,9 @@ const About = () => {
                 <Globe className="w-8 h-8 text-nature-600 dark:text-nature-400" />
               </div>
               <h2 className="heading-section mb-4 text-3xl transition-colors duration-300">Our Vision</h2>
-              <p className="text-earth-700 dark:text-nature-300 leading-relaxed text-lg transition-colors duration-300">
-                A world where no individual is discarded by society and no land is left barren. We envision a global network of self-sustaining communities living in profound harmony with nature.
+              <p className="text-earth-700 dark:text-gray-300 leading-loose text-lg md:text-xl font-medium transition-colors duration-300">
+                A world where
+                <span className="text-nature-600 dark:text-nature-400 font-semibold"> no individual is discarded by society</span> and no land is left barren. We envision a global network of self-sustaining communities living in profound harmony with nature.
               </p>
             </div>
           </AnimatedContent>

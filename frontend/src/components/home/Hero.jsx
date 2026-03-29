@@ -34,12 +34,12 @@ const Hero = () => {
         </motion.h1>
 
         <motion.p 
-          className="text-lg md:text-xl text-earth-700 dark:text-earth-200 mb-12 max-w-2xl mx-auto leading-relaxed transition-colors duration-300"
+          className="text-xl md:text-2xl text-earth-700 dark:text-gray-300 mb-12 max-w-2xl mx-auto leading-loose font-medium tracking-wide transition-colors duration-300"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
         >
-          Discover premium, handcrafted goods created by physically challenged
+          Discover premium, <span className="text-nature-600 dark:text-nature-400 font-semibold">handcrafted goods</span> created by physically challenged
           artisans. Empower lives while embracing sustainable, organic living in the heart of nature.
         </motion.p>
 
