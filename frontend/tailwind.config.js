@@ -9,17 +9,17 @@ export default {
     extend: {
       colors: {
         nature: {
-          50:  '#f4f7f4',
-          100: '#e5eee6',
-          200: '#cbdad0',
-          300: '#a3bea9',
-          400: '#75997e',
-          500: '#547b5f',
-          600: '#40604a',
-          700: '#1a1a1a',  // dark mode surface
-          800: '#141414',  // dark mode card
-          900: '#0d0d0d',  // dark mode page bg
-          950: '#080808',  // darkest bg
+          50:  'var(--nature-50, #f4f7f4)',
+          100: 'var(--nature-100, #e5eee6)',
+          200: 'var(--nature-200, #cbdad0)',
+          300: 'var(--nature-300, #a3bea9)',
+          400: 'var(--nature-400, #75997e)',
+          500: 'var(--nature-500, #547b5f)',
+          600: 'var(--nature-600, #40604a)',
+          700: 'var(--nature-700, #1a1a1a)',  // dark mode surface
+          800: 'var(--nature-800, #141414)',  // dark mode card
+          900: 'var(--nature-900, #0d0d0d)',  // dark mode page bg
+          950: 'var(--nature-950, #080808)',  // darkest bg
         },
         earth: {
           50: '#f9f6f0',

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Droplet } from 'lucide-react';
 
 const LoadingScreen = () => {
   const [loading, setLoading] = useState(true);
@@ -22,6 +23,15 @@ const LoadingScreen = () => {
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-earth-50 dark:bg-nature-950 transition-colors duration-300"
     >
       <div className="relative flex flex-col items-center">
+        {/* Bouncing Icon */}
+        <motion.div
+           animate={{ y: [0, -15, 0] }}
+           transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
+           className="mb-6 text-nature-600 dark:text-nature-400"
+        >
+          <Droplet size={56} className="fill-current" />
+        </motion.div>
+
         {/* Logo Text Animation */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}

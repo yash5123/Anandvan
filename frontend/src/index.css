@@ -9,6 +9,21 @@
   body {
     @apply bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-white font-sans antialiased selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-white transition-colors duration-300;
   }
+  
+  .dark {
+    /* JalSaksham deep navy theme replacing green/dark gray */
+    --nature-50: #e0f2fe;
+    --nature-100: #bae6fd;
+    --nature-200: #7dd3fc;
+    --nature-300: #38bdf8;
+    --nature-400: #00eaff; /* Neon Cyan accent replacing bright green */
+    --nature-500: #0ea5e9; /* Sky blue accent replacing dark green */
+    --nature-600: #0284c7; 
+    --nature-700: #0f172a; /* Slate 900 for dark surfaces */
+    --nature-800: #0a152e; /* Deep navy used for cards */
+    --nature-900: #040a18; /* Very dark background replacing near-black */
+    --nature-950: #02050c; /* Darkest elements */
+  }
 }
 
 @layer components {
