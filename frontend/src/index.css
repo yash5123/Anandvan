@@ -7,22 +7,22 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-earth-50 font-sans antialiased selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-earth-900 transition-colors duration-300;
+    @apply bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-white font-sans antialiased selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-white transition-colors duration-300;
   }
 }
 
 @layer components {
   /* Glassmorphism Premium Utility */
   .glass-panel {
-    @apply bg-white/30 dark:bg-nature-900/40 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-2xl;
+    @apply bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/8 shadow-[0_8px_32px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] rounded-2xl;
   }
   
   .glass-card {
-    @apply bg-white/40 dark:bg-nature-800/40 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-sm rounded-xl hover:shadow-md transition-all duration-300;
+    @apply bg-white/40 dark:bg-white/4 backdrop-blur-md border border-white/50 dark:border-white/8 shadow-sm rounded-xl hover:shadow-md transition-all duration-300;
   }
 
   .glass-nav {
-    @apply bg-earth-50/80 dark:bg-nature-900/80 backdrop-blur-lg border-b border-earth-200/50 dark:border-nature-800/50 sticky top-0 z-50 transition-colors duration-300;
+    @apply bg-earth-50/80 dark:bg-black/90 backdrop-blur-lg border-b border-earth-200/50 dark:border-white/8 sticky top-0 z-50 transition-colors duration-300;
   }
 
   /* Button Utilities */
@@ -31,20 +31,20 @@
   }
 
   .btn-secondary {
-    @apply px-6 py-3 rounded-full bg-earth-200 dark:bg-nature-800 text-earth-800 dark:text-earth-100 font-medium hover:bg-earth-300 dark:hover:bg-nature-700 transition-all duration-300 active:scale-95;
+    @apply px-6 py-3 rounded-full bg-earth-200 dark:bg-white/10 text-earth-800 dark:text-white font-medium hover:bg-earth-300 dark:hover:bg-white/20 transition-all duration-300 active:scale-95;
   }
 
   .btn-outline {
-    @apply px-6 py-3 rounded-full border border-nature-600 dark:border-nature-400 text-nature-600 dark:text-nature-400 font-medium hover:bg-nature-50 dark:hover:bg-nature-800/50 transition-all duration-300 active:scale-95;
+    @apply px-6 py-3 rounded-full border border-nature-600 dark:border-nature-400 text-nature-600 dark:text-nature-400 font-medium hover:bg-nature-50 dark:hover:bg-white/10 transition-all duration-300 active:scale-95;
   }
 
   /* Text Elements */
   .heading-hero {
-    @apply font-serif text-5xl md:text-7xl font-bold tracking-tight text-nature-900 dark:text-nature-100 leading-tight transition-colors duration-300;
+    @apply font-serif text-5xl md:text-7xl font-bold tracking-tight text-nature-900 dark:text-white leading-tight transition-colors duration-300;
   }
 
   .heading-section {
-    @apply font-serif text-4xl md:text-5xl font-bold text-earth-800 dark:text-earth-100 tracking-tight transition-colors duration-300;
+    @apply font-serif text-4xl md:text-5xl font-bold text-earth-800 dark:text-white tracking-tight transition-colors duration-300;
   }
 }
 
