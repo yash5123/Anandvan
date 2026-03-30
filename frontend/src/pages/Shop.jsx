@@ -10,7 +10,7 @@ const mockProducts = [
     _id: '1',
     title: "Handwoven Cotton Saree",
     price: 3500,
-    images: ["https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=800"],
+    images: ["/images/shop/saree.jpg"],
     category: "Clothing",
     maker: { name: "AnandVan Weavers" }
   },
@@ -18,7 +18,7 @@ const mockProducts = [
     _id: '2',
     title: "Khadi Cotton Kurta",
     price: 1800,
-    images: ["https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=800"],
+    images: ["/images/shop/kurta.jpg"],
     category: "Clothing",
     maker: { name: "AnandVan Weavers" }
   },
@@ -26,7 +26,7 @@ const mockProducts = [
     _id: '3',
     title: "Indigo Handloom Dupatta",
     price: 950,
-    images: ["https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800"],
+    images: ["/images/shop/dupatta.jpg"],
     category: "Clothing",
     maker: { name: "AnandVan Weavers" }
   },
@@ -34,7 +34,7 @@ const mockProducts = [
     _id: '4',
     title: "Organic Cotton Stole",
     price: 750,
-    images: ["https://images.unsplash.com/photo-1584305574637-23dc0189aebd?q=80&w=800"],
+    images: ["/images/shop/stole.jpg"],
     category: "Accessories",
     maker: { name: "AnandVan Weavers" }
   },
@@ -50,7 +50,7 @@ const mockProducts = [
     _id: '6',
     title: "Artisan Cotton Bag",
     price: 650,
-    images: ["https://images.unsplash.com/photo-1597404294360-feeeda0aa431?q=80&w=800"],
+    images: ["/images/shop/bag.jpg"],
     category: "Accessories",
     maker: { name: "AnandVan Weavers" }
   }

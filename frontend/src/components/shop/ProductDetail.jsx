@@ -12,7 +12,7 @@ const mockProducts = {
     price: 3500,
     description: "Experience the sheer elegance of our authentic, handwoven cotton saree. Each thread is carefully spun by our master artisans at AnandVan, using traditional wooden looms. The fabric breathes with the rhythm of nature, making it perfect for Indian summers. Every purchase directly empowers the weaver.",
     images: [
-      "https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=1200",
+      "/images/shop/saree.jpg",
       "https://images.unsplash.com/photo-1583391733959-1f4862590494?q=80&w=1200"
     ],
     category: "Clothing",
