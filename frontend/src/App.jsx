@@ -30,7 +30,6 @@ function App() {
       <CartDrawer 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
-        cartItems={[]} 
       />
 
       <div className="flex flex-col min-h-screen bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-earth-50 selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-earth-900 transition-colors duration-300">

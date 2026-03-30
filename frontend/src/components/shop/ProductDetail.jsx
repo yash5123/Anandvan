@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Heart, ShieldCheck, Leaf } from 'lucide-react';
 import AnimatedContent from '../ui/AnimatedContent';
+import { useCart } from '../../context/CartContext';
 
 // Placeholder data - replace with API fetch later
 const mockProducts = {
@@ -29,6 +30,7 @@ const ProductDetail = () => {
   const { id } = useParams();
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
   
   const product = mockProducts[id] || mockProducts['1']; // fallback for now
 
@@ -114,7 +116,10 @@ const ProductDetail = () => {
               </button>
             </div>
             
-            <button className="btn-primary flex-1 h-14 flex items-center justify-center gap-3 text-lg w-full">
+            <button 
+              onClick={() => addToCart({ id: product._id, title: product.name, price: product.price, image: product.images[0] }, quantity)}
+              className="btn-primary flex-1 h-14 flex items-center justify-center gap-3 text-lg w-full"
+            >
               <ShoppingCart className="w-5 h-5" /> Add to Cart
             </button>
             

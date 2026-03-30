@@ -3,11 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag, User, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from '../ui/ThemeToggle';
+import { useCart } from '../../context/CartContext';
 
 const Navbar = ({ onCartClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { cartCount } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,8 +69,13 @@ const Navbar = ({ onCartClick }) => {
           {/* Icons Context */}
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
-            <button onClick={onCartClick} className="p-2 text-earth-700 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-400 transition-colors">
+            <button onClick={onCartClick} className="relative p-2 text-earth-700 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-400 transition-colors">
               <ShoppingBag className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span className="absolute top-0 right-0 bg-nature-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold border-2 border-white dark:border-nature-900">
+                  {cartCount}
+                </span>
+              )}
             </button>
             <Link to="/dashboard" className="p-2 text-earth-700 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-400 transition-colors">
               <User className="w-5 h-5" />
@@ -117,8 +124,17 @@ const Navbar = ({ onCartClick }) => {
               ))}
               <div className="pt-4 border-t border-earth-200/50 flex items-center justify-between px-4">
                 <div className="flex space-x-4">
-                  <button onClick={() => { onCartClick?.(); setMobileMenuOpen(false); }} className="p-2 bg-earth-100 rounded-full text-earth-700"><ShoppingBag className="w-5 h-5" /></button>
-                  <button className="p-2 bg-earth-100 rounded-full text-earth-700"><User className="w-5 h-5" /></button>
+                  <button onClick={() => { onCartClick?.(); setMobileMenuOpen(false); }} className="relative p-2 bg-earth-100 dark:bg-nature-800 rounded-full text-earth-700 dark:text-nature-300">
+                    <ShoppingBag className="w-5 h-5" />
+                    {cartCount > 0 && (
+                      <span className="absolute -top-1 -right-1 bg-nature-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                        {cartCount}
+                      </span>
+                    )}
+                  </button>
+                  <button className="p-2 bg-earth-100 dark:bg-nature-800 rounded-full text-earth-700 dark:text-nature-300">
+                    <User className="w-5 h-5" />
+                  </button>
                 </div>
                 <Link 
                   to="/donate" 
