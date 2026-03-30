@@ -13,12 +13,12 @@ const residents = [
 ];
 
 const galleryImages = [
-  { id: 1, src: "https://images.unsplash.com/photo-1594498653385-d5172c532c00?q=80&w=800", span: "row-span-2 col-span-2" },
-  { id: 2, src: "https://images.unsplash.com/photo-1558904541-efa843a96f0f?q=80&w=600", span: "col-span-1" },
-  { id: 3, src: "https://images.unsplash.com/photo-1469504512102-900f29606341?q=80&w=600", span: "col-span-1" },
-  { id: 4, src: "https://images.unsplash.com/photo-1615486171448-4cbab1bf1dc3?q=80&w=800", span: "col-span-2" },
-  { id: 5, src: "https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=600", span: "col-span-1" },
-  { id: 6, src: "https://images.unsplash.com/photo-1599813580459-3fb76f18dd1b?q=80&w=600", span: "col-span-1" },
+  { id: 1, src: "/images/gallery/1.jpg", span: "row-span-2 col-span-2" },
+  { id: 2, src: "/images/gallery/2.jpg", span: "col-span-1" },
+  { id: 3, src: "/images/gallery/3.jpg", span: "col-span-1" },
+  { id: 4, src: "/images/gallery/4.jpg", span: "col-span-2" },
+  { id: 5, src: "/images/gallery/5.jpg", span: "col-span-1" },
+  { id: 6, src: "/images/gallery/6.jpg", span: "col-span-1" },
 ];
 
 const ResidentCard = ({ resident }) => {
