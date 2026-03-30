@@ -42,7 +42,7 @@ const mockProducts = [
     _id: '5',
     title: "Woven Cotton Bedcover",
     price: 2400,
-    images: ["https://images.unsplash.com/photo-1590235317765-620251fbac73?q=80&w=800"],
+    images: ["/images/shop/Bedcover.jpg"],
     category: "Home",
     maker: { name: "AnandVan Weavers" }
   },

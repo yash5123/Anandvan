@@ -28,6 +28,13 @@ const FeaturedProducts = () => {
       price: 950,
       images: ["/images/shop/dupatta.jpg"],
       category: "Clothing"
+    },
+    {
+      _id: '5',
+      name: "Woven Cotton Bedcover",
+      price: 2400,
+      images: ["/images/shop/Bedcover.jpg"],
+      category: "Home"
     }
   ];
 
@@ -50,7 +57,7 @@ const FeaturedProducts = () => {
           </AnimatedContent>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map((product, idx) => (
             <AnimatedContent key={product._id} direction="up" delay={idx * 0.1}>
               <BorderGlow className="h-full">
