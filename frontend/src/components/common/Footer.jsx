@@ -68,12 +68,6 @@ const Footer = () => {
                   <a href="mailto:visitors@anandwan.in" className="hover:text-nature-400 transition-colors">visitors@anandwan.in</a>
                 </span>
               </li>
-              <li className="flex items-start gap-3">
-                <Globe className="w-5 h-5 text-nature-400 mt-1 flex-shrink-0" />
-                <span className="text-sm leading-relaxed text-earth-300 dark:text-nature-400">
-                  <a href="http://anandwan.in" target="_blank" rel="noopener noreferrer" className="hover:text-nature-400 transition-colors">http://anandwan.in</a>
-                </span>
-              </li>
             </ul>
           </div>
 
