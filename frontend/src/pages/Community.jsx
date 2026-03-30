@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Heart, MapPin, Award } from 'lucide-react';
+import { Search, Heart, MapPin, Award, X } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import AnimatedList from '../components/ui/AnimatedList';
 
@@ -52,6 +52,7 @@ const ResidentCard = ({ resident }) => {
 const Community = () => {
   const [activeTab, setActiveTab] = useState('directory'); // 'directory' or 'gallery'
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedImage, setSelectedImage] = useState(null);
 
   const filteredResidents = residents.filter(r => 
     r.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -153,7 +154,8 @@ const Community = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: idx * 0.1 }}
-                    className={`rounded-2xl overflow-hidden group relative ${img.span}`}
+                    className={`rounded-2xl overflow-hidden group relative cursor-pointer ${img.span}`}
+                    onClick={() => setSelectedImage(img)}
                   >
                     <img 
                       src={img.src} 
@@ -171,6 +173,37 @@ const Community = () => {
 
         </AnimatePresence>
       </div>
+
+      {/* LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          >
+            <button 
+              onClick={() => setSelectedImage(null)}
+              className="absolute top-6 right-6 text-white bg-black/40 hover:bg-black/80 p-3 rounded-full transition-colors z-[110]"
+              aria-label="Close"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <motion.img
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              src={selectedImage.src}
+              alt="Expanded Gallery Image"
+              className="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );
