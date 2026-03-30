@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, ShoppingBag, MapPin, Truck, CheckCircle2, ArrowLeft, CreditCard } from 'lucide-react';
+import { X, Minus, Plus, ShoppingBag, MapPin, Truck, CheckCircle2, ArrowLeft, CreditCard, LocateFixed, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import toast from 'react-hot-toast';
@@ -11,6 +11,54 @@ const CartDrawer = ({ isOpen, onClose }) => {
   const [view, setView] = useState('cart'); // 'cart', 'checkout', 'success'
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderId, setOrderId] = useState("");
+  const [locating, setLocating] = useState(false);
+
+  // Detect location using browser GPS + reverse geocoding
+  const handleDetectLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error('Geolocation is not supported by your browser.');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const res = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`
+          );
+          const data = await res.json();
+          const city = data.city || data.locality || '';
+          const state = data.principalSubdivision || '';
+          const pincode = data.postcode || '';
+          setFormData(prev => ({
+            ...prev,
+            ...(city && { city }),
+            ...(state && { state }),
+            ...(pincode && { pincode }),
+          }));
+          const detected = [city, state, pincode].filter(Boolean).join(', ');
+          if (detected) {
+            toast.success(`Detected: ${detected}`);
+          } else {
+            toast.error('Could not detect location details. Please fill manually.');
+          }
+        } catch {
+          toast.error('Failed to fetch location. Please try again.');
+        } finally {
+          setLocating(false);
+        }
+      },
+      (err) => {
+        setLocating(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          toast.error('Location access denied. Please allow it in browser settings.');
+        } else {
+          toast.error('Could not get your location.');
+        }
+      },
+      { timeout: 10000, maximumAge: 60000 }
+    );
+  };
   
   // Form State
   const [formData, setFormData] = useState({
@@ -229,6 +277,20 @@ const CartDrawer = ({ isOpen, onClose }) => {
                         <label className="block text-sm font-medium text-earth-700 mb-1">Address</label>
                         <textarea required name="address" value={formData.address} onChange={handleChange} rows="3" className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition resize-none" placeholder="123 Main Street..." />
                       </div>
+
+                      {/* Detect Location Button */}
+                      <button
+                        type="button"
+                        onClick={handleDetectLocation}
+                        disabled={locating}
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border-2 border-dashed border-nature-400 text-nature-700 hover:bg-nature-50 hover:border-nature-500 transition-all text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {locating ? (
+                          <><Loader2 className="w-4 h-4 animate-spin" /> Detecting location…</>
+                        ) : (
+                          <><LocateFixed className="w-4 h-4" /> Detect my Location</>
+                        )}
+                      </button>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>

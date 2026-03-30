@@ -45,7 +45,7 @@ router.post('/cod', requireAuth, async (req, res, next) => {
       items: orderItems,
       total: total,
       address: mappedAddress,
-      status: 'pending'
+      status: 'confirmed'
     });
 
     res.json({
