@@ -29,11 +29,22 @@ router.post('/cod', requireAuth, async (req, res, next) => {
       price: item.price || 0
     }));
 
+    // Map frontend formData fields to the Order model's addressSchema
+    const mappedAddress = {
+      fullName: address.name || address.fullName || '',
+      line1: address.address || address.line1 || '',
+      line2: address.line2 || '',
+      city: address.city || '',
+      state: address.state || 'N/A',
+      pincode: address.pincode || '',
+      phone: address.phone || '',
+    };
+
     const order = await Order.create({
       user: req.user._id,
       items: orderItems,
       total: total,
-      address: address,
+      address: mappedAddress,
       status: 'pending'
     });
 
