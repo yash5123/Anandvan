@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import { Search } from 'lucide-react';
 import ProductCard from '../components/common/ProductCard';
-import AnimatedList from '../components/ui/AnimatedList';
 
 // Placeholder data - replace with API fetch later
 const mockProducts = [
@@ -122,7 +120,6 @@ const Shop = () => {
                 className="w-full pl-12 pr-4 py-3 rounded-full bg-white dark:bg-nature-800 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-earth-100 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
               />
             </div>
-            {/* Removed Setting button */}
           </div>
         </div>
 
