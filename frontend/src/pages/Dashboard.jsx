@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, Package, Heart, LogOut, Settings,
-  X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle,
+  X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle, LocateFixed, Loader2,
 } from 'lucide-react';
 
 /* ─── Indian phone validation ────────────────────────────────────── */
@@ -180,6 +180,48 @@ const Dashboard = () => {
     const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
     setPhone(digits);
     setPhoneError(validatePhone(digits));
+  };
+
+  /* ── Locate city via browser GPS + BigDataCloud (no API key) ── */
+  const [locating, setLocating] = useState(false);
+
+  const handleLocateCity = () => {
+    if (!navigator.geolocation) {
+      toast.error('Geolocation is not supported by your browser.');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const res = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`
+          );
+          const data = await res.json();
+          // Prefer city > locality > principalSubdivision
+          const detected = data.city || data.locality || data.principalSubdivision || '';
+          if (detected) {
+            setCity(detected);
+            toast.success(`City detected: ${detected}`);
+          } else {
+            toast.error('Could not determine city from your location.');
+          }
+        } catch {
+          toast.error('Failed to fetch location data. Please try again.');
+        } finally {
+          setLocating(false);
+        }
+      },
+      (err) => {
+        setLocating(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          toast.error('Location access denied. Please allow location in your browser settings.');
+        } else {
+          toast.error('Could not get your location. Please enter city manually.');
+        }
+      },
+      { timeout: 10000, maximumAge: 60000 }
+    );
   };
 
   /* Fetch on tab switch (once only) */
@@ -390,20 +432,40 @@ const Dashboard = () => {
                       )}
                     </div>
 
-                    {/* City – editable */}
+                    {/* City – editable + locate button */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5" /> City
+                        <span className="flex items-center justify-between">
+                          <span className="flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5" /> City
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleLocateCity}
+                            disabled={locating}
+                            className="flex items-center gap-1.5 text-xs font-medium text-nature-600 dark:text-nature-400 hover:text-nature-700 dark:hover:text-nature-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          >
+                            {locating
+                              ? <><Loader2 className="w-3 h-3 animate-spin" /> Detecting…</>
+                              : <><LocateFixed className="w-3 h-3" /> Locate me</>}
+                          </button>
                         </span>
                       </label>
-                      <input
-                        type="text"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        placeholder="Enter your city"
-                        className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors"
-                      />
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          placeholder="Enter your city or click Locate me"
+                          className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors pr-10"
+                        />
+                        {locating && (
+                          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-nature-500 animate-spin" />
+                        )}
+                      </div>
+                      <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">
+                        Start typing or use "Locate me" to auto-fill from GPS
+                      </p>
                     </div>
                   </div>
 
