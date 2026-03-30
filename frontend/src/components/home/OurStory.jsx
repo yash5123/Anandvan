@@ -21,17 +21,7 @@ const OurStory = () => {
               </BorderGlow>
             </AnimatedContent>
             
-            {/* Floating Info Box */}
-            <AnimatedContent 
-              direction="up" 
-              delay={0.4}
-              className="absolute -bottom-8 -right-8 md:-bottom-12 md:-right-12 z-10 hidden sm:block w-64"
-            >
-              <div className="glass-panel p-6 shadow-xl border-white/60 since-badge">
-                <p className="font-serif font-bold text-4xl text-nature-700 mb-2">Since 2010</p>
-                <p className="text-earth-600 text-sm font-medium">Empowering lives through sustainable agriculture and craft.</p>
-              </div>
-            </AnimatedContent>
+
           </div>
 
           {/* Text Side */}
