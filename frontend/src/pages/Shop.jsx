@@ -56,7 +56,7 @@ const mockProducts = [
   }
 ];
 
-const categories = ["All", "Clothing", "Food", "Home", "Accessories"];
+const categories = ["All", "Clothing", "Home", "Accessories"];
 
 const Shop = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -122,19 +122,17 @@ const Shop = () => {
                 className="w-full pl-12 pr-4 py-3 rounded-full bg-white dark:bg-nature-800 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-earth-100 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
               />
             </div>
-            <button className="p-3 bg-white dark:bg-nature-800 rounded-full border border-earth-200 dark:border-nature-700 text-earth-600 dark:text-nature-300 hover:bg-earth-100 dark:hover:bg-nature-700 transition-colors flex items-center justify-center flex-shrink-0">
-              <SlidersHorizontal className="w-5 h-5" />
-            </button>
+            {/* Removed Setting button */}
           </div>
         </div>
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <AnimatedList 
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-            items={filteredProducts}
-            renderItem={(product) => <ProductCard product={product} />}
-          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProducts.map(product => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
         ) : (
           <div className="text-center py-20 bg-white dark:bg-nature-800/80 rounded-3xl glass-panel transition-colors duration-300">
             <h3 className="text-2xl font-serif text-earth-800 dark:text-nature-100 mb-2">No products found</h3>

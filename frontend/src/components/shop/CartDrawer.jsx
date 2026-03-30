@@ -4,6 +4,7 @@ import { X, Minus, Plus, ShoppingBag, MapPin, Truck, CheckCircle2, ArrowLeft, Cr
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import toast from 'react-hot-toast';
+import api from '../../api/axios';
 
 const CartDrawer = ({ isOpen, onClose }) => {
   const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
@@ -39,17 +40,26 @@ const CartDrawer = ({ isOpen, onClose }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate API network request
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // Generate mock order ID
-    const randomId = Math.random().toString(36).substring(2, 10).toUpperCase();
-    setOrderId(`AV-${randomId}`);
-    
-    clearCart();
-    setIsSubmitting(false);
-    setView('success');
-    toast.success('Order placed successfully!');
+    try {
+      const response = await api.post('/orders/cod', {
+        items: cartItems,
+        address: formData,
+        total: cartTotal,
+      });
+
+      if (response.data.success) {
+        setOrderId(`AV-${response.data.data.orderId}`);
+        clearCart();
+        setView('success');
+        toast.success('Order placed successfully!');
+      } else {
+        toast.error('Failed to place order.');
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'An error occurred while placing order.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -11,6 +11,43 @@ const { sendEmail } = require('../config/email');
 const { orderConfirmationEmail } = require('../utils/emailTemplates');
 
 /**
+ * POST /api/orders/cod
+ * Create a simple Cash on Delivery order (Mock endpoint for frontend checkout)
+ */
+router.post('/cod', requireAuth, async (req, res, next) => {
+  try {
+    const { items, address, total } = req.body;
+
+    if (!items || !items.length) {
+      return res.status(400).json({ success: false, message: 'Cart is empty' });
+    }
+
+    const orderItems = items.map(item => ({
+      productName: item.title || item.name || 'Product',
+      productImage: item.image || '',
+      quantity: item.quantity || 1,
+      price: item.price || 0
+    }));
+
+    const order = await Order.create({
+      user: req.user._id,
+      items: orderItems,
+      total: total,
+      address: address,
+      status: 'pending'
+    });
+
+    res.json({
+      success: true,
+      message: 'Order created successfully',
+      data: { orderId: order.orderNumber }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
  * POST /api/orders/create
  * Create a Razorpay order for cart checkout
  */
