@@ -15,6 +15,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import LoadingScreen from './components/common/LoadingScreen';
 import ScrollProgress from './components/common/ScrollProgress';
 import ClickSpark from './components/ui/ClickSpark';
+import FloatingDonateWidget from './components/common/FloatingDonateWidget';
 import { Toaster } from 'react-hot-toast';
 
 function App() {
@@ -55,6 +56,7 @@ function App() {
             />
           </Routes>
         </main>
+        <FloatingDonateWidget />
         <Footer />
         <Toaster position="bottom-right" toastOptions={{ className: 'glass-card' }} />
       </div>
