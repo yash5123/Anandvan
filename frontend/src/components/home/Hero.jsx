@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import LightRays from '../ui/LightRays';
 import WeatherWidget from '../common/WeatherWidget';
+import FloatingHeroElements from './FloatingHeroElements';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 transition-colors duration-300">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20 transition-colors duration-300">
       <LightRays />
+      <FloatingHeroElements />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 md:mt-0 flex flex-col items-center">
         <motion.div

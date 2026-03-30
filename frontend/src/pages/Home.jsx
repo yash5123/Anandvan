@@ -4,7 +4,6 @@ import Pillars from '../components/home/Pillars';
 import FeaturedProducts from '../components/home/FeaturedProducts';
 import OurStory from '../components/home/OurStory';
 import ImpactMarquee from '../components/home/ImpactMarquee';
-import NewsletterSparkle from '../components/home/NewsletterSparkle';
 import DonationBanner from '../components/home/DonationBanner';
 
 const Home = () => {
@@ -15,7 +14,6 @@ const Home = () => {
       <ImpactMarquee />
       <OurStory />
       <FeaturedProducts />
-      <NewsletterSparkle />
       <DonationBanner />
     </div>
   );
