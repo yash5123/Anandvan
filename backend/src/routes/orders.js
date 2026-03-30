@@ -45,13 +45,46 @@ router.post('/cod', requireAuth, async (req, res, next) => {
       items: orderItems,
       total: total,
       address: mappedAddress,
-      status: 'confirmed'
+      status: 'pending'
     });
 
     res.json({
       success: true,
       message: 'Order created successfully',
       data: { orderId: order.orderNumber }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * PATCH /api/orders/:id/deliver
+ * Mark an order as delivered (user self-service)
+ */
+router.patch('/:id/deliver', requireAuth, async (req, res, next) => {
+  try {
+    const order = await Order.findOne({ _id: req.params.id, user: req.user._id });
+
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Order not found.' });
+    }
+
+    if (order.status === 'delivered') {
+      return res.status(400).json({ success: false, message: 'Order is already marked as delivered.' });
+    }
+
+    if (order.status === 'cancelled') {
+      return res.status(400).json({ success: false, message: 'Cannot deliver a cancelled order.' });
+    }
+
+    order.status = 'delivered';
+    await order.save();
+
+    res.json({
+      success: true,
+      message: 'Order marked as delivered!',
+      data: { orderId: order._id, status: order.status },
     });
   } catch (error) {
     next(error);

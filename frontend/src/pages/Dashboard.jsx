@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, Package, Heart, LogOut, Settings,
-  X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle, LocateFixed, Loader2,
+  X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle, LocateFixed, Loader2, CheckCircle2,
 } from 'lucide-react';
 
 /* ─── Indian phone validation ────────────────────────────────────── */
@@ -260,6 +260,18 @@ const Dashboard = () => {
     }
   };
 
+  const handleMarkDelivered = async (orderId) => {
+    try {
+      const { data } = await api.patch(`/orders/${orderId}/deliver`);
+      if (data.success) {
+        setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status: 'delivered' } : o));
+        toast.success('Order marked as delivered!');
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update order.');
+    }
+  };
+
   const handleLogout = async () => {
     await logout();
     navigate('/');
@@ -506,6 +518,7 @@ const Dashboard = () => {
                             <th className="pb-4 font-medium">Items</th>
                             <th className="pb-4 font-medium">Total</th>
                             <th className="pb-4 font-medium">Status</th>
+                            <th className="pb-4 font-medium">Action</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-earth-100 dark:divide-nature-800/50">
@@ -535,6 +548,18 @@ const Dashboard = () => {
                                     ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
                                     : 'Pending'}
                                 </span>
+                              </td>
+                              <td className="py-4">
+                                {order.status !== 'delivered' && order.status !== 'cancelled' ? (
+                                  <button
+                                    onClick={() => handleMarkDelivered(order._id)}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800 hover:bg-green-100 dark:hover:bg-green-900/40 transition-colors"
+                                  >
+                                    <CheckCircle2 className="w-3.5 h-3.5" /> Delivered
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-earth-400 dark:text-nature-600">—</span>
+                                )}
                               </td>
                             </tr>
                           ))}

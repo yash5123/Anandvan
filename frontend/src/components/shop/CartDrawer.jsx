@@ -259,6 +259,20 @@ const CartDrawer = ({ isOpen, onClose }) => {
                   <div className="space-y-4">
                     <h3 className="font-serif font-bold text-lg text-earth-900 border-b border-earth-200 pb-2">Delivery Details</h3>
                     
+                    {/* Detect Location Button */}
+                    <button
+                      type="button"
+                      onClick={handleDetectLocation}
+                      disabled={locating}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border-2 border-dashed border-nature-400 text-nature-700 hover:bg-nature-50 hover:border-nature-500 transition-all text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {locating ? (
+                        <><Loader2 className="w-4 h-4 animate-spin" /> Detecting location…</>
+                      ) : (
+                        <><LocateFixed className="w-4 h-4" /> Detect my Location</>
+                      )}
+                    </button>
+
                     <div className="space-y-3">
                       <div>
                         <label className="block text-sm font-medium text-earth-700 mb-1">Full Name</label>
@@ -277,20 +291,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
                         <label className="block text-sm font-medium text-earth-700 mb-1">Address</label>
                         <textarea required name="address" value={formData.address} onChange={handleChange} rows="3" className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition resize-none" placeholder="123 Main Street..." />
                       </div>
-
-                      {/* Detect Location Button */}
-                      <button
-                        type="button"
-                        onClick={handleDetectLocation}
-                        disabled={locating}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border-2 border-dashed border-nature-400 text-nature-700 hover:bg-nature-50 hover:border-nature-500 transition-all text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        {locating ? (
-                          <><Loader2 className="w-4 h-4 animate-spin" /> Detecting location…</>
-                        ) : (
-                          <><LocateFixed className="w-4 h-4" /> Detect my Location</>
-                        )}
-                      </button>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
