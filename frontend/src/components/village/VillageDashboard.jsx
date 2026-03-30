@@ -12,13 +12,7 @@ const VillageDashboard = () => {
   useEffect(() => {
     const fetchVillage = async () => {
       try {
-        // Handle potentially malformed VITE_API_URL from Vercel deployment which might lack the '/api' suffix
-        let baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-        if (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
-        if (baseUrl.endsWith('/v1')) baseUrl = baseUrl.replace(/\/v1$/, '');
-        if (!baseUrl.endsWith('/api')) baseUrl = `${baseUrl}/api`;
-
-        const res = await api.get(`${baseUrl}/village/Anandvan`, { baseURL: '' });
+        const res = await api.get(`/village/Anandvan`);
         if (res.data.success) {
           setVillage(res.data.data);
         } else {
