@@ -50,6 +50,7 @@ app.use('/api/orders', require('./routes/orders'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/village', require('./routes/village'));
 
 // ─── 404 ──────────────────────────────────────────
 app.use((req, res) => {
