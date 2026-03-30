@@ -62,7 +62,7 @@ Despite the extraordinary work happening at AnandVan, the community had **no dig
 | Purpose | Function | Who it helps |
 |---|---|---|
 | 🛒 **Artisan Shop** | Lets buyers purchase handmade products (sarees, kurtas, bags, home goods) crafted by AnandVan residents | Global buyers who want ethical, meaningful goods |
-| 💝 **Donation Portal** | Accepts one-time or monthly donations with leaderboard, success animations, and 80G tax receipts | Donors who want to contribute meaningfully |
+| 💝 **Donation Portal** | Accepts one-time or monthly donations with community leaderboard and animated success modals | Donors who want to contribute meaningfully |
 | 👤 **User Dashboard** | Shows personal order history, donation receipts, and profile management | Returning users and loyal supporters |
 | 🏘️ **Village Story** | Shares census data, resident spotlights, impact statistics, and the village timeline | Anyone curious about AnandVan's mission and people |
 | 🖼️ **Community Gallery** | Presents life at AnandVan through photography | Storytelling and awareness |
@@ -87,8 +87,8 @@ This is not just an e-commerce app. It is a **bridge between people of extraordi
 - **Filter** by category, price range, color, and fabric
 - Product pages with **Cloudinary** image galleries and artisan bios
 - **Persistent cart** (localStorage) — requires Google login to checkout
-- **Razorpay** payment integration + Cash on Delivery
 - Sequential order numbers `#0001–#9999` with auto-wrap
+
 
 </details>
 
@@ -100,7 +100,6 @@ This is not just an e-commerce app. It is a **bridge between people of extraordi
 - Preset amounts (**₹500, ₹1,000, ₹2,000, ₹5,000**) or any custom amount
 - Live **Community Leaderboard** of recent supporters
 - Animated **success modal** on donation completion
-- **80G tax receipt** sent automatically via Gmail
 - Full donation history with **printable receipts** in dashboard
 
 </details>
