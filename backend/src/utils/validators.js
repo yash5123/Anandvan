@@ -70,17 +70,18 @@ const residentSchema = Joi.object({
   featured: Joi.boolean().default(false),
 });
 
-// Accepts: +91XXXXXXXXXX (stored with +91 prefix) or empty string to clear
+// Phone stored as 10 digits (without country code). Frontend handles +91 display.
 const profileUpdateSchema = Joi.object({
   phone: Joi.string()
-    .pattern(/^\+91[6-9]\d{9}$/)
+    .pattern(/^[6-9]\d{9}$/)
     .allow('')
     .messages({
       'string.pattern.base':
-        'Phone must be a valid Indian number: +91 followed by 10 digits starting with 6-9 (e.g. +91 9876543210)',
+        'Phone must be a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9',
     }),
   city: Joi.string().max(100).allow(''),
 });
+
 
 /**
  * Validate request body against a Joi schema

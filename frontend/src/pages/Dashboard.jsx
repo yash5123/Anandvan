@@ -6,36 +6,41 @@ import {
 } from 'lucide-react';
 
 /* ─── Indian phone validation ────────────────────────────────────── */
-// Valid: +91 followed by 10 digits where first digit is 6-9
-const INDIAN_PHONE_RE = /^\+91[6-9]\d{9}$/;
+// DB stores 10 bare digits (e.g. 9876543210). +91 is display-only.
+// Valid Indian mobile: starts with 6-9, exactly 10 digits.
+const INDIAN_PHONE_RE = /^[6-9]\d{9}$/;
 
 /**
- * Accept raw input from the user:
- * - strips spaces, dashes, parentheses
- * - ensures it starts with +91
- * - caps to +91 + 10 digits
+ * Normalise raw user input into a display string "+91XXXXXXXXXX".
+ * Strips spaces, dashes, country code confusion, caps at 10 trailing digits.
  */
 const normalizePhone = (raw) => {
-  // Remove everything except digits and leading +
-  let digits = raw.replace(/[^\d+]/g, '');
+  // Keep only digits (strip +, spaces, dashes, etc.)
+  let digits = raw.replace(/\D/g, '');
 
-  // If user typed just digits (no +), prepend +91
-  if (!digits.startsWith('+')) {
-    digits = '+91' + digits.replace(/^91/, '');
+  // If user pasted with country code (starts 91 and is 12 digits), strip leading 91
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
   }
 
-  // Keep +91 prefix + at most 10 more digits
-  const prefix = '+91';
-  const rest = digits.slice(3).replace(/\D/g, '').slice(0, 10);
-  return prefix + rest;
+  // Cap to 10 digits
+  digits = digits.slice(0, 10);
+  return '+91' + digits;
 };
 
+/** Returns error string or '' if valid / empty */
 const validatePhone = (value) => {
-  if (!value || value === '+91') return ''; // empty is allowed
-  if (!INDIAN_PHONE_RE.test(value))
-    return 'Enter a valid Indian number: +91 followed by 10 digits (first digit 6–9)';
+  // Strip +91 to get bare digits
+  const digits = value.replace(/^\+91/, '');
+  if (!digits) return '';                    // empty is fine
+  if (!INDIAN_PHONE_RE.test(digits))
+    return 'Enter a valid 10-digit Indian mobile number (starts with 6–9)';
   return '';
 };
+
+/** Strip display prefix before sending to API */
+const phoneForApi = (value) => value.replace(/^\+91/, '');
+
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -186,7 +191,10 @@ const Dashboard = () => {
   /* Sync form when user loads */
   useEffect(() => {
     if (user) {
-      setPhone(user.phone || '');
+      // DB stores 10 bare digits; show with +91 prefix for display
+      const raw = user.phone || '';
+      const display = raw && !raw.startsWith('+91') ? '+91' + raw : raw;
+      setPhone(display);
       setCity(user.city  || '');
       setPhoneError('');
     }
@@ -247,7 +255,8 @@ const Dashboard = () => {
       return;
     }
     setProfileSaving(true);
-    const result = await updateProfile({ phone, city });
+    // Send bare 10 digits (strip +91) — backend stores without country code
+    const result = await updateProfile({ phone: phoneForApi(phone), city });
     setProfileSaving(false);
     if (result?.success) {
       toast.success('Profile updated!');
