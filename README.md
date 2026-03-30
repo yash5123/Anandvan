@@ -38,7 +38,6 @@
 - [🛠️ Tech Stack](#️-tech-stack)
 - [📡 API Reference](#-api-reference)
 - [🚀 Getting Started](#-getting-started)
-- [🔑 Environment Variables](#-environment-variables)
 - [🌐 Deployment](#-deployment)
 - [🔒 Security](#-security)
 - [📊 Village Data](#-village-data)
@@ -47,16 +46,32 @@
 
 ## 🏡 About the Project
 
-**AnandVan** (also known as Anandwan) is a real ashram-village in **Warora, Maharashtra, India**, founded by Dr. Vikas Amte under Maharogi Sewa Samiti. The village is home to over **1,757 residents** — including differently-abled individuals, leprosy survivors, and their families — who practice organic farming, artisan crafts, and community-led self-reliance.
+**AnandVan** (also known as Anandwan) is a self-sustaining ashram-village nestled in **Warora, Chandrapur, Maharashtra, India**. Founded by the legendary social activist **Dr. Vikas Amte** under the Maharogi Sewa Samiti, AnandVan is not just a village — it is a **living philosophy** of compassion, dignity, and self-reliance.
 
-This web application is AnandVan's **complete digital presence**, built to:
+The village is home to over **1,757 residents** — leprosy survivors, blind and deaf individuals, physically challenged persons, and their families — all living, working, and thriving together in a community built on mutual care. Residents run their own farms, weave their own fabrics, craft their own goods, and manage their own lives with remarkable independence.
 
-| 🎯 Purpose | 💡 How |
-|---|---|
-| 🛒 Reach global buyers | Handcrafted products shop with cart + payments |
-| 💝 Accept donations | Secure donation portal with leaderboard |
-| 🌾 Share the village story | Census data, timelines, resident spotlights |
-| 👤 Build trust | Personal dashboards with order and donation history |
+### 🌍 Why This App Exists
+
+Despite the extraordinary work happening at AnandVan, the community had **no digital presence** to connect with the outside world. Handcrafted products made by residents had no way to reach buyers beyond local markets. Donors had no transparent way to contribute or track their impact. The village's incredible story had no platform to be told.
+
+**This application changes that.**
+
+### 🎯 What It Does
+
+| Purpose | Function | Who it helps |
+|---|---|---|
+| 🛒 **Artisan Shop** | Lets buyers purchase handmade products (sarees, kurtas, bags, home goods) crafted by AnandVan residents | Global buyers who want ethical, meaningful goods |
+| 💝 **Donation Portal** | Accepts one-time or monthly donations with leaderboard, success animations, and 80G tax receipts | Donors who want to contribute meaningfully |
+| 👤 **User Dashboard** | Shows personal order history, donation receipts, and profile management | Returning users and loyal supporters |
+| 🏘️ **Village Story** | Shares census data, resident spotlights, impact statistics, and the village timeline | Anyone curious about AnandVan's mission and people |
+| 🖼️ **Community Gallery** | Presents life at AnandVan through photography | Storytelling and awareness |
+| 🌙 **Dark / Light Mode** | Full theme toggle with smooth transitions | All users, all environments |
+
+### 💚 The Mission Behind the Code
+
+Every product sold on this platform is traced back to the artisan who made it — a real person at AnandVan whose craft is their livelihood and their dignity. Every donation recorded goes directly toward **medical care, housing, raw materials, and education** for the community's most vulnerable members.
+
+This is not just an e-commerce app. It is a **bridge between people of extraordinary resilience and a world that wants to support them.**
 
 ---
 
@@ -274,36 +289,7 @@ http://localhost:5000/api/auth/google/callback
 
 ---
 
-## 🔑 Environment Variables
 
-### Backend (`backend/.env`)
-
-| Variable | Required | Description |
-|---|---|---|
-| `MONGODB_URI` | ✅ | MongoDB Atlas connection string |
-| `GOOGLE_CLIENT_ID` | ✅ | Google OAuth Client ID |
-| `GOOGLE_CLIENT_SECRET` | ✅ | Google OAuth Client Secret |
-| `JWT_SECRET` | ✅ | Min 32-char random secret |
-| `RAZORPAY_KEY_ID` | ❌ | Razorpay Key ID |
-| `RAZORPAY_KEY_SECRET` | ❌ | Razorpay Key Secret |
-| `CLOUDINARY_CLOUD_NAME` | ✅ | Cloudinary cloud name |
-| `CLOUDINARY_API_KEY` | ✅ | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | ✅ | Cloudinary API secret |
-| `SMTP_EMAIL` | ✅ | Gmail address for sending emails |
-| `SMTP_PASSWORD` | ✅ | Gmail App Password |
-| `FRONTEND_URL` | ✅ | Vercel deployment URL (for CORS) |
-| `NODE_ENV` | ✅ | `development` or `production` |
-
-### Frontend (`frontend/.env.local`)
-
-| Variable | Required | Description |
-|---|---|---|
-| `VITE_API_URL` | ✅ | Backend API base URL |
-| `VITE_RAZORPAY_KEY_ID` | ❌ | Razorpay publishable key |
-
-> ⚠️ Never commit `.env` or `.env.local` — only `.env.example` files are in the repo.
-
----
 
 ## 🌐 Deployment
 
@@ -368,25 +354,14 @@ http://localhost:5000/api/auth/google/callback
 
 ---
 
-## 📞 Contact
-
 <div align="center">
-
-**Maharogi Sewa Samiti — AnandWan**
-At & Post Anandwan, Tal. Warora, Dist. Chandrapur, Maharashtra — 442914
-
-📞 `+91-7176-282034` &nbsp;|&nbsp; 📧 `anandwan@gmail.com` &nbsp;|&nbsp; 📘 [Facebook](https://www.facebook.com/Anandwansmartvillage/)
-
-</div>
 
 ---
 
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=20&duration=3000&pause=2000&color=4A7C59&center=true&vCenter=true&width=600&lines=Every+purchase+empowers+a+life.;Every+donation+seeds+hope.;Thank+you+for+being+part+of+Anandvan+🌿" alt="Footer typing" />
+⭐ **If this project inspired you, please give it a star!** ⭐
 
 <br/>
 
-⭐ **If this project inspired you, please give it a star!** ⭐
+*Made with ❤️ for the people of AnandVan — every line of code is in service of their story.*
 
 </div>
