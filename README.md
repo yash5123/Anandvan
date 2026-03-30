@@ -1,255 +1,176 @@
-# 🌿 AnandVan — Artisan Crafts & Organic Farm Resort
+<div align="center">
 
-> *"A community born out of compassion, dedicated to empowering physically challenged artisans and promoting organic, sustainable living."*
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=40&duration=3000&pause=1000&color=4A7C59&center=true&vCenter=true&width=700&lines=🌿+AnandVan;Artisan+Crafts+%26+Organic+Living;Empowering+Lives+Through+Community" alt="Typing SVG" />
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://anandvan-delta.vercel.app)
-[![Backend](https://img.shields.io/badge/Backend-Render-blue?style=for-the-badge&logo=render)](https://anandvan.onrender.com)
+<br/>
+
+<p align="center">
+  <em>"A community born out of compassion — empowering physically challenged artisans and promoting organic, sustainable living."</em>
+</p>
+
+<br/>
+
+[![Live Site](https://img.shields.io/badge/🌐%20Live%20Site-AnandVan-4A7C59?style=for-the-badge&logoColor=white)](https://anandvan-delta.vercel.app)
+&nbsp;
+[![GitHub](https://img.shields.io/badge/⭐%20Star%20on%20GitHub-yash5123%2FAnandvan-181717?style=for-the-badge&logo=github)](https://github.com/yash5123/Anandvan)
+&nbsp;
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Node](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js)](https://nodejs.org)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org)
+
+<br/>
+
+![React](https://img.shields.io/badge/React%2018-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+
+</div>
 
 ---
 
 ## 📖 Table of Contents
 
-- [About the Project](#-about-the-project)
-- [Live Links](#-live-links)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [API Reference](#-api-reference)
-- [Database Schema](#-database-schema)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Deployment](#-deployment)
-- [Contributing](#-contributing)
+- [🏡 About](#-about-the-project)
+- [✨ Features](#-features)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [📡 API Reference](#-api-reference)
+- [🚀 Getting Started](#-getting-started)
+- [🔑 Environment Variables](#-environment-variables)
+- [🌐 Deployment](#-deployment)
+- [🔒 Security](#-security)
+- [📊 Village Data](#-village-data)
 
 ---
 
 ## 🏡 About the Project
 
-**AnandVan** (also known as Anandwan) is a real ashram/village in Warora, Maharashtra, India, founded by Dr. Vikas Amte under Maharogi Sewa Samiti. The village is home to over 1,757 residents, including differently-abled individuals, leprosy survivors, and their families. AnandVan practices organic farming, artisan crafts, and community-led self-reliance.
+**AnandVan** (also known as Anandwan) is a real ashram-village in **Warora, Maharashtra, India**, founded by Dr. Vikas Amte under Maharogi Sewa Samiti. The village is home to over **1,757 residents** — including differently-abled individuals, leprosy survivors, and their families — who practice organic farming, artisan crafts, and community-led self-reliance.
 
-This web application serves as AnandVan's **digital presence**, enabling:
-- **Global reach** for handcrafted products made by AnandVan artisans
-- **Secure online donations** to fund medical care, housing, and raw materials
-- **Community storytelling** — showcasing residents, their crafts, and the village's census data
-- **Transparency** — donors can track their contributions through a personal dashboard
+This web application is AnandVan's **complete digital presence**, built to:
 
----
-
-## 🔗 Live Links
-
-| Service | URL |
+| 🎯 Purpose | 💡 How |
 |---|---|
-| 🌐 Frontend (Vercel) | https://anandvan-delta.vercel.app |
-| ⚙️ Backend API (Render) | https://anandvan.onrender.com/api/health |
-| 📦 GitHub Repository | https://github.com/yash5123/Anandvan |
+| 🛒 Reach global buyers | Handcrafted products shop with cart + payments |
+| 💝 Accept donations | Secure donation portal with leaderboard |
+| 🌾 Share the village story | Census data, timelines, resident spotlights |
+| 👤 Build trust | Personal dashboards with order and donation history |
 
 ---
 
 ## ✨ Features
 
-### 🛍️ Artisan Shop
-- Browse handcrafted products across categories: **Sarees, Kurtas & Kurtis, Shawls & Dupattas, Kids' Wear, Accessories**
-- Full-text search across product names, descriptions, and fabric types
-- Filter by category, price range, color, and fabric
-- Product pages with image galleries (Cloudinary-hosted) and artisan bios
-- **Cart system** with localStorage persistence — requires Google login to add items
-- Order placement with Cash on Delivery and Razorpay payment support
-- Sequential order numbering (`#0001` to `#9999`) with auto-wrap
+<details>
+<summary>🛍️ <strong>Artisan Shop</strong></summary>
+<br/>
 
-### 💳 Donation System
-- One-time or monthly recurring donations
-- Preset amounts (₹500, ₹1,000, ₹2,000, ₹5,000) or custom entry
-- Live **Community Leaderboard** displaying recent supporters
-- Animated success modal with donor name and amount
-- 80G tax exemption receipt sent via email (Gmail SMTP)
-- Donation history viewable in user dashboard with printable receipts
+- Browse products across **5 categories**: Sarees, Kurtas & Kurtis, Shawls & Dupattas, Kids' Wear, Accessories
+- Full-text **search** across names, descriptions, and fabric types
+- **Filter** by category, price range, color, and fabric
+- Product pages with **Cloudinary** image galleries and artisan bios
+- **Persistent cart** (localStorage) — requires Google login to checkout
+- **Razorpay** payment integration + Cash on Delivery
+- Sequential order numbers `#0001–#9999` with auto-wrap
 
-### 🔐 Authentication
+</details>
+
+<details>
+<summary>💝 <strong>Donation System</strong></summary>
+<br/>
+
+- One-time or **monthly recurring** donations
+- Preset amounts (**₹500, ₹1,000, ₹2,000, ₹5,000**) or any custom amount
+- Live **Community Leaderboard** of recent supporters
+- Animated **success modal** on donation completion
+- **80G tax receipt** sent automatically via Gmail
+- Full donation history with **printable receipts** in dashboard
+
+</details>
+
+<details>
+<summary>🔐 <strong>Authentication</strong></summary>
+<br/>
+
 - **Google OAuth 2.0** via Passport.js — one-click sign in
-- Session managed via `httpOnly` JWT cookie (no token exposed to JS)
-- Protected routes — dashboard requires authentication
-- New users receive a welcome email and land on `/welcome` page
-- Returning users redirected to `/dashboard`
+- Session via `httpOnly` JWT cookie — no token exposed to JavaScript
+- New users → `/welcome` page + welcome email
+- Returning users → `/dashboard`
+- Cart add is **auth-gated** with a toast prompting Google login
 
-### 👤 User Dashboard
-- **Profile Info** — view and edit phone number (Indian +91 format) and city
-- **GPS Auto-detect City** — uses BigDataCloud reverse geocode API (no API key required for client)
-- **Order History** — full order table with status badges, item names, and totals
-- **Mark as Delivered** — users can self-confirm delivery
-- **My Donations** — history with printable PDF-style receipts
-- **Settings** — Google account info, sign out
+</details>
 
-### 🏘️ Village Dashboard (About Page)
-- Live census data (2011) auto-seeded on every backend deploy
-- Population breakdown: total, male, female, SC, ST
-- Literacy rate, sex ratio, illiteracy rate
-- Interactive charts and summary stat cards
-- Google Maps embed for exact location
+<details>
+<summary>👤 <strong>User Dashboard</strong></summary>
+<br/>
 
-### 🌟 Homepage
-- Animated **Hero** section with floating decorative elements
-- **Impact Marquee** scrolling real statistics
-- **Impact Stats** — key numbers (residents, products, years, donations)
-- **Our Story** timeline — history of Anandvan
-- **Featured Products** strip linked to the shop
+- 📋 **Profile** — edit phone (Indian +91 format) and city
+- 📍 **GPS City Detect** — BigDataCloud reverse geocode (no API key needed)
+- 📦 **Order History** — status badges, item names, totals, mark as delivered
+- 💚 **Donation History** — full list with printable PDF-style receipts
+- ⚙️ **Settings** — Google account info, role, member since date, sign out
+
+</details>
+
+<details>
+<summary>🏘️ <strong>Village Dashboard (About Page)</strong></summary>
+<br/>
+
+- Live **Census 2011 data** auto-seeded on every backend deploy
+- Population, SC/ST, literacy, sex ratio fact cards
+- Interactive **charts** and stat summaries
+- **Google Maps** embed for exact village location
+
+</details>
+
+<details>
+<summary>🏠 <strong>Homepage</strong></summary>
+<br/>
+
+- Animated **Hero** with floating decorative elements
+- **Impact Marquee** scrolling real-time statistics
+- Village **History Timeline** with milestones
+- **Featured Products** strip from shop
 - **Resident Spotlight** — showcasing individual artisans
-- **Pillars** section — AnandVan's core values
 - **Newsletter** signup with sparkle animation
 - **Floating Donate Widget** — persistent across all pages
 
-### 🖼️ Community Gallery
-- Lightbox photo gallery with smooth zoom and navigation
-- Photos of life at AnandVan
-
-### 🌙 Dark / Light Mode
-- Full theme toggle using `data-theme` attribute
-- Persistent preference, smooth transitions across all components
+</details>
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-| Layer | Technology |
+### 🖥️ Frontend
+
+| Technology | Purpose |
 |---|---|
-| Framework | React 18 + Vite |
-| Styling | TailwindCSS v4 |
-| Routing | React Router v6 |
-| Animations | Framer Motion |
-| HTTP Client | Axios (with `withCredentials: true`) |
-| State | React Context API (`AuthContext`, `CartContext`) |
-| Icons | Lucide React |
-| Toasts | React Hot Toast |
-| Deployment | Vercel |
+| ⚛️ React 18 + Vite | UI framework + dev server |
+| 🎨 TailwindCSS v4 | Utility-first styling |
+| 🔀 React Router v6 | Client-side routing |
+| 🎬 Framer Motion | Page transitions, animations |
+| 🌐 Axios | API calls with `withCredentials` |
+| 🗃️ React Context API | Auth & Cart global state |
+| 🔔 React Hot Toast | Notifications |
+| 🖱️ Lucide React | Icon set |
+| 🚀 Vercel | Hosting + SPA redirect rules |
 
-### Backend
-| Layer | Technology |
+### ⚙️ Backend
+
+| Technology | Purpose |
 |---|---|
-| Runtime | Node.js 18+ |
-| Framework | Express.js |
-| Database | MongoDB Atlas (Mongoose ODM) |
-| Auth | Passport.js (Google OAuth 2.0) + JWT (httpOnly cookies) |
-| File Uploads | Multer (memory storage) + Cloudinary |
-| Email | Nodemailer (Gmail SMTP) |
-| Security | Helmet, CORS, express-rate-limit |
-| Logging | Morgan |
-| Deployment | Render |
-
----
-
-## 📁 Project Structure
-
-```
-anandvan/
-├── frontend/                        # React + Vite application
-│   ├── public/
-│   │   ├── favicon.svg
-│   │   └── images/                  # Static product/banner images
-│   ├── src/
-│   │   ├── api/
-│   │   │   └── axios.js             # Axios instance w/ baseURL + 401 interceptor
-│   │   ├── components/
-│   │   │   ├── common/
-│   │   │   │   ├── CustomCursor.jsx
-│   │   │   │   ├── FloatingDonateWidget.jsx
-│   │   │   │   ├── Footer.jsx
-│   │   │   │   ├── LoadingScreen.jsx
-│   │   │   │   ├── Navbar.jsx
-│   │   │   │   ├── ProductCard.jsx
-│   │   │   │   ├── ProtectedRoute.jsx
-│   │   │   │   ├── ScrollProgress.jsx
-│   │   │   │   └── WeatherWidget.jsx
-│   │   │   ├── home/
-│   │   │   │   ├── DonationBanner.jsx
-│   │   │   │   ├── FeaturedProducts.jsx
-│   │   │   │   ├── FloatingHeroElements.jsx
-│   │   │   │   ├── Hero.jsx
-│   │   │   │   ├── HistoryTimeline.jsx
-│   │   │   │   ├── ImpactMarquee.jsx
-│   │   │   │   ├── ImpactStats.jsx
-│   │   │   │   ├── NewsletterSparkle.jsx
-│   │   │   │   ├── OurStory.jsx
-│   │   │   │   ├── Pillars.jsx
-│   │   │   │   └── ResidentSpotlight.jsx
-│   │   │   ├── shop/
-│   │   │   │   ├── CartDrawer.jsx
-│   │   │   │   └── ProductDetail.jsx
-│   │   │   ├── ui/
-│   │   │   │   ├── AnimatedContent.jsx
-│   │   │   │   ├── AnimatedList.jsx
-│   │   │   │   ├── BorderGlow.jsx
-│   │   │   │   ├── ClickSpark.jsx
-│   │   │   │   ├── LightRays.jsx
-│   │   │   │   └── ThemeToggle.jsx
-│   │   │   └── village/             # Village/About page components
-│   │   ├── context/
-│   │   │   ├── AuthContext.jsx      # Google OAuth, user state, logout
-│   │   │   └── CartContext.jsx      # Cart CRUD, localStorage sync, auth guard
-│   │   ├── pages/
-│   │   │   ├── About.jsx            # Village data + census stats
-│   │   │   ├── Community.jsx        # Photo gallery + lightbox
-│   │   │   ├── Dashboard.jsx        # User account, orders, donations
-│   │   │   ├── Donate.jsx           # Donation form + leaderboard
-│   │   │   ├── Home.jsx             # Homepage composition
-│   │   │   ├── Login.jsx            # Google login page
-│   │   │   ├── Shop.jsx             # Product listing + filters
-│   │   │   └── Welcome.jsx          # New user landing page
-│   │   ├── App.jsx                  # Router + providers setup
-│   │   └── main.jsx                 # React DOM render entrypoint
-│   ├── index.html                   # SEO meta tags, OG tags, title
-│   ├── vercel.json                  # SPA rewrite rule for Vercel
-│   ├── vite.config.js
-│   └── tailwind.config.js
-│
-├── backend/                         # Node.js + Express API
-│   ├── src/
-│   │   ├── config/
-│   │   │   ├── cloudinary.js        # Cloudinary SDK config + upload helper
-│   │   │   ├── db.js                # Mongoose connect + reconnect handlers
-│   │   │   ├── email.js             # Nodemailer transporter + sendEmail()
-│   │   │   └── passport.js          # Google OAuth strategy
-│   │   ├── middleware/
-│   │   │   ├── admin.js             # requireAdmin middleware
-│   │   │   ├── auth.js              # requireAuth, generateToken, setTokenCookie
-│   │   │   ├── errorHandler.js      # Global Express error handler
-│   │   │   ├── rateLimiter.js       # generalLimiter + authLimiter
-│   │   │   └── upload.js            # Multer + Cloudinary upload middleware
-│   │   ├── models/
-│   │   │   ├── Counter.js           # Auto-increment order numbers
-│   │   │   ├── Donation.js
-│   │   │   ├── Gallery.js
-│   │   │   ├── Order.js
-│   │   │   ├── Product.js
-│   │   │   ├── Resident.js
-│   │   │   ├── User.js
-│   │   │   └── Village.js
-│   │   ├── routes/
-│   │   │   ├── admin.js             # Admin CRUD for products/residents/orders
-│   │   │   ├── auth.js              # Google OAuth routes + /me + logout
-│   │   │   ├── donations.js         # POST /mock-donate, GET /leaderboard
-│   │   │   ├── gallery.js           # Gallery images
-│   │   │   ├── orders.js            # User orders CRUD
-│   │   │   ├── products.js          # Product listing, search, single product
-│   │   │   ├── residents.js         # Artisan profiles
-│   │   │   ├── users.js             # /me/profile, /me/orders, /me/donations
-│   │   │   └── village.js           # Census data endpoint
-│   │   ├── seed/
-│   │   │   ├── seedData.js          # Product/Resident seed scripts
-│   │   │   └── seedVillage.js       # Village census data seed
-│   │   ├── utils/
-│   │   │   └── emailTemplates.js    # Welcome email HTML template
-│   │   ├── app.js                   # Express app setup, middleware, routes
-│   │   └── server.js                # DB connect, auto-seed, server start
-│   ├── .env.example                 # Template for all required env vars
-│   └── package.json
-│
-├── .gitignore                       # Comprehensive ignore rules
-├── .env.example                     # Root-level env example (if monorepo)
-└── README.md
-```
+| 🟢 Node.js 18+ | Server runtime |
+| 🚂 Express.js | REST API framework |
+| 🍃 MongoDB + Mongoose | Database + ODM |
+| 🔑 Passport.js (Google) | OAuth 2.0 authentication |
+| 🍪 JWT (httpOnly cookies) | Secure session management |
+| ☁️ Cloudinary + Multer | Image upload (memory storage) |
+| 📧 Nodemailer | Gmail SMTP email sending |
+| 🛡️ Helmet + CORS | Security headers |
+| 🚦 express-rate-limit | API rate limiting |
+| 📜 Morgan | HTTP request logging |
+| 🌐 Render | Cloud hosting |
 
 ---
 
@@ -257,153 +178,53 @@ anandvan/
 
 Base URL: `https://anandvan.onrender.com/api`
 
-### Authentication
+### 🔑 Authentication
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `GET` | `/auth/google` | Public | Initiate Google OAuth flow |
-| `GET` | `/auth/google/callback` | Public | Google OAuth callback |
-| `GET` | `/auth/me` | 🔒 Required | Get current authenticated user |
-| `POST` | `/auth/logout` | Public | Clear auth cookie, end session |
+| `GET` | `/auth/google` | Public | Start Google OAuth flow |
+| `GET` | `/auth/google/callback` | Public | OAuth callback handler |
+| `GET` | `/auth/me` | 🔒 | Get current user |
+| `POST` | `/auth/logout` | Public | Clear cookie + end session |
 
-### Products
+### 🛍️ Products
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `GET` | `/products` | Public | List products — supports `?category=&search=&minPrice=&maxPrice=&sort=&page=&limit=` |
-| `GET` | `/products/featured` | Public | Get up to 6 featured in-stock products |
-| `GET` | `/products/by-resident/:id` | Public | Products made by a specific artisan |
-| `GET` | `/products/:slug` | Public | Single product detail + 3 related products |
+| `GET` | `/products` | Public | List with `?category=&search=&minPrice=&maxPrice=&sort=&page=&limit=` |
+| `GET` | `/products/featured` | Public | Up to 6 featured in-stock products |
+| `GET` | `/products/by-resident/:id` | Public | Products by a specific artisan |
+| `GET` | `/products/:slug` | Public | Single product + 3 related |
 
-### Orders
+### 📦 Orders
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `POST` | `/orders` | 🔒 Required | Create a new order |
-| `GET` | `/orders/:id` | 🔒 Required | Get single order detail |
-| `PATCH` | `/orders/:id/deliver` | 🔒 Required | Mark order as delivered (user self-confirm) |
+| `POST` | `/orders` | 🔒 | Create a new order |
+| `GET` | `/orders/:id` | 🔒 | Get order detail |
+| `PATCH` | `/orders/:id/deliver` | 🔒 | Mark as delivered |
 
-### Donations
+### 💝 Donations
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `POST` | `/donations/mock-donate` | Public | Record a donation (no payment gateway) |
-| `GET` | `/donations/leaderboard` | Public | Get recent supporters — `?limit=5` |
+| `POST` | `/donations/mock-donate` | Public | Record a donation |
+| `GET` | `/donations/leaderboard` | Public | Recent supporters `?limit=5` |
 
-### Users (Self)
+### 👤 Users (Self)
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `PUT` | `/users/me/profile` | 🔒 Required | Update phone and city |
-| `GET` | `/users/me/orders` | 🔒 Required | Get all orders for the current user |
-| `GET` | `/users/me/donations` | 🔒 Required | Get all donations for the current user |
+| `PUT` | `/users/me/profile` | 🔒 | Update phone + city |
+| `GET` | `/users/me/orders` | 🔒 | All user orders |
+| `GET` | `/users/me/donations` | 🔒 | All user donations |
 
-### Village / Census
+### 🏘️ Village & Health
+
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `GET` | `/village` | Public | Get full Anandvan census and demographic data |
-
-### Health
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/health` | Public | API health check — returns status + timestamp |
-
----
-
-## 🗄️ Database Schema
-
-### User
-```js
-{
-  googleId: String,       // from Google OAuth
-  name: String,
-  email: String,
-  photo: String,          // Google profile picture URL
-  phone: String,          // 10-digit Indian mobile
-  city: String,
-  role: 'user' | 'admin',
-  timestamps: true
-}
-```
-
-### Product
-```js
-{
-  name: String,
-  description: String,
-  price: Number,
-  category: 'Sarees' | 'Kurtas & Kurtis' | 'Shawls & Dupattas' | "Kids' Wear" | 'Accessories',
-  fabric: String,
-  colors: [String],
-  sizes: [String],
-  images: [String],       // Cloudinary URLs
-  madeBy: ObjectId,       // ref: Resident
-  stock: Number,
-  featured: Boolean,
-  slug: String,           // auto-generated, unique
-  timestamps: true
-}
-```
-
-### Order
-```js
-{
-  user: ObjectId,         // ref: User
-  items: [{
-    product: ObjectId,
-    productName: String,
-    productImage: String,
-    quantity: Number,
-    price: Number
-  }],
-  total: Number,
-  roundUpDonation: Number,
-  address: {
-    fullName, line1, line2, city, state, pincode, phone
-  },
-  razorpayOrderId: String,
-  razorpayPaymentId: String,
-  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled',
-  orderNumber: Number,    // auto-incremented 1–9999
-  timestamps: true
-}
-```
-
-### Donation
-```js
-{
-  name: String,
-  email: String,
-  amount: Number,
-  cause: String,
-  frequency: 'one-time' | 'monthly',
-  message: String,
-  razorpayPaymentId: String,
-  timestamps: true
-}
-```
-
-### Resident (Artisan)
-```js
-{
-  name, slug, bio,
-  craftSpecialty: String,
-  photos: [String],
-  timestamps: true
-}
-```
-
-### Village (Census)
-```js
-{
-  name: 'Anandvan',
-  villageCode: '540197',
-  areaSqKm: Number,
-  address: { full, plus_code, locality, hamlet, village, taluka, district, state, pincode },
-  coordinates: { lat, lng },
-  demographics: { population, sc_population, st_population, households },
-  literacy: { literate, illiterate },
-  derived: { literacy_rate, sc_share, st_share, sex_ratio, illiteracy_rate },
-  facilities: { bus, electricity, education, medical, tap_water, communication },
-  metadata: { data_source, census_year, confidence },
-  timestamps: true
-}
-```
+| `GET` | `/village` | Public | Full census and demographic data |
+| `GET` | `/health` | Public | API health check |
 
 ---
 
@@ -411,59 +232,45 @@ Base URL: `https://anandvan.onrender.com/api`
 
 ### Prerequisites
 
-- **Node.js** v18 or higher
-- **npm** v9 or higher
-- A **MongoDB Atlas** account (free tier works)
-- A **Google Cloud** project with OAuth 2.0 credentials
-- A **Cloudinary** account (free tier works)
+- ![Node](https://img.shields.io/badge/Node.js-v18+-339933?style=flat-square&logo=node.js) 
+- ![npm](https://img.shields.io/badge/npm-v9+-CB3837?style=flat-square&logo=npm)
+- MongoDB Atlas account (free tier)
+- Google Cloud project with OAuth 2.0 credentials
+- Cloudinary account (free tier)
 
-### 1. Clone the Repository
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/yash5123/Anandvan.git
 cd Anandvan
 ```
 
-### 2. Set Up the Backend
+### 2️⃣ Set Up the Backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env
-# Fill in all values in .env (see Environment Variables section below)
-npm run dev
+cp .env.example .env   # fill in all values
+npm run dev            # starts on http://localhost:5000
 ```
 
-The backend will start on `http://localhost:5000`. On first run:
-- MongoDB connection is established
-- The Anandvan Village census data is automatically seeded (upsert — safe to run repeatedly)
+> 💡 On first run, the Village census data is **auto-seeded** into MongoDB — no manual step needed.
 
-### 3. Set Up the Frontend
-
-Open a new terminal:
+### 3️⃣ Set Up the Frontend
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local
-# Set VITE_API_URL=http://localhost:5000/api in .env.local
-npm run dev
+cp .env.example .env.local   # set VITE_API_URL=http://localhost:5000/api
+npm run dev                   # starts on http://localhost:5173
 ```
 
-The frontend will start on `http://localhost:5173`.
+### 4️⃣ Configure Google OAuth Redirect
 
-### 4. Configure Google OAuth Redirect URI
-
-In your [Google Cloud Console](https://console.cloud.google.com/):
-1. Go to **APIs & Services → Credentials → OAuth 2.0 Client IDs**
-2. Add this **Authorised redirect URI**:
-   ```
-   http://localhost:5000/api/auth/google/callback
-   ```
-3. For production, also add:
-   ```
-   https://your-render-backend.onrender.com/api/auth/google/callback
-   ```
+In [Google Cloud Console](https://console.cloud.google.com/) → Credentials → OAuth Client ID → add:
+```
+http://localhost:5000/api/auth/google/callback
+```
 
 ---
 
@@ -473,29 +280,28 @@ In your [Google Cloud Console](https://console.cloud.google.com/):
 
 | Variable | Required | Description |
 |---|---|---|
-| `PORT` | ❌ | Server port (default: `5000`) |
-| `NODE_ENV` | ✅ | `development` or `production` |
-| `MONGODB_URI` | ✅ | Full MongoDB Atlas connection string |
+| `MONGODB_URI` | ✅ | MongoDB Atlas connection string |
 | `GOOGLE_CLIENT_ID` | ✅ | Google OAuth Client ID |
 | `GOOGLE_CLIENT_SECRET` | ✅ | Google OAuth Client Secret |
-| `JWT_SECRET` | ✅ | Min 32 character random string for signing JWT |
-| `RAZORPAY_KEY_ID` | ❌ | Razorpay Key ID (for payment integration) |
+| `JWT_SECRET` | ✅ | Min 32-char random secret |
+| `RAZORPAY_KEY_ID` | ❌ | Razorpay Key ID |
 | `RAZORPAY_KEY_SECRET` | ❌ | Razorpay Key Secret |
 | `CLOUDINARY_CLOUD_NAME` | ✅ | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | ✅ | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | ✅ | Cloudinary API secret |
-| `SMTP_EMAIL` | ✅ | Gmail address used to send emails |
-| `SMTP_PASSWORD` | ✅ | Gmail App Password (not your normal password) |
-| `FRONTEND_URL` | ✅ | The full Vercel URL (for CORS + OAuth redirect) |
+| `SMTP_EMAIL` | ✅ | Gmail address for sending emails |
+| `SMTP_PASSWORD` | ✅ | Gmail App Password |
+| `FRONTEND_URL` | ✅ | Vercel deployment URL (for CORS) |
+| `NODE_ENV` | ✅ | `development` or `production` |
 
 ### Frontend (`frontend/.env.local`)
 
 | Variable | Required | Description |
 |---|---|---|
-| `VITE_API_URL` | ✅ | Backend API base URL e.g. `https://your-backend.onrender.com/api/v1` |
-| `VITE_RAZORPAY_KEY_ID` | ❌ | Razorpay publishable key (public, safe to expose) |
+| `VITE_API_URL` | ✅ | Backend API base URL |
+| `VITE_RAZORPAY_KEY_ID` | ❌ | Razorpay publishable key |
 
-> ⚠️ **Never commit `.env` or `.env.local`** — they are gitignored. Only `.env.example` files are committed.
+> ⚠️ Never commit `.env` or `.env.local` — only `.env.example` files are in the repo.
 
 ---
 
@@ -503,92 +309,84 @@ In your [Google Cloud Console](https://console.cloud.google.com/):
 
 ### Frontend → Vercel
 
-1. Connect your GitHub repo in the [Vercel Dashboard](https://vercel.com)
-2. Set **Root Directory** to `frontend`
-3. Set **Build Command** to `npm run build`
-4. Set **Output Directory** to `dist`
-5. Add all `VITE_*` environment variables in the Vercel dashboard
-6. The `vercel.json` at `frontend/vercel.json` handles SPA routing:
-   ```json
-   { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
-   ```
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| SPA Rewrite | Handled by `vercel.json` |
 
 ### Backend → Render
 
-1. Create a new **Web Service** in [Render](https://render.com)
-2. Set **Root Directory** to `backend`
-3. Set **Build Command** to `npm install`
-4. Set **Start Command** to `npm start` (runs `node server.js`)
-5. Add all backend environment variables in Render's **Environment** section
-6. Enable **Auto-Deploy** from the `main` branch
-
-> 💡 On every Render deploy, the server auto-seeds the Village census data. This is an upsert operation and is safe to run every time.
+| Setting | Value |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Auto-Deploy | ✅ On push to `main` |
 
 ---
 
-## 🔒 Security Notes
+## 🔒 Security
 
-- **JWT auth cookie** is `httpOnly`, `secure` (in production), and `sameSite: none` — this prevents XSS and CSRF attacks.
-- **Helmet** is applied globally for security headers.
-- **Rate limiting** is applied to `/api/auth` routes (stricter) and all routes (general limiter via `express-rate-limit`).
-- **CORS** is restricted to `FRONTEND_URL` only.
-- **No secrets** are stored in source code — all via `process.env`.
-- Cloudinary uploads use memory storage (file never hits disk on the server).
+| Feature | Implementation |
+|---|---|
+| 🍪 Session | `httpOnly`, `secure`, `sameSite: none` JWT cookie |
+| 🛡️ Headers | Helmet.js on all routes |
+| 🚦 Rate Limiting | Stricter on `/auth`, general on all routes |
+| 🌐 CORS | Restricted to `FRONTEND_URL` only |
+| ☁️ Uploads | Memory storage — files never touch server disk |
+| 🔐 Secrets | All via `process.env`, zero in source code |
 
 ---
 
 ## 📊 Village Data
 
-All village data comes from **Census of India 2011** via [VillageInfo.org](https://villageinfo.org/village/540197). Key stats:
+> Source: **Census of India 2011** · [VillageInfo.org/540197](https://villageinfo.org/village/540197)
 
-| Metric | Value |
+| 📈 Metric | 🔢 Value |
 |---|---|
-| Total Population | 1,757 |
-| Male / Female | 873 / 884 |
-| Households | 453 |
-| Literacy Rate | 57.31% |
-| SC Population | 265 (15.08%) |
-| ST Population | 271 (15.42%) |
-| Sex Ratio | 1,013 per 1,000 males |
-| Area | ~373 sq km |
-| Location | Warora, Chandrapur, Maharashtra |
+| 👥 Total Population | 1,757 |
+| 👨 Male / 👩 Female | 873 / 884 |
+| 🏠 Households | 453 |
+| 📚 Literacy Rate | 57.31% |
+| ♿ SC Population | 265 (15.08%) |
+| 🌿 ST Population | 271 (15.42%) |
+| ⚖️ Sex Ratio | 1,013 per 1,000 males |
+| 📍 Location | Warora, Chandrapur, Maharashtra |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how to get started:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Make your changes following the existing code style
-4. Test your changes locally (both frontend and backend)
-5. Commit with a clear message: `git commit -m "feat: add your feature"`
-6. Push: `git push origin feature/your-feature-name`
-7. Open a Pull Request against `main`
-
-### Code Style
-- Frontend: ESLint + Prettier (React best practices)
-- Backend: CommonJS modules, try/catch on all async controllers
-- All API responses follow `{ success: true/false, data/message }` format
+1. 🍴 Fork the repository
+2. 🌿 Create a branch: `git checkout -b feature/your-feature`
+3. ✏️ Make changes + test locally
+4. 💬 Commit: `git commit -m "feat: your feature description"`
+5. 🚀 Push: `git push origin feature/your-feature`
+6. 🔁 Open a Pull Request against `main`
 
 ---
 
 ## 📞 Contact
 
-**AnandVan (Anandwan)**
-Dr. Vikas Amte — Maharogi Sewa Samiti
-At & Post Anandwan — 442914
-Tal. Warora, Dist. Chandrapur, Maharashtra
+<div align="center">
 
-- 📞 Tel: +91-7176-282034 / 282425
-- 📠 Fax: 07176-282134
-- 📧 anandwan@gmail.com
-- 🌐 [Facebook — Anandwan Smart Village](https://www.facebook.com/Anandwansmartvillage/)
+**Maharogi Sewa Samiti — AnandWan**
+At & Post Anandwan, Tal. Warora, Dist. Chandrapur, Maharashtra — 442914
+
+📞 `+91-7176-282034` &nbsp;|&nbsp; 📧 `anandwan@gmail.com` &nbsp;|&nbsp; 📘 [Facebook](https://www.facebook.com/Anandwansmartvillage/)
+
+</div>
 
 ---
 
 <div align="center">
-  <p>Made with ❤️ for the community of AnandVan</p>
-  <p><em>Every purchase, every donation — directly empowers a life.</em></p>
+
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=20&duration=3000&pause=2000&color=4A7C59&center=true&vCenter=true&width=600&lines=Every+purchase+empowers+a+life.;Every+donation+seeds+hope.;Thank+you+for+being+part+of+Anandvan+🌿" alt="Footer typing" />
+
+<br/>
+
+⭐ **If this project inspired you, please give it a star!** ⭐
+
 </div>
