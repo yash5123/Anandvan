@@ -44,20 +44,28 @@ const VillageDashboard = () => {
     );
   }
 
-  const { demographics, literacy, derived, facilities, address, social_links } = village;
-  const fbLink = social_links.find(s => s.platform === 'facebook');
+  const { 
+    demographics = {}, 
+    literacy = {}, 
+    derived = {}, 
+    facilities = {}, 
+    address = {}, 
+    social_links = [] 
+  } = village || {};
+  
+  const fbLink = Array.isArray(social_links) ? social_links.find(s => s.platform === 'facebook') : null;
 
   const popData = [
-    { name: 'Total', value: demographics.population.total },
-    { name: 'Male', value: demographics.population.male },
-    { name: 'Female', value: demographics.population.female },
-    { name: 'SC', value: demographics.sc_population.total },
-    { name: 'ST', value: demographics.st_population.total }
+    { name: 'Total', value: demographics?.population?.total ?? demographics?.population ?? 0 },
+    { name: 'Male', value: demographics?.population?.male ?? demographics?.male ?? 0 },
+    { name: 'Female', value: demographics?.population?.female ?? demographics?.female ?? 0 },
+    { name: 'SC', value: demographics?.sc_population?.total ?? 0 },
+    { name: 'ST', value: demographics?.st_population?.total ?? 0 }
   ];
 
   const litData = [
-    { name: 'Literate', value: literacy.literate.total, color: '#10b981' }, 
-    { name: 'Illiterate', value: literacy.illiterate.total, color: '#f43f5e' }
+    { name: 'Literate', value: literacy?.literate?.total ?? 0, color: '#10b981' }, 
+    { name: 'Illiterate', value: literacy?.illiterate?.total ?? 0, color: '#f43f5e' }
   ];
 
   const facilityIcons = [
@@ -88,25 +96,25 @@ const VillageDashboard = () => {
           <ul className="space-y-4 text-earth-700 dark:text-nature-300">
             <li className="flex justify-between border-b pb-2 dark:border-nature-700 font-medium">
               <span className="opacity-70">Pincode</span>
-              <span className="text-earth-900 dark:text-nature-50">{address.pincode}</span>
+              <span className="text-earth-900 dark:text-nature-50">{address?.pincode || 'N/A'}</span>
             </li>
             <li className="flex justify-between border-b pb-2 dark:border-nature-700 font-medium">
               <span className="opacity-70">Area</span>
-              <span className="text-earth-900 dark:text-nature-50">{village.areaSqKm} Sq. Km</span>
+              <span className="text-earth-900 dark:text-nature-50">{village?.areaSqKm || 'N/A'} Sq. Km</span>
             </li>
             <li className="flex justify-between border-b pb-2 dark:border-nature-700 font-medium">
               <span className="opacity-70">District</span>
-              <span className="text-earth-900 dark:text-nature-50">{address.district}</span>
+              <span className="text-earth-900 dark:text-nature-50">{address?.district || 'Chandrapur'}</span>
             </li>
             <li className="flex justify-between pb-2 font-medium">
               <span className="opacity-70">State</span>
-              <span className="text-earth-900 dark:text-nature-50">{address.state}</span>
+              <span className="text-earth-900 dark:text-nature-50">{address?.state || 'Maharashtra'}</span>
             </li>
           </ul>
 
           <div className="mt-8 bg-earth-50 dark:bg-nature-900 p-4 rounded-xl border border-earth-200 dark:border-nature-700">
             <p className="font-medium text-sm text-earth-800 dark:text-nature-200 mb-2">Full Address</p>
-            <p className="text-sm leading-relaxed text-earth-600 dark:text-nature-400">{address.full}</p>
+            <p className="text-sm leading-relaxed text-earth-600 dark:text-nature-400">{address?.full || 'Anandvan Village, Maharashtra'}</p>
           </div>
 
           {fbLink && (
@@ -129,7 +137,7 @@ const VillageDashboard = () => {
           
           <div className="glass-panel p-6 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 flex flex-col items-center">
             <h3 className="text-lg font-bold mb-2 text-earth-900 dark:text-nature-100 w-full text-left">Population Breakdown</h3>
-            <p className="text-sm text-earth-500 mb-6 w-full text-left">Total: <strong className="text-earth-900 dark:text-white">{demographics.population.total}</strong> | Sex Ratio: <strong>{derived.sex_ratio}</strong></p>
+            <p className="text-sm text-earth-500 mb-6 w-full text-left">Total: <strong className="text-earth-900 dark:text-white">{demographics?.population?.total ?? demographics?.population ?? 0}</strong> | Sex Ratio: <strong>{derived?.sex_ratio || 'N/A'}</strong></p>
             <div className="w-full h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={popData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
@@ -148,7 +156,7 @@ const VillageDashboard = () => {
 
           <div className="glass-panel p-6 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 flex flex-col items-center">
              <h3 className="text-lg font-bold mb-2 text-earth-900 dark:text-nature-100 w-full text-left">Literacy Spread</h3>
-             <p className="text-sm text-earth-500 mb-6 w-full text-left">Rate: <strong className="text-emerald-600 dark:text-emerald-400">{derived.literacy_rate}%</strong></p>
+             <p className="text-sm text-earth-500 mb-6 w-full text-left">Rate: <strong className="text-emerald-600 dark:text-emerald-400">{derived?.literacy_rate || 'N/A'}%</strong></p>
              <div className="w-full h-64 relative">
                <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -170,7 +178,7 @@ const VillageDashboard = () => {
                   </PieChart>
                </ResponsiveContainer>
                <div className="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
-                 <span className="text-2xl font-bold text-earth-900 dark:text-white">{demographics.population.total}</span>
+                 <span className="text-2xl font-bold text-earth-900 dark:text-white">{demographics?.population?.total ?? demographics?.population ?? 0}</span>
                  <span className="text-xs text-earth-500">People</span>
                </div>
              </div>
@@ -190,12 +198,12 @@ const VillageDashboard = () => {
            <div className="grid grid-cols-2 gap-y-6 gap-x-4">
              {facilityIcons.map((f, idx) => (
                <div key={idx} className="flex items-center gap-3">
-                 <div className={`p-2 rounded-lg ${facilities[f.key] ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'}`}>
+                 <div className={`p-2 rounded-lg ${facilities?.[f.key] ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'}`}>
                    {React.createElement(f.icon, { size: 20 })}
                  </div>
                  <div className="flex flex-col">
                    <span className="font-medium text-earth-800 dark:text-nature-200">{f.label}</span>
-                   {facilities[f.key] ? 
+                   {facilities?.[f.key] ? 
                      <span className="text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-3 h-3"/> Available</span> : 
                      <span className="text-xs text-red-500 dark:text-red-400">Not Available</span>
                    }
@@ -221,7 +229,7 @@ const VillageDashboard = () => {
              <MapPin className="w-12 h-12 text-nature-500 mb-4" />
              <h4 className="font-bold text-lg mb-2 text-earth-900 dark:text-white">Location Map</h4>
              <p className="text-earth-600 dark:text-nature-400 text-sm mb-4">View Anandvan's precise location on the map.</p>
-             <a href={`https://maps.google.com/?q=${encodeURIComponent(address.plus_code + ' ' + address.district + ' ' + address.state)}`} target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-nature-600 text-white rounded-full text-sm font-medium hover:bg-nature-700 transition-colors">
+             <a href={`https://maps.google.com/?q=${encodeURIComponent((address?.plus_code || '') + ' ' + (address?.district || 'Warora') + ' ' + (address?.state || 'Maharashtra'))}`} target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-nature-600 text-white rounded-full text-sm font-medium hover:bg-nature-700 transition-colors">
                Open in Google Maps
              </a>
           </div>
