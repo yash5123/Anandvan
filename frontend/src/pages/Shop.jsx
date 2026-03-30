@@ -72,13 +72,21 @@ const Shop = () => {
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
       {/* Header Banner */}
-      <div className="bg-nature-900 dark:bg-nature-950 text-white py-16 px-4 relative overflow-hidden mb-12 transition-colors duration-300">
-        <div className="absolute inset-0 opacity-20 dark:opacity-10 bg-[url('https://images.unsplash.com/photo-1469504512102-900f29606341?q=80&w=2000')] bg-cover bg-center"></div>
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <h1 className="font-serif font-bold text-4xl md:text-6xl mb-4 tracking-tight">Artisan Shop</h1>
-          <p className="text-xl text-earth-200 max-w-2xl mx-auto">
-            Every piece tells a story of an unbroken spirit. Shop our premium, handcrafted, and organic goods.
-          </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="relative rounded-3xl overflow-hidden glass-panel shadow-sm border border-earth-200 dark:border-nature-700/50 flex flex-col md:flex-row bg-white/60 dark:bg-nature-800/60">
+          <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center text-center md:text-left">
+            <h1 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl mb-4 tracking-tight text-earth-900 dark:text-nature-50">Artisan Shop</h1>
+            <p className="text-lg md:text-xl text-earth-600 dark:text-earth-300">
+              Every piece tells a story of an unbroken spirit. Shop our premium, handcrafted, and organic goods.
+            </p>
+          </div>
+          <div className="md:w-1/2 min-h-[300px] md:min-h-[400px] relative shrink-0">
+            <img 
+              src="/images/shop/artisans_banner.jpg" 
+              alt="AnandVan Artisans" 
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </div>
         </div>
       </div>
 
