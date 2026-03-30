@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Heart } from 'lucide-react';
+import { MapPin, Heart, Phone, Mail, Globe } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -46,7 +46,33 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-nature-400 mt-1 flex-shrink-0" />
-                <span className="text-sm">722C+W9J, Road, Vikas Nagar,<br/>Anandwan, Surla, Warora,<br/>Maharashtra 442914</span>
+                <span className="text-sm leading-relaxed text-earth-300 dark:text-nature-400">
+                  <strong className="text-white dark:text-nature-50">Anandwan</strong><br/>
+                  Dr. Vikas Amte<br/>
+                  Maharogi Sewa Samiti, Warora<br/>
+                  At & Post Anandwan 442914,<br/>
+                  Tal: Warora, Dist. Chandrapur, Maharashtra.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-nature-400 mt-1 flex-shrink-0" />
+                <span className="text-sm leading-relaxed text-earth-300 dark:text-nature-400">
+                  Tel: +91-7176-282034 / 282425<br/>
+                  Fax: 07176-282134
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-nature-400 mt-1 flex-shrink-0" />
+                <span className="text-sm leading-relaxed text-earth-300 dark:text-nature-400">
+                  <a href="mailto:anandwan@gmail.com" className="hover:text-nature-400 transition-colors">anandwan@gmail.com</a><br/>
+                  <a href="mailto:visitors@anandwan.in" className="hover:text-nature-400 transition-colors">visitors@anandwan.in</a>
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Globe className="w-5 h-5 text-nature-400 mt-1 flex-shrink-0" />
+                <span className="text-sm leading-relaxed text-earth-300 dark:text-nature-400">
+                  <a href="http://anandwan.in" target="_blank" rel="noopener noreferrer" className="hover:text-nature-400 transition-colors">http://anandwan.in</a>
+                </span>
               </li>
             </ul>
           </div>
