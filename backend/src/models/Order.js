@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Counter = require('./Counter');
 
 const orderItemSchema = new mongoose.Schema(
   {
@@ -71,6 +72,11 @@ const orderSchema = new mongoose.Schema(
       enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],
       default: 'pending',
     },
+    orderNumber: {
+      type: Number,
+      min: 1,
+      max: 9999,
+    },
   },
   {
     timestamps: true,
@@ -79,5 +85,24 @@ const orderSchema = new mongoose.Schema(
 
 orderSchema.index({ user: 1, createdAt: -1 });
 orderSchema.index({ status: 1 });
+orderSchema.index({ orderNumber: 1 }, { unique: true, sparse: true });
+
+// Auto-assign sequential orderNumber on first save
+orderSchema.pre('save', async function (next) {
+  if (this.isNew) {
+    try {
+      const counter = await Counter.findByIdAndUpdate(
+        'orderNumber',
+        { $inc: { seq: 1 } },
+        { new: true, upsert: true }
+      );
+      // Wrap around at 9999
+      this.orderNumber = ((counter.seq - 1) % 9999) + 1;
+    } catch (err) {
+      return next(err);
+    }
+  }
+  next();
+});
 
 module.exports = mongoose.model('Order', orderSchema);

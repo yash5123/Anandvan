@@ -70,23 +70,26 @@ router.get('/me', requireAuth, (req, res) => {
       phone: req.user.phone,
       city: req.user.city,
       role: req.user.role,
+      createdAt: req.user.createdAt,
     },
   });
 });
 
 /**
- * POST /api/auth/logout
+ * POST /api/auth/logout  (also supports GET for compatibility)
  * Clear auth cookie
  */
-router.post('/logout', (req, res) => {
+const logoutHandler = (req, res) => {
   res.clearCookie('token', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/',
   });
-
   res.json({ success: true, message: 'Logged out successfully.' });
-});
+};
+
+router.get('/logout', logoutHandler);
+router.post('/logout', logoutHandler);
 
 module.exports = router;

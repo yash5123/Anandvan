@@ -33,22 +33,24 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      await api.get('/auth/logout');
-      setUser(null);
+      await api.post('/auth/logout');
     } catch (error) {
       console.error('Logout failed', error);
+    } finally {
+      setUser(null);
     }
   };
 
   const updateProfile = async (updates) => {
     try {
-      const { data } = await api.put('/users/profile', updates);
+      const { data } = await api.put('/users/me/profile', updates);
       if (data.success) {
-        setUser(data.data);
+        setUser(prev => ({ ...prev, ...data.data }));
         return { success: true };
       }
+      return { success: false, error: 'Update failed' };
     } catch (error) {
-      return { success: false, error: error.response?.data?.error || 'Failed to update profile' };
+      return { success: false, error: error.response?.data?.message || 'Failed to update profile' };
     }
   };
 

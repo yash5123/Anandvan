@@ -1,85 +1,289 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Package, Heart, LogOut, Settings, Bell } from 'lucide-react';
-import BorderGlow from '../components/ui/BorderGlow';
+import {
+  User, Package, Heart, LogOut, Settings,
+  X, Printer, Shield, Phone, MapPin, ExternalLink,
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import api from '../api/axios';
+import toast from 'react-hot-toast';
 
-// Mock Data
-const mockUser = {
-  name: "Yash S",
-  email: "yash@example.com",
-  joinDate: "March 2024",
-  totalDonated: 15500,
-  orders: [
-    { id: "ORD-12345", date: "2024-03-15", items: "Handwoven Saree, Organic Honey", total: 1950, status: "Delivered" },
-    { id: "ORD-12346", date: "2024-03-25", items: "Bamboo Basket", total: 850, status: "Processing" }
-  ],
-  donations: [
-    { id: "DON-001", date: "2024-03-01", amount: 5000, type: "One-time", receipt: "Available" },
-    { id: "DON-002", date: "2024-03-20", amount: 10500, type: "One-time", receipt: "Available" }
-  ]
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Helpers                                                             */
+/* ─────────────────────────────────────────────────────────────────── */
+const formatOrderId = (order) => {
+  if (order.orderNumber) return `#${String(order.orderNumber).padStart(4, '0')}`;
+  // Fallback for older orders without a sequential number
+  return `#${order._id.slice(-4).toUpperCase()}`;
 };
 
-const Dashboard = () => {
-  const [activeTab, setActiveTab] = useState('profile'); // profile, orders, donations
+const getOrderItemNames = (order) =>
+  order.items?.map((i) => i.product?.name || 'Product').join(', ') || '—';
 
+const STATUS_STYLES = {
+  delivered:  'bg-green-100  dark:bg-green-900/30  text-green-700  dark:text-green-400',
+  confirmed:  'bg-blue-100   dark:bg-blue-900/30   text-blue-700   dark:text-blue-400',
+  shipped:    'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400',
+  cancelled:  'bg-red-100    dark:bg-red-900/30    text-red-700    dark:text-red-400',
+  pending:    'bg-gray-100   dark:bg-gray-900/30   text-gray-600   dark:text-gray-400',
+};
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Receipt Modal                                                       */
+/* ─────────────────────────────────────────────────────────────────── */
+const ReceiptModal = ({ donation, user, onClose }) => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    onClick={onClose}
+  >
+    <motion.div
+      initial={{ scale: 0.92, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{ scale: 0.92, opacity: 0 }}
+      transition={{ type: 'spring', stiffness: 340, damping: 26 }}
+      className="bg-white dark:bg-nature-900 rounded-2xl shadow-2xl w-full max-w-md p-8 relative"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Close */}
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 text-earth-400 hover:text-earth-700 dark:hover:text-white transition-colors"
+        aria-label="Close receipt"
+      >
+        <X className="w-5 h-5" />
+      </button>
+
+      {/* Header */}
+      <div className="text-center mb-6">
+        <Heart className="w-10 h-10 text-nature-600 mx-auto mb-3" />
+        <h2 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50">
+          Donation Receipt
+        </h2>
+        <p className="text-earth-400 dark:text-nature-400 text-sm mt-1">AnandVan Foundation</p>
+      </div>
+
+      {/* Details table */}
+      <div className="border border-earth-200 dark:border-nature-700 rounded-xl overflow-hidden mb-6 text-sm">
+        {[
+          { label: 'Donor Name',     value: user?.name  || 'Donor' },
+          { label: 'Email',          value: user?.email || '—' },
+          {
+            label: 'Amount',
+            value: `₹${donation.amount?.toLocaleString('en-IN')}`,
+            cls:   'font-bold text-nature-600 dark:text-nature-400',
+          },
+          {
+            label: 'Date',
+            value: new Date(donation.createdAt).toLocaleDateString('en-IN', {
+              day: 'numeric', month: 'long', year: 'numeric',
+            }),
+          },
+          { label: 'Cause',     value: donation.cause     || 'General' },
+          { label: 'Frequency', value: donation.frequency === 'monthly' ? 'Monthly' : 'One-time' },
+          ...(donation.razorpayPaymentId
+            ? [{ label: 'Transaction ID', value: donation.razorpayPaymentId.slice(-12), cls: 'font-mono text-xs' }]
+            : []),
+        ].map((row, i) => (
+          <div
+            key={i}
+            className="flex justify-between items-center px-5 py-3 border-b last:border-0 border-earth-100 dark:border-nature-800"
+          >
+            <span className="text-earth-500 dark:text-nature-400">{row.label}</span>
+            <span className={`text-earth-900 dark:text-nature-50 font-medium text-right ${row.cls || ''}`}>
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <p className="text-xs text-earth-400 dark:text-nature-500 text-center mb-5">
+        Thank you for your generous contribution to AnandVan. This receipt is for your records.
+      </p>
+
+      <button
+        onClick={() => window.print()}
+        className="btn-primary flex items-center gap-2 mx-auto"
+      >
+        <Printer className="w-4 h-4" /> Print Receipt
+      </button>
+    </motion.div>
+  </motion.div>
+);
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Spinner helper                                                      */
+/* ─────────────────────────────────────────────────────────────────── */
+const Spinner = ({ text = 'Loading…' }) => (
+  <div className="text-center py-14">
+    <div className="w-8 h-8 border-2 border-nature-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+    <p className="text-earth-500 dark:text-nature-400 text-sm">{text}</p>
+  </div>
+);
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Dashboard                                                           */
+/* ─────────────────────────────────────────────────────────────────── */
+const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState('profile');
+  const { user, logout, updateProfile } = useAuth();
+  const navigate = useNavigate();
+
+  /* Orders */
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const ordersFetched = useRef(false);
+
+  /* Donations */
+  const [donations, setDonations] = useState([]);
+  const [donationsLoading, setDonationsLoading] = useState(false);
+  const donationsFetched = useRef(false);
+
+  /* Receipt modal */
+  const [receiptDonation, setReceiptDonation] = useState(null);
+
+  /* Profile form fields */
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [city,  setCity]  = useState(user?.city  || '');
+  const [profileSaving, setProfileSaving] = useState(false);
+
+  /* Sync form when user loads */
+  useEffect(() => {
+    if (user) {
+      setPhone(user.phone || '');
+      setCity(user.city  || '');
+    }
+  }, [user]);
+
+  /* Fetch on tab switch (once only) */
+  useEffect(() => {
+    if (activeTab === 'orders' && !ordersFetched.current) {
+      ordersFetched.current = true;
+      fetchOrders();
+    }
+    if (activeTab === 'donations' && !donationsFetched.current) {
+      donationsFetched.current = true;
+      fetchDonations();
+    }
+  }, [activeTab]);
+
+  const fetchOrders = async () => {
+    setOrdersLoading(true);
+    try {
+      const { data } = await api.get('/users/me/orders');
+      if (data.success) setOrders(data.data);
+    } catch {
+      toast.error('Could not load orders.');
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+
+  const fetchDonations = async () => {
+    setDonationsLoading(true);
+    try {
+      const { data } = await api.get('/users/me/donations');
+      if (data.success) setDonations(data.data);
+    } catch {
+      toast.error('Could not load donations.');
+    } finally {
+      setDonationsLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/');
+  };
+
+  const handleSaveProfile = async () => {
+    setProfileSaving(true);
+    const result = await updateProfile({ phone, city });
+    setProfileSaving(false);
+    if (result?.success) {
+      toast.success('Profile updated!');
+    } else {
+      toast.error(result?.error || 'Failed to save changes.');
+    }
+  };
+
+  /* ── Sidebar button ── */
   const SidebarButton = ({ id, icon: Icon, label }) => (
     <button
       onClick={() => setActiveTab(id)}
       className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-left ${
-        activeTab === id 
-        ? 'bg-nature-600 dark:bg-nature-500 text-white shadow-md' 
-        : 'text-earth-600 dark:text-nature-400 hover:bg-earth-100 dark:hover:bg-nature-800/50 hover:text-earth-900 dark:hover:text-nature-50'
+        activeTab === id
+          ? 'bg-nature-600 dark:bg-nature-500 text-white shadow-md'
+          : 'text-earth-600 dark:text-nature-400 hover:bg-earth-100 dark:hover:bg-nature-800/50 hover:text-earth-900 dark:hover:text-nature-50'
       }`}
     >
-      <Icon className="w-5 h-5" />
+      <Icon className="w-5 h-5 flex-shrink-0" />
       {label}
     </button>
   );
 
+  /* ─────────────────────────────────────────────────────────────── */
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
-      
+
+      {/* Receipt Modal */}
+      <AnimatePresence>
+        {receiptDonation && (
+          <ReceiptModal
+            donation={receiptDonation}
+            user={user}
+            onClose={() => setReceiptDonation(null)}
+          />
+        )}
+      </AnimatePresence>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Page header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
-              <h1 className="font-serif text-4xl font-bold text-earth-900 dark:text-nature-50 mb-2 transition-colors duration-300">My Account</h1>
-              <p className="text-earth-600 dark:text-nature-300 transition-colors duration-300">Welcome back, {mockUser.name.split(' ')[0]}</p>
+              <h1 className="font-serif text-4xl font-bold text-earth-900 dark:text-nature-50 mb-2 transition-colors duration-300">
+                My Account
+              </h1>
+              <p className="text-earth-600 dark:text-nature-300 transition-colors duration-300">
+                Welcome back, {user?.name?.split(' ')[0] || 'Friend'}
+              </p>
             </div>
-            
-            <button className="btn-outline flex items-center gap-2">
+            <button
+              onClick={handleLogout}
+              className="btn-outline flex items-center gap-2"
+            >
               <LogOut className="w-4 h-4" /> Sign Out
             </button>
           </div>
         </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-8">
-          
-          {/* Sidebar */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="w-full lg:w-64 flex-shrink-0 space-y-2">
-            <div className="glass-panel p-4 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
-              <SidebarButton id="profile" icon={User} label="Profile Info" />
-              <SidebarButton id="orders" icon={Package} label="Order History" />
-              <SidebarButton id="donations" icon={Heart} label="My Donations" />
-              <SidebarButton id="settings" icon={Settings} label="Settings" />
+
+          {/* ── Sidebar ── */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="w-full lg:w-64 flex-shrink-0"
+          >
+            <div className="glass-panel p-4 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300 space-y-1">
+              <SidebarButton id="profile"   icon={User}     label="Profile Info"   />
+              <SidebarButton id="orders"    icon={Package}  label="Order History"  />
+              <SidebarButton id="donations" icon={Heart}    label="My Donations"   />
+              <SidebarButton id="settings"  icon={Settings} label="Settings"       />
             </div>
-            
-            {/* Impact Summary Mini Card */}
-            <BorderGlow className="mt-6">
-              <div className="p-6 bg-nature-900 dark:bg-nature-950 text-white rounded-2xl text-center relative overflow-hidden transition-colors duration-300">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-xl -mt-8 -mr-8"></div>
-                <Heart className="w-8 h-8 text-earth-300 mx-auto mb-3 relative z-10" />
-                <p className="text-sm text-nature-200 font-medium mb-1 relative z-10">Total Impact</p>
-                <p className="text-3xl font-bold relative z-10">₹{mockUser.totalDonated.toLocaleString()}</p>
-              </div>
-            </BorderGlow>
           </motion.div>
 
-          {/* Main Content Area */}
+          {/* ── Main content ── */}
           <div className="flex-grow">
             <AnimatePresence mode="wait">
-              
-              {/* Profile Tab */}
+
+              {/* ── PROFILE ── */}
               {activeTab === 'profile' && (
                 <motion.div
                   key="profile"
@@ -88,42 +292,85 @@ const Dashboard = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="glass-panel p-8 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300"
                 >
-                  <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Personal Information</h3>
-                  
+                  <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">
+                    Personal Information
+                  </h3>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    {/* Name – read-only (from Google) */}
                     <div>
-                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2 transition-colors duration-300">Full Name</label>
-                      <input type="text" defaultValue={mockUser.name} className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors" />
+                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        value={user?.name || ''}
+                        disabled
+                        className="w-full px-4 py-3 rounded-lg bg-earth-100 dark:bg-nature-800/50 border border-earth-200 dark:border-nature-700 text-earth-600 dark:text-nature-400 cursor-not-allowed transition-colors"
+                      />
+                      <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
                     </div>
+
+                    {/* Email – read-only (from Google) */}
                     <div>
-                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2 transition-colors duration-300">Email Address</label>
-                      <input type="email" defaultValue={mockUser.email} disabled className="w-full px-4 py-3 rounded-lg bg-earth-100 dark:bg-nature-800/50 border border-earth-200 dark:border-nature-700 text-earth-500 dark:text-nature-500 cursor-not-allowed transition-colors" />
+                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        value={user?.email || ''}
+                        disabled
+                        className="w-full px-4 py-3 rounded-lg bg-earth-100 dark:bg-nature-800/50 border border-earth-200 dark:border-nature-700 text-earth-500 dark:text-nature-500 cursor-not-allowed transition-colors"
+                      />
+                      <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
+                    </div>
+
+                    {/* Phone – editable */}
+                    <div>
+                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
+                        <span className="flex items-center gap-1">
+                          <Phone className="w-3.5 h-3.5" /> Phone Number
+                        </span>
+                      </label>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Enter your phone number"
+                        className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors"
+                      />
+                    </div>
+
+                    {/* City – editable */}
+                    <div>
+                      <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5" /> City
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        placeholder="Enter your city"
+                        className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors"
+                      />
                     </div>
                   </div>
 
-                  <div className="border-t border-earth-200 dark:border-nature-700/50 pt-8 transition-colors duration-300">
-                    <h4 className="font-bold text-earth-800 dark:text-nature-100 mb-4 flex items-center gap-2 transition-colors duration-300">
-                      <Bell className="w-5 h-5 text-nature-600 dark:text-nature-400" /> Notification Preferences
-                    </h4>
-                    <div className="space-y-3">
-                      <label className="flex items-center gap-3 text-earth-700 dark:text-nature-300 cursor-pointer transition-colors duration-300">
-                        <input type="checkbox" defaultChecked className="w-5 h-5 rounded bg-white dark:bg-nature-800 text-nature-600 focus:ring-nature-500 border-earth-300 dark:border-nature-600" />
-                        Receive updates about artisan projects
-                      </label>
-                      <label className="flex items-center gap-3 text-earth-700 dark:text-nature-300 cursor-pointer transition-colors duration-300">
-                        <input type="checkbox" defaultChecked className="w-5 h-5 rounded bg-white dark:bg-nature-800 text-nature-600 focus:ring-nature-500 border-earth-300 dark:border-nature-600" />
-                        Order status notifications
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 flex justify-end">
-                    <button className="btn-primary">Save Changes</button>
+                  <div className="flex justify-end">
+                    <button
+                      onClick={handleSaveProfile}
+                      disabled={profileSaving}
+                      className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {profileSaving ? 'Saving…' : 'Save Changes'}
+                    </button>
                   </div>
                 </motion.div>
               )}
 
-              {/* Orders Tab */}
+              {/* ── ORDERS ── */}
               {activeTab === 'orders' && (
                 <motion.div
                   key="orders"
@@ -135,12 +382,14 @@ const Dashboard = () => {
                   <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 flex items-center gap-3 transition-colors duration-300">
                     <Package className="text-nature-600 dark:text-nature-400" /> Order History
                   </h3>
-                  
-                  {mockUser.orders.length > 0 ? (
+
+                  {ordersLoading ? (
+                    <Spinner text="Loading your orders…" />
+                  ) : orders.length > 0 ? (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left">
                         <thead>
-                          <tr className="border-b border-earth-200 dark:border-nature-700/50 text-earth-500 dark:text-nature-400 text-sm transition-colors duration-300">
+                          <tr className="border-b border-earth-200 dark:border-nature-700/50 text-earth-500 dark:text-nature-400 text-sm">
                             <th className="pb-4 font-medium">Order ID</th>
                             <th className="pb-4 font-medium">Date</th>
                             <th className="pb-4 font-medium">Items</th>
@@ -149,17 +398,31 @@ const Dashboard = () => {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-earth-100 dark:divide-nature-800/50">
-                          {mockUser.orders.map((order) => (
-                            <tr key={order.id} className="text-earth-800 dark:text-nature-300 hover:bg-earth-50/50 dark:hover:bg-nature-800/30 transition-colors">
-                              <td className="py-4 font-medium">{order.id}</td>
-                              <td className="py-4 text-earth-600 dark:text-nature-400">{new Date(order.date).toLocaleDateString()}</td>
-                              <td className="py-4 max-w-[200px] truncate" title={order.items}>{order.items}</td>
-                              <td className="py-4 font-bold">₹{order.total}</td>
+                          {orders.map((order) => (
+                            <tr
+                              key={order._id}
+                              className="text-earth-800 dark:text-nature-300 hover:bg-earth-50/50 dark:hover:bg-nature-800/30 transition-colors"
+                            >
+                              <td className="py-4 font-mono font-bold text-nature-700 dark:text-nature-400">
+                                {formatOrderId(order)}
+                              </td>
+                              <td className="py-4 text-earth-600 dark:text-nature-400">
+                                {new Date(order.createdAt).toLocaleDateString('en-IN')}
+                              </td>
+                              <td
+                                className="py-4 max-w-[200px] truncate"
+                                title={getOrderItemNames(order)}
+                              >
+                                {getOrderItemNames(order)}
+                              </td>
+                              <td className="py-4 font-bold">
+                                ₹{order.total?.toLocaleString('en-IN')}
+                              </td>
                               <td className="py-4">
-                                <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                                  order.status === 'Delivered' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
-                                }`}>
-                                  {order.status}
+                                <span className={`px-3 py-1 rounded-full text-xs font-bold ${STATUS_STYLES[order.status] || STATUS_STYLES.pending}`}>
+                                  {order.status
+                                    ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                                    : 'Pending'}
                                 </span>
                               </td>
                             </tr>
@@ -168,15 +431,16 @@ const Dashboard = () => {
                       </table>
                     </div>
                   ) : (
-                    <div className="text-center py-12 text-earth-500 dark:text-nature-400 transition-colors duration-300">
+                    <div className="text-center py-14 text-earth-500 dark:text-nature-400">
                       <Package className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                      <p>You haven't placed any orders yet.</p>
+                      <p className="font-medium mb-1">No orders yet</p>
+                      <p className="text-sm">Items you purchase from the shop will appear here.</p>
                     </div>
                   )}
                 </motion.div>
               )}
 
-              {/* Donations Tab */}
+              {/* ── DONATIONS ── */}
               {activeTab === 'donations' && (
                 <motion.div
                   key="donations"
@@ -188,41 +452,148 @@ const Dashboard = () => {
                   <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 flex items-center gap-3 transition-colors duration-300">
                     <Heart className="text-nature-600 dark:text-nature-400" /> My Donations
                   </h3>
-                  
-                  {mockUser.donations.length > 0 ? (
+
+                  {donationsLoading ? (
+                    <Spinner text="Loading your donations…" />
+                  ) : donations.length > 0 ? (
                     <div className="space-y-4">
-                      {mockUser.donations.map((donation) => (
-                        <div key={donation.id} className="bg-white dark:bg-nature-800/80 border border-earth-200 dark:border-nature-700/50 p-6 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-all duration-300">
+                      {donations.map((donation) => (
+                        <div
+                          key={donation._id}
+                          className="bg-white dark:bg-nature-800/80 border border-earth-200 dark:border-nature-700/50 p-6 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-all duration-300"
+                        >
                           <div>
-                            <p className="font-bold text-earth-900 dark:text-nature-50 text-lg">{`₹${donation.amount}`}</p>
-                            <p className="text-earth-500 dark:text-nature-400 text-sm">
-                              {new Date(donation.date).toLocaleDateString()} • {donation.type}
+                            <p className="font-bold text-earth-900 dark:text-nature-50 text-lg">
+                              ₹{donation.amount?.toLocaleString('en-IN')}
+                            </p>
+                            <p className="text-earth-500 dark:text-nature-400 text-sm mt-0.5">
+                              {new Date(donation.createdAt).toLocaleDateString('en-IN', {
+                                day: 'numeric', month: 'long', year: 'numeric',
+                              })}
+                              {' · '}
+                              {donation.frequency === 'monthly' ? 'Monthly' : 'One-time'}
+                              {' · '}
+                              {donation.cause || 'General'}
                             </p>
                           </div>
-                          
-                          <div className="flex gap-3 w-full sm:w-auto">
-                            <button className="flex-1 sm:flex-none px-4 py-2 bg-earth-100 dark:bg-nature-700/50 text-earth-700 dark:text-nature-300 rounded-lg text-sm font-medium hover:bg-earth-200 dark:hover:bg-nature-600 transition-colors">
-                              View Certificate
-                            </button>
-                            <button className="flex-1 sm:flex-none px-4 py-2 border border-nature-600 dark:border-nature-500 text-nature-700 dark:text-nature-400 rounded-lg text-sm font-medium hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors">
-                              80G Receipt
-                            </button>
-                          </div>
+
+                          <button
+                            onClick={() => setReceiptDonation(donation)}
+                            className="flex items-center gap-2 px-4 py-2 border border-nature-600 dark:border-nature-500 text-nature-700 dark:text-nature-400 rounded-lg text-sm font-medium hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors flex-shrink-0"
+                          >
+                            <Printer className="w-4 h-4" /> Receipt
+                          </button>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-12 text-earth-500 dark:text-nature-400 transition-colors duration-300">
+                    <div className="text-center py-14 text-earth-500 dark:text-nature-400">
                       <Heart className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                      <p>You haven't made any donations yet.</p>
+                      <p className="font-medium mb-1">No donations yet</p>
+                      <p className="text-sm">Your donations will appear here once you make one.</p>
                     </div>
                   )}
                 </motion.div>
               )}
-              
+
+              {/* ── SETTINGS ── */}
+              {activeTab === 'settings' && (
+                <motion.div
+                  key="settings"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="space-y-6"
+                >
+                  {/* Google account card */}
+                  <div className="glass-panel p-8 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
+                    <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-1 transition-colors duration-300">
+                      Settings
+                    </h3>
+                    <p className="text-earth-500 dark:text-nature-400 text-sm mb-7">
+                      Manage your account and preferences
+                    </p>
+
+                    {/* Account info */}
+                    <div className="flex items-center gap-4 p-5 rounded-xl bg-earth-50 dark:bg-nature-800/60 border border-earth-200 dark:border-nature-700/50 mb-7">
+                      <div className="w-12 h-12 rounded-full bg-nature-100 dark:bg-nature-700 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                        {user?.photo ? (
+                          <img src={user.photo} alt={user.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <User className="w-6 h-6 text-nature-600 dark:text-nature-400" />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-earth-900 dark:text-nature-50 truncate">
+                          {user?.name}
+                        </p>
+                        <p className="text-earth-500 dark:text-nature-400 text-sm truncate">
+                          {user?.email}
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-xs text-earth-400 dark:text-nature-500 mt-0.5">
+                          <Shield className="w-3 h-3" /> Signed in with Google
+                        </span>
+                      </div>
+                      <a
+                        href="https://myaccount.google.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-xs text-nature-600 dark:text-nature-400 hover:underline flex-shrink-0"
+                      >
+                        Manage <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+
+                    <h4 className="font-semibold text-earth-800 dark:text-nature-100 mb-3 transition-colors duration-300">
+                      Account Actions
+                    </h4>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-3 px-5 py-3 rounded-xl border border-red-200 dark:border-red-800/60 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors font-medium text-sm"
+                    >
+                      <LogOut className="w-4 h-4" /> Sign Out
+                    </button>
+                  </div>
+
+                  {/* Account info summary */}
+                  <div className="glass-panel p-6 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
+                    <h4 className="font-semibold text-earth-800 dark:text-nature-100 mb-4 transition-colors duration-300">
+                      Account Information
+                    </h4>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between py-3 border-b border-earth-100 dark:border-nature-800">
+                        <span className="text-earth-500 dark:text-nature-400">Account Type</span>
+                        <span className="text-earth-900 dark:text-nature-50 font-medium capitalize">
+                          {user?.role || 'Customer'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between py-3 border-b border-earth-100 dark:border-nature-800">
+                        <span className="text-earth-500 dark:text-nature-400">Phone</span>
+                        <span className="text-earth-900 dark:text-nature-50 font-medium">
+                          {user?.phone || 'Not added'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between py-3 border-b border-earth-100 dark:border-nature-800">
+                        <span className="text-earth-500 dark:text-nature-400">City</span>
+                        <span className="text-earth-900 dark:text-nature-50 font-medium">
+                          {user?.city || 'Not added'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between py-3">
+                        <span className="text-earth-500 dark:text-nature-400">Member Since</span>
+                        <span className="text-earth-900 dark:text-nature-50 font-medium">
+                          {user?.createdAt
+                            ? new Date(user.createdAt).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+                            : 'Recently joined'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
             </AnimatePresence>
           </div>
-
         </div>
       </div>
     </div>
