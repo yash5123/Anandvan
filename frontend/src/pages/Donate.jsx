@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
-import { Heart, ArrowRight, ShieldCheck, HeartHandshake, Leaf, Users } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Heart, ArrowRight, ShieldCheck, HeartHandshake, Leaf, Users, X, Loader2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from 'react-hot-toast';
+import api from '../api/axios';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import BorderGlow from '../components/ui/BorderGlow';
 
@@ -24,7 +27,88 @@ const Donate = () => {
   const handleCustomChange = (e) => {
     const val = e.target.value.replace(/\D/g, '');
     setCustomAmount(val);
-    if(val) setAmount(parseInt(val, 10));
+    if(val) setAmount(parseInt(val, 10) || 0);
+  };
+
+  // Form states
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Leaderboard states
+  const [supporters, setSupporters] = useState([]);
+  const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
+  
+  // Success modal states
+  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+  const [latestDonation, setLatestDonation] = useState(null);
+
+  // Fetch recent supporters
+  const fetchSupporters = async () => {
+    try {
+      const { data } = await api.get('/donations/leaderboard?limit=5');
+      if (data.success) {
+        setSupporters(data.data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch leaderboard:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchSupporters();
+  }, []);
+
+  // Time ago helper
+  const timeAgo = (dateStr) => {
+    const diff = Math.floor((new Date() - new Date(dateStr)) / 1000);
+    if (diff < 60) return `Just now`;
+    if (diff < 3600) return `${Math.floor(diff / 60)} minutes ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)} hours ago`;
+    return `${Math.floor(diff / 86400)} days ago`;
+  };
+
+  const handleDonate = async () => {
+    if (!amount || amount <= 0) {
+      toast.error('Please select or enter a valid amount.');
+      return;
+    }
+    
+    setIsSubmitting(true);
+    try {
+      const fullName = `${firstName} ${lastName}`.trim() || 'Anonymous';
+      const payload = {
+        amount,
+        cause: 'General',
+        frequency: type,
+        name: fullName,
+        email,
+        message
+      };
+
+      const res = await api.post('/donations/mock-donate', payload);
+      
+      if (res.data.success) {
+        setLatestDonation({
+          name: fullName,
+          amount,
+          message: "Your generosity seeds hope and nurtures lives! 🌟"
+        });
+        setIsSuccessOpen(true);
+        // Reset form slightly
+        setFirstName('');
+        setLastName('');
+        setEmail('');
+        setMessage('');
+        fetchSupporters(); // update leaderboard
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Donation failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -104,11 +188,35 @@ const Donate = () => {
                 {/* Form Fields */}
                 <div className="space-y-4 mb-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <input type="text" placeholder="First Name" className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" />
-                    <input type="text" placeholder="Last Name" className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" />
+                    <input 
+                      type="text" 
+                      placeholder="First Name (Optional)" 
+                      value={firstName}
+                      onChange={e => setFirstName(e.target.value)}
+                      className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                    />
+                    <input 
+                      type="text" 
+                      placeholder="Last Name" 
+                      value={lastName}
+                      onChange={e => setLastName(e.target.value)}
+                      className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                    />
                   </div>
-                  <input type="email" placeholder="Email Address" className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" />
-                  <input type="text" placeholder="PAN Number (for 80G Tax Exemption)" className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" />
+                  <input 
+                    type="email" 
+                    placeholder="Email Address (Optional)" 
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                  />
+                  <textarea 
+                    placeholder="Leave a message of support... (Optional)" 
+                    value={message}
+                    onChange={e => setMessage(e.target.value)}
+                    rows="2"
+                    className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors resize-none" 
+                  />
                 </div>
 
                 <div className="flex items-start gap-3 mb-8 text-sm text-earth-600 dark:text-nature-300">
@@ -116,9 +224,16 @@ const Donate = () => {
                   <p>All donations are secure and encrypted. You will receive an 80G tax exemption receipt on your provided email address within 24 hours.</p>
                 </div>
 
-                <button className="w-full btn-primary py-4 text-lg flex items-center justify-center gap-2">
-                  <Heart className="w-5 h-5" />
-                  Donate ₹{amount || 0} {type === 'monthly' ? 'Monthly' : ''}
+                <button 
+                  onClick={handleDonate}
+                  disabled={isSubmitting}
+                  className="w-full btn-primary py-4 text-lg flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</>
+                  ) : (
+                    <><Heart className="w-5 h-5" /> Donate ₹{amount || 0} {type === 'monthly' ? 'Monthly' : ''}</>
+                  )}
                 </button>
                 
               </div>
@@ -154,30 +269,146 @@ const Donate = () => {
                 <h4 className="font-bold text-earth-900 dark:text-nature-50 mb-4 flex items-center gap-2 transition-colors duration-300">
                   <Users className="w-5 h-5 text-nature-600 dark:text-nature-400" /> Recent Supporters
                 </h4>
-                <div className="space-y-4">
-                  {[
-                    { name: "Aarav Sharma", amount: 5000, time: "2 hours ago" },
-                    { name: "Priya Patel", amount: 2000, time: "5 hours ago" },
-                    { name: "Anonymous", amount: 10000, time: "1 day ago" }
-                  ].map((donor, idx) => (
-                    <div key={idx} className="flex justify-between items-center pb-4 border-b border-earth-100 dark:border-nature-800 last:border-0 last:pb-0 transition-colors duration-300">
-                      <div>
-                        <p className="font-semibold text-earth-800 dark:text-nature-100">{donor.name}</p>
-                        <p className="text-xs text-earth-500 dark:text-nature-400">{donor.time}</p>
+                <div className="space-y-4 min-h-[160px]">
+                  {supporters.length === 0 ? (
+                    <p className="text-sm text-earth-500 dark:text-nature-400 italic text-center py-6">
+                      Be the first to donate today!
+                    </p>
+                  ) : (
+                    supporters.slice(0, 3).map((donor, idx) => (
+                      <div key={idx} className="flex justify-between items-center pb-4 border-b border-earth-100 dark:border-nature-800 last:border-0 last:pb-0 transition-colors duration-300">
+                        <div>
+                          <p className="font-semibold text-earth-800 dark:text-nature-100">{donor.name}</p>
+                          <p className="text-xs text-earth-500 dark:text-nature-400">{timeAgo(donor.date)}</p>
+                        </div>
+                        <span className="font-bold text-nature-700 dark:text-nature-300">₹{donor.amount}</span>
                       </div>
-                      <span className="font-bold text-nature-700 dark:text-nature-300">₹{donor.amount}</span>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </div>
-                <button className="w-full mt-6 py-2 text-nature-600 dark:text-nature-400 font-bold hover:bg-nature-50 dark:hover:bg-nature-800 rounded-lg transition-colors flex items-center justify-center gap-1">
-                  View Leaderboard <ArrowRight className="w-4 h-4" />
-                </button>
+                
+                {supporters.length > 0 && (
+                  <button 
+                    onClick={() => setIsLeaderboardOpen(true)}
+                    className="w-full mt-6 py-2 text-nature-600 dark:text-nature-400 font-bold hover:bg-nature-50 dark:hover:bg-nature-800 rounded-lg transition-colors flex items-center justify-center gap-1"
+                  >
+                    View Community Leaderboard <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </AnimatedContent>
           </div>
 
         </div>
       </div>
+
+      {/* SUCCESS MODAL POPUP */}
+      <AnimatePresence>
+        {isSuccessOpen && latestDonation && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }} 
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-earth-900/60 backdrop-blur-md"
+            onClick={() => setIsSuccessOpen(false)}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, y: 20 }} 
+              animate={{ scale: 1, y: 0 }} 
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-nature-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative"
+            >
+              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-nature-400 via-nature-500 to-earth-400"></div>
+              
+              <button 
+                onClick={() => setIsSuccessOpen(false)}
+                className="absolute top-4 right-4 text-earth-400 hover:text-earth-600 dark:text-nature-500 dark:hover:text-nature-300"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="p-8 text-center">
+                <div className="w-20 h-20 mx-auto bg-nature-100 dark:bg-nature-800 rounded-full flex items-center justify-center mb-6">
+                  <Heart className="w-10 h-10 text-nature-500 animate-pulse drop-shadow-[0_0_10px_rgba(74,103,65,0.5)]" fill="currentColor" />
+                </div>
+                
+                <h2 className="text-3xl font-serif font-bold text-earth-900 dark:text-nature-50 mb-2">Thank You!</h2>
+                
+                <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-4 my-6 border border-nature-100 dark:border-nature-700/50">
+                  <p className="text-lg text-earth-800 dark:text-nature-200">
+                    <span className="font-bold text-nature-700 dark:text-nature-300">{latestDonation.name}</span> has generously donated<br/>
+                    <span className="font-bold text-2xl text-earth-900 dark:text-white mt-1 block">₹{latestDonation.amount}</span>
+                  </p>
+                </div>
+                
+                <p className="text-earth-600 dark:text-nature-400 italic font-medium">
+                  "{latestDonation.message}"
+                </p>
+                
+                <button 
+                  onClick={() => setIsSuccessOpen(false)}
+                  className="mt-8 btn-primary w-full py-3"
+                >
+                  Continue
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* LEADERBOARD FULL MODAL */}
+      <AnimatePresence>
+        {isLeaderboardOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }} 
+            className="fixed inset-0 z-[100] flex animate-in items-center justify-center p-4 bg-earth-900/60 backdrop-blur-sm"
+            onClick={() => setIsLeaderboardOpen(false)}
+          >
+            <motion.div 
+              initial={{ y: 50, opacity: 0 }} 
+              animate={{ y: 0, opacity: 1 }} 
+              exit={{ y: 20, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-nature-900 rounded-2xl w-full max-w-lg max-h-[80vh] flex flex-col shadow-2xl"
+            >
+              <div className="p-6 border-b border-earth-100 dark:border-nature-800 flex justify-between items-center">
+                <h2 className="font-serif text-2xl font-bold flex items-center gap-2 dark:text-nature-50">
+                  <Users className="text-nature-600" /> Community Leaderboard
+                </h2>
+                <button onClick={() => setIsLeaderboardOpen(false)} className="text-earth-400 hover:text-earth-800 dark:hover:text-nature-200 p-1">
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+              
+              <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                {supporters.map((donor, idx) => (
+                  <div key={idx} className="bg-earth-50 dark:bg-nature-800/50 rounded-xl p-4 flex justify-between items-center border border-earth-100 dark:border-nature-800">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-nature-100 dark:bg-nature-700 text-nature-700 dark:text-nature-200 font-bold flex items-center justify-center text-lg">
+                        {donor.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <p className="font-bold text-earth-900 dark:text-nature-100">{donor.name}</p>
+                        <p className="text-xs text-earth-500 dark:text-nature-400">{timeAgo(donor.date)}</p>
+                        {donor.message && (
+                          <p className="text-sm text-nature-600 dark:text-nature-400 mt-1 italic line-clamp-2">"{donor.message}"</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-black text-lg text-earth-800 dark:text-nature-200">₹{donor.amount}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

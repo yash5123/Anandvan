@@ -150,6 +150,46 @@ router.post('/verify', optionalAuth, async (req, res, next) => {
 });
 
 /**
+ * POST /api/donations/mock-donate
+ * Mock donation endpoint for testing/demo without real payment gateway
+ */
+router.post('/mock-donate', optionalAuth, async (req, res, next) => {
+  try {
+    const { amount, cause, frequency, name, email, message } = req.body;
+
+    // Create donation record
+    const donationData = {
+      amount,
+      cause: cause || 'Any',
+      frequency: frequency || 'one-time',
+      razorpayPaymentId: 'mock_pay_' + Date.now(),
+      razorpayOrderId: 'mock_order_' + Date.now(),
+      isPublic: true, // Always make public for leaderboard demo
+      message: message || '',
+    };
+
+    if (req.user) {
+      donationData.donor = req.user._id;
+    } else {
+      donationData.guestDonor = { name: name || 'Anonymous', email: email || '' };
+    }
+
+    const donation = await Donation.create(donationData);
+
+    res.json({
+      success: true,
+      message: 'Mock donation successful!',
+      data: {
+        donationId: donation._id,
+        amount: donation.amount,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
  * GET /api/donations/leaderboard
  * Public donor wall — only shows isPublic donations
  */
