@@ -47,12 +47,13 @@ const CartDrawer = ({ isOpen, onClose, cartItems = [], onUpdateQuantity, onRemov
                 <div className="flex flex-col items-center justify-center h-full text-earth-500 space-y-4">
                   <ShoppingBag className="w-16 h-16 opacity-20" />
                   <p className="text-lg">Your cart is empty.</p>
-                  <button 
+                  <Link
+                    to="/shop"
                     onClick={onClose}
                     className="btn-outline mt-4"
                   >
                     Continue Shopping
-                  </button>
+                  </Link>
                 </div>
               ) : (
                 cartItems.map((item) => (
