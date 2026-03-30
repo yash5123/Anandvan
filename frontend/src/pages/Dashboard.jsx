@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Package, Heart, LogOut, Settings, Bell } from 'lucide-react';
-import AnimatedContent from '../components/ui/AnimatedContent';
 import BorderGlow from '../components/ui/BorderGlow';
 
 // Mock Data
@@ -41,7 +40,7 @@ const Dashboard = () => {
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedContent direction="up">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
               <h1 className="font-serif text-4xl font-bold text-earth-900 dark:text-nature-50 mb-2 transition-colors duration-300">My Account</h1>
@@ -52,12 +51,12 @@ const Dashboard = () => {
               <LogOut className="w-4 h-4" /> Sign Out
             </button>
           </div>
-        </AnimatedContent>
+        </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Sidebar */}
-          <AnimatedContent direction="right" className="w-full lg:w-64 flex-shrink-0 space-y-2">
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="w-full lg:w-64 flex-shrink-0 space-y-2">
             <div className="glass-panel p-4 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
               <SidebarButton id="profile" icon={User} label="Profile Info" />
               <SidebarButton id="orders" icon={Package} label="Order History" />
@@ -74,7 +73,7 @@ const Dashboard = () => {
                 <p className="text-3xl font-bold relative z-10">₹{mockUser.totalDonated.toLocaleString()}</p>
               </div>
             </BorderGlow>
-          </AnimatedContent>
+          </motion.div>
 
           {/* Main Content Area */}
           <div className="flex-grow">
