@@ -11,26 +11,23 @@ const FeaturedProducts = () => {
     {
       _id: '1',
       name: "Handwoven Cotton Saree",
-      price: 1500,
+      price: 3500,
       images: ["https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=800&auto=format&fit=crop"],
-      category: "Clothing",
-      maker: { name: "Sunita" }
+      category: "Clothing"
     },
     {
       _id: '2',
-      name: "Organic Honey 500g",
-      price: 450,
-      images: ["https://images.unsplash.com/photo-1587049352847-4d4b12b14185?q=80&w=800&auto=format&fit=crop"],
-      category: "Food",
-      maker: { name: "Raju" }
+      name: "Khadi Cotton Kurta",
+      price: 1800,
+      images: ["https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=800&auto=format&fit=crop"],
+      category: "Clothing"
     },
     {
       _id: '3',
-      name: "Handcrafted Bamboo Basket",
-      price: 850,
-      images: ["https://images.unsplash.com/photo-1599813580459-3fb76f18dd1b?q=80&w=800&auto=format&fit=crop"],
-      category: "Home",
-      maker: { name: "Ramesh" }
+      name: "Indigo Handloom Dupatta",
+      price: 950,
+      images: ["https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop"],
+      category: "Clothing"
     }
   ];
 
@@ -65,12 +62,9 @@ const FeaturedProducts = () => {
                       className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex-grow flex items-start justify-between">
-                    <div>
-                      <h3 className="font-serif font-bold text-lg text-earth-800">{product.name}</h3>
-                      <p className="text-sm text-nature-600 font-medium">By {product.maker.name}</p>
-                    </div>
-                    <p className="font-bold text-lg text-earth-900">₹{product.price}</p>
+                  <div className="flex-grow flex flex-col justify-between mt-4 space-y-4">
+                    <h3 className="font-serif font-bold text-lg text-earth-800">{product.name}</h3>
+                    <p className="font-bold text-xl text-nature-900 border-t border-earth-100 pt-4">₹{product.price}</p>
                   </div>
                   <Link 
                     to={`/product/${product._id}`} 

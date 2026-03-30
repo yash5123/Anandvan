@@ -9,7 +9,7 @@ const mockProducts = {
   '1': {
     _id: '1',
     name: "Handwoven Cotton Saree",
-    price: 1500,
+    price: 3500,
     description: "Experience the sheer elegance of our authentic, handwoven cotton saree. Each thread is carefully spun by our master artisans at AnandVan, using traditional wooden looms. The fabric breathes with the rhythm of nature, making it perfect for Indian summers. Every purchase directly empowers the weaver.",
     images: [
       "https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=1200",
@@ -17,7 +17,6 @@ const mockProducts = {
     ],
     category: "Clothing",
     stock: 5,
-    maker: { name: "Sunita" },
     features: [
       "100% Organic Cotton",
       "Natural Dyes",
@@ -81,10 +80,7 @@ const ProductDetail = () => {
             </span>
           </div>
           
-          <h1 className="heading-section text-4xl mb-2">{product.name}</h1>
-          <p className="text-xl text-nature-600 font-medium font-serif italic mb-6">
-            Handcrafted by {product.maker.name}
-          </p>
+          <h1 className="heading-section text-4xl mb-6">{product.name}</h1>
           
           <p className="text-3xl font-bold text-earth-900 mb-8">₹{product.price}</p>
           

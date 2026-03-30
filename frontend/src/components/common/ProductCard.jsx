@@ -16,20 +16,12 @@ const ProductCard = ({ product }) => {
           </span>
         </div>
 
-        {/* Image Container */}
         <div className="w-full aspect-square rounded-xl overflow-hidden mb-4 relative">
           <img 
             src={product.images[0]} 
             alt={product.title} 
             className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
           />
-          
-          {/* Quick Add Overlay */}
-          <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-            <button className="w-full py-3 bg-nature-600/90 backdrop-blur-md text-white font-medium rounded-xl flexitems-center justify-center gap-2 hover:bg-nature-700 transition">
-              <ShoppingCart className="w-4 h-4" /> Add to Cart
-            </button>
-          </div>
         </div>
         
         {/* Product Details */}
@@ -40,11 +32,13 @@ const ProductCard = ({ product }) => {
                 {product.title}
               </h3>
             </Link>
-            <p className="text-sm text-earth-600 dark:text-nature-400 font-medium mt-1 transition-colors duration-300">
-              By {product.maker?.name || 'AnandVan Artisan'}
-            </p>
           </div>
-          <p className="font-bold text-xl text-nature-800 dark:text-nature-200 mt-4 transition-colors duration-300">₹{product.price}</p>
+          <div className="mt-4 space-y-4">
+            <p className="font-bold text-xl text-nature-800 dark:text-nature-200 transition-colors duration-300">₹{product.price}</p>
+            <button className="w-full py-2.5 bg-nature-600 text-white font-medium rounded-xl flex items-center justify-center gap-2 hover:bg-nature-700 transition">
+              <ShoppingCart className="w-4 h-4" /> Add to Cart
+            </button>
+          </div>
         </div>
       </div>
     </BorderGlow>

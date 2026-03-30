@@ -9,50 +9,50 @@ const mockProducts = [
   {
     _id: '1',
     title: "Handwoven Cotton Saree",
-    price: 1500,
+    price: 3500,
     images: ["https://images.unsplash.com/photo-1610030469983-98e550d615ef?q=80&w=800"],
     category: "Clothing",
-    maker: { name: "Sunita" }
+    maker: { name: "AnandVan Weavers" }
   },
   {
     _id: '2',
-    title: "Organic Honey 500g",
-    price: 450,
-    images: ["https://images.unsplash.com/photo-1587049352847-4d4b12b14185?q=80&w=800"],
-    category: "Food",
-    maker: { name: "Raju" }
+    title: "Khadi Cotton Kurta",
+    price: 1800,
+    images: ["https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=800"],
+    category: "Clothing",
+    maker: { name: "AnandVan Weavers" }
   },
   {
     _id: '3',
-    title: "Handcrafted Bamboo Basket",
-    price: 850,
-    images: ["https://images.unsplash.com/photo-1599813580459-3fb76f18dd1b?q=80&w=800"],
-    category: "Home",
-    maker: { name: "Ramesh" }
+    title: "Indigo Handloom Dupatta",
+    price: 950,
+    images: ["https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800"],
+    category: "Clothing",
+    maker: { name: "AnandVan Weavers" }
   },
   {
     _id: '4',
-    title: "Eco-Friendly Tote Bag",
-    price: 350,
-    images: ["https://images.unsplash.com/photo-1597404294360-feeeda0aa431?q=80&w=800"],
+    title: "Organic Cotton Stole",
+    price: 750,
+    images: ["https://images.unsplash.com/photo-1584305574637-23dc0189aebd?q=80&w=800"],
     category: "Accessories",
-    maker: { name: "Kasturi" }
+    maker: { name: "AnandVan Weavers" }
   },
   {
     _id: '5',
-    title: "Wooden Desk Organizer",
-    price: 1200,
-    images: ["https://images.unsplash.com/photo-1585806287413-43169e54a8e2?q=80&w=800"],
+    title: "Woven Cotton Bedcover",
+    price: 2400,
+    images: ["https://images.unsplash.com/photo-1590235317765-620251fbac73?q=80&w=800"],
     category: "Home",
-    maker: { name: "Vijay" }
+    maker: { name: "AnandVan Weavers" }
   },
   {
     _id: '6',
-    title: "Organic Turmeric Powder",
-    price: 200,
-    images: ["https://images.unsplash.com/photo-1615486171448-4cbab1bf1dc3?q=80&w=800"],
-    category: "Food",
-    maker: { name: "Farm Team" }
+    title: "Artisan Cotton Bag",
+    price: 650,
+    images: ["https://images.unsplash.com/photo-1597404294360-feeeda0aa431?q=80&w=800"],
+    category: "Accessories",
+    maker: { name: "AnandVan Weavers" }
   }
 ];
 
