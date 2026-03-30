@@ -229,7 +229,7 @@ const VillageDashboard = () => {
              <MapPin className="w-12 h-12 text-nature-500 mb-4" />
              <h4 className="font-bold text-lg mb-2 text-earth-900 dark:text-white">Location Map</h4>
              <p className="text-earth-600 dark:text-nature-400 text-sm mb-4">View Anandvan's precise location on the map.</p>
-             <a href={`https://maps.google.com/?q=${encodeURIComponent((address?.plus_code || '') + ' ' + (address?.district || 'Warora') + ' ' + (address?.state || 'Maharashtra'))}`} target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-nature-600 text-white rounded-full text-sm font-medium hover:bg-nature-700 transition-colors">
+             <a href="https://maps.app.goo.gl/a8yj549a2Gss1Fvv5?g_st=aw" target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-nature-600 text-white rounded-full text-sm font-medium hover:bg-nature-700 transition-colors">
                Open in Google Maps
              </a>
           </div>
