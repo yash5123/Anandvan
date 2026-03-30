@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=40&duration=3000&pause=1000&color=4A7C59&center=true&vCenter=true&width=700&lines=🌿+AnandVan;Artisan+Crafts+%26+Organic+Living;Empowering+Lives+Through+Community" alt="Typing SVG" />
+# 🌿 AnandVan
+### Artisan Crafts & Organic Living
 
 <br/>
 
