@@ -1,7 +1,11 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/anandvan';
+  let uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/anandvan';
+  
+  if (uri.includes('<username>')) {
+    uri = 'mongodb://127.0.0.1:27017/anandvan';
+  }
 
   try {
     const conn = await mongoose.connect(uri, {

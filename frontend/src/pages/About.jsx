@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Sprout, Globe, Users, Heart } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import LightRays from '../components/ui/LightRays';
+import VillageDashboard from '../components/village/VillageDashboard';
 
 const About = () => {
   return (
@@ -100,6 +101,11 @@ const About = () => {
               </AnimatedContent>
             ))}
           </div>
+        </div>
+
+        {/* Village Demographic Data */}
+        <div className="mb-24">
+          <VillageDashboard />
         </div>
 
       </div>

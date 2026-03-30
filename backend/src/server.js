@@ -1,7 +1,10 @@
 const app = require('./app');
 const connectDB = require('./config/db');
+const villageRoutes = require('./routes/village');
 
 require('dotenv').config();
+
+app.use('/api/village', villageRoutes);
 
 const PORT = process.env.PORT || 5000;
 
