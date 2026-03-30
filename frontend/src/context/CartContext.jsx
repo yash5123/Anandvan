@@ -1,11 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
+  const { isAuthenticated, loginWithGoogle } = useAuth();
   const [cartItems, setCartItems] = useState(() => {
     // Restore cart from local storage if available
     const savedCart = localStorage.getItem('anandvan_cart');
@@ -18,6 +20,24 @@ export const CartProvider = ({ children }) => {
   }, [cartItems]);
 
   const addToCart = (product, quantity = 1) => {
+    if (!isAuthenticated) {
+      toast((t) => (
+        <div className="flex flex-col gap-2">
+          <span className="font-medium">Please login with Google to add items</span>
+          <button 
+            onClick={() => {
+              toast.dismiss(t.id);
+              loginWithGoogle();
+            }}
+            className="bg-nature-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium w-full mt-1 hover:bg-nature-700 transition-colors"
+          >
+            Login with Google
+          </button>
+        </div>
+      ), { duration: 5000, icon: '🔒' });
+      return;
+    }
+    
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.id === product.id);
       

@@ -11,6 +11,7 @@ import Community from './pages/Community';
 import About from './pages/About';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import Welcome from './pages/Welcome';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import LoadingScreen from './components/common/LoadingScreen';
 import ScrollProgress from './components/common/ScrollProgress';
@@ -46,6 +47,7 @@ function App() {
             <Route path="/community" element={<Community />} />
             <Route path="/about" element={<About />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/welcome" element={<Welcome />} />
             <Route 
               path="/dashboard" 
               element={
