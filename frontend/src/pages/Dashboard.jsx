@@ -2,8 +2,40 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, Package, Heart, LogOut, Settings,
-  X, Printer, Shield, Phone, MapPin, ExternalLink,
+  X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle,
 } from 'lucide-react';
+
+/* ─── Indian phone validation ────────────────────────────────────── */
+// Valid: +91 followed by 10 digits where first digit is 6-9
+const INDIAN_PHONE_RE = /^\+91[6-9]\d{9}$/;
+
+/**
+ * Accept raw input from the user:
+ * - strips spaces, dashes, parentheses
+ * - ensures it starts with +91
+ * - caps to +91 + 10 digits
+ */
+const normalizePhone = (raw) => {
+  // Remove everything except digits and leading +
+  let digits = raw.replace(/[^\d+]/g, '');
+
+  // If user typed just digits (no +), prepend +91
+  if (!digits.startsWith('+')) {
+    digits = '+91' + digits.replace(/^91/, '');
+  }
+
+  // Keep +91 prefix + at most 10 more digits
+  const prefix = '+91';
+  const rest = digits.slice(3).replace(/\D/g, '').slice(0, 10);
+  return prefix + rest;
+};
+
+const validatePhone = (value) => {
+  if (!value || value === '+91') return ''; // empty is allowed
+  if (!INDIAN_PHONE_RE.test(value))
+    return 'Enter a valid Indian number: +91 followed by 10 digits (first digit 6–9)';
+  return '';
+};
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -148,6 +180,7 @@ const Dashboard = () => {
   /* Profile form fields */
   const [phone, setPhone] = useState(user?.phone || '');
   const [city,  setCity]  = useState(user?.city  || '');
+  const [phoneError, setPhoneError] = useState('');
   const [profileSaving, setProfileSaving] = useState(false);
 
   /* Sync form when user loads */
@@ -155,8 +188,15 @@ const Dashboard = () => {
     if (user) {
       setPhone(user.phone || '');
       setCity(user.city  || '');
+      setPhoneError('');
     }
   }, [user]);
+
+  const handlePhoneChange = (e) => {
+    const normalized = normalizePhone(e.target.value);
+    setPhone(normalized);
+    setPhoneError(validatePhone(normalized));
+  };
 
   /* Fetch on tab switch (once only) */
   useEffect(() => {
@@ -200,6 +240,12 @@ const Dashboard = () => {
   };
 
   const handleSaveProfile = async () => {
+    // Re-validate before submit
+    const err = validatePhone(phone);
+    if (err) {
+      setPhoneError(err);
+      return;
+    }
     setProfileSaving(true);
     const result = await updateProfile({ phone, city });
     setProfileSaving(false);
@@ -325,7 +371,7 @@ const Dashboard = () => {
                       <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
                     </div>
 
-                    {/* Phone – editable */}
+                    {/* Phone – editable, Indian format */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         <span className="flex items-center gap-1">
@@ -335,10 +381,25 @@ const Dashboard = () => {
                       <input
                         type="tel"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Enter your phone number"
-                        className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border border-earth-200 dark:border-nature-700 dark:text-nature-50 focus:outline-none focus:border-nature-500 transition-colors"
+                        onChange={handlePhoneChange}
+                        placeholder="+91 9876543210"
+                        maxLength={13}
+                        className={`w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border dark:text-nature-50 focus:outline-none transition-colors ${
+                          phoneError
+                            ? 'border-red-400 dark:border-red-500 focus:border-red-400'
+                            : 'border-earth-200 dark:border-nature-700 focus:border-nature-500'
+                        }`}
                       />
+                      {phoneError ? (
+                        <p className="flex items-start gap-1.5 text-xs text-red-500 dark:text-red-400 mt-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                          {phoneError}
+                        </p>
+                      ) : (
+                        <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">
+                          Format: +91 followed by 10 digits (e.g. +91 9876543210)
+                        </p>
+                      )}
                     </div>
 
                     {/* City – editable */}
@@ -361,7 +422,7 @@ const Dashboard = () => {
                   <div className="flex justify-end">
                     <button
                       onClick={handleSaveProfile}
-                      disabled={profileSaving}
+                      disabled={profileSaving || !!phoneError}
                       className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {profileSaving ? 'Saving…' : 'Save Changes'}
