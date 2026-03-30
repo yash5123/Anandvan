@@ -6,40 +6,16 @@ import {
 } from 'lucide-react';
 
 /* ─── Indian phone validation ────────────────────────────────────── */
-// DB stores 10 bare digits (e.g. 9876543210). +91 is display-only.
-// Valid Indian mobile: starts with 6-9, exactly 10 digits.
+// State stores ONLY the 10 bare digits. +91 is rendered as a static prefix label.
 const INDIAN_PHONE_RE = /^[6-9]\d{9}$/;
 
-/**
- * Normalise raw user input into a display string "+91XXXXXXXXXX".
- * Strips spaces, dashes, country code confusion, caps at 10 trailing digits.
- */
-const normalizePhone = (raw) => {
-  // Keep only digits (strip +, spaces, dashes, etc.)
-  let digits = raw.replace(/\D/g, '');
-
-  // If user pasted with country code (starts 91 and is 12 digits), strip leading 91
-  if (digits.length === 12 && digits.startsWith('91')) {
-    digits = digits.slice(2);
-  }
-
-  // Cap to 10 digits
-  digits = digits.slice(0, 10);
-  return '+91' + digits;
-};
-
-/** Returns error string or '' if valid / empty */
-const validatePhone = (value) => {
-  // Strip +91 to get bare digits
-  const digits = value.replace(/^\+91/, '');
-  if (!digits) return '';                    // empty is fine
-  if (!INDIAN_PHONE_RE.test(digits))
-    return 'Enter a valid 10-digit Indian mobile number (starts with 6–9)';
+const validatePhone = (digits) => {
+  if (!digits) return '';   // empty = optional, no error
+  if (!/^\d+$/.test(digits)) return 'Only digits are allowed';
+  if (digits.length < 10) return 'Phone number must be exactly 10 digits';
+  if (!INDIAN_PHONE_RE.test(digits)) return 'Must start with 6, 7, 8, or 9';
   return '';
 };
-
-/** Strip display prefix before sending to API */
-const phoneForApi = (value) => value.replace(/^\+91/, '');
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -182,8 +158,8 @@ const Dashboard = () => {
   /* Receipt modal */
   const [receiptDonation, setReceiptDonation] = useState(null);
 
-  /* Profile form fields */
-  const [phone, setPhone] = useState(user?.phone || '');
+  /* Profile form fields — phone is stored as 10 bare digits, +91 shown as label */
+  const [phone, setPhone] = useState('');
   const [city,  setCity]  = useState(user?.city  || '');
   const [phoneError, setPhoneError] = useState('');
   const [profileSaving, setProfileSaving] = useState(false);
@@ -191,19 +167,19 @@ const Dashboard = () => {
   /* Sync form when user loads */
   useEffect(() => {
     if (user) {
-      // DB stores 10 bare digits; show with +91 prefix for display
-      const raw = user.phone || '';
-      const display = raw && !raw.startsWith('+91') ? '+91' + raw : raw;
-      setPhone(display);
-      setCity(user.city  || '');
+      // DB may store "9876543210" or "+919876543210" — normalise to bare digits
+      const raw = (user.phone || '').replace(/^\+91/, '');
+      setPhone(raw);
+      setCity(user.city || '');
       setPhoneError('');
     }
   }, [user]);
 
   const handlePhoneChange = (e) => {
-    const normalized = normalizePhone(e.target.value);
-    setPhone(normalized);
-    setPhoneError(validatePhone(normalized));
+    // Only allow digits, cap at 10 characters
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+    setPhone(digits);
+    setPhoneError(validatePhone(digits));
   };
 
   /* Fetch on tab switch (once only) */
@@ -248,15 +224,11 @@ const Dashboard = () => {
   };
 
   const handleSaveProfile = async () => {
-    // Re-validate before submit
     const err = validatePhone(phone);
-    if (err) {
-      setPhoneError(err);
-      return;
-    }
+    if (err) { setPhoneError(err); return; }
     setProfileSaving(true);
-    // Send bare 10 digits (strip +91) — backend stores without country code
-    const result = await updateProfile({ phone: phoneForApi(phone), city });
+    // phone is already bare 10 digits — send directly
+    const result = await updateProfile({ phone, city });
     setProfileSaving(false);
     if (result?.success) {
       toast.success('Profile updated!');
@@ -380,25 +352,32 @@ const Dashboard = () => {
                       <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
                     </div>
 
-                    {/* Phone – editable, Indian format */}
+                    {/* Phone – +91 prefix label + 10-digit only input */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         <span className="flex items-center gap-1">
                           <Phone className="w-3.5 h-3.5" /> Phone Number
                         </span>
                       </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={handlePhoneChange}
-                        placeholder="+91 9876543210"
-                        maxLength={13}
-                        className={`w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-800 border dark:text-nature-50 focus:outline-none transition-colors ${
-                          phoneError
-                            ? 'border-red-400 dark:border-red-500 focus:border-red-400'
-                            : 'border-earth-200 dark:border-nature-700 focus:border-nature-500'
-                        }`}
-                      />
+                      <div className={`flex rounded-lg overflow-hidden border transition-colors ${
+                        phoneError
+                          ? 'border-red-400 dark:border-red-500'
+                          : 'border-earth-200 dark:border-nature-700 focus-within:border-nature-500'
+                      }`}>
+                        {/* Static country code — not editable */}
+                        <span className="px-3 py-3 bg-earth-100 dark:bg-nature-700 text-earth-600 dark:text-nature-300 font-medium text-sm border-r border-earth-200 dark:border-nature-600 flex items-center select-none">
+                          +91
+                        </span>
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          value={phone}
+                          onChange={handlePhoneChange}
+                          placeholder="9876543210"
+                          maxLength={10}
+                          className="flex-1 px-4 py-3 bg-earth-50 dark:bg-nature-800 dark:text-nature-50 focus:outline-none transition-colors text-sm"
+                        />
+                      </div>
                       {phoneError ? (
                         <p className="flex items-start gap-1.5 text-xs text-red-500 dark:text-red-400 mt-1.5">
                           <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
@@ -406,7 +385,7 @@ const Dashboard = () => {
                         </p>
                       ) : (
                         <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">
-                          Format: +91 followed by 10 digits (e.g. +91 9876543210)
+                          10-digit Indian mobile number (e.g. 9876543210)
                         </p>
                       )}
                     </div>
