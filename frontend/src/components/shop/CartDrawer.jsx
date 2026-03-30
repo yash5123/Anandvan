@@ -18,6 +18,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
     phone: '',
     address: '',
     city: '',
+    state: '',
     pincode: ''
   });
 
@@ -56,7 +57,11 @@ const CartDrawer = ({ isOpen, onClose }) => {
         toast.error('Failed to place order.');
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || 'An error occurred while placing order.');
+      const data = error.response?.data;
+      const msg = data?.errors?.length
+        ? data.errors.join(', ')
+        : data?.message || 'An error occurred while placing order.';
+      toast.error(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -231,9 +236,14 @@ const CartDrawer = ({ isOpen, onClose }) => {
                           <input required type="text" name="city" value={formData.city} onChange={handleChange} className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition" />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-earth-700 mb-1">Pincode</label>
-                          <input required type="text" pattern="[0-9]{6}" name="pincode" value={formData.pincode} onChange={handleChange} className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition" placeholder="400001" />
+                          <label className="block text-sm font-medium text-earth-700 mb-1">State</label>
+                          <input required type="text" name="state" value={formData.state} onChange={handleChange} className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition" placeholder="Maharashtra" />
                         </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-earth-700 mb-1">Pincode</label>
+                        <input required type="text" pattern="[0-9]{6}" name="pincode" value={formData.pincode} onChange={handleChange} className="w-full p-3 bg-white border border-earth-300 rounded-lg focus:ring-2 focus:ring-nature-500 outline-none transition" placeholder="400001" />
                       </div>
                     </div>
                   </div>
@@ -303,7 +313,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     <MapPin className="w-5 h-5 text-nature-600 shrink-0" />
                     <div>
                       <p className="font-bold text-earth-800">Will be delivered to:</p>
-                      <p className="text-earth-600 mt-1">{formData.name}<br/>{formData.address}, {formData.city} - {formData.pincode}</p>
+                      <p className="text-earth-600 mt-1">{formData.name}<br/>{formData.address}, {formData.city}, {formData.state} - {formData.pincode}</p>
                     </div>
                   </div>
                 </div>
