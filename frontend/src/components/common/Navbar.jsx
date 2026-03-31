@@ -105,7 +105,7 @@ const Navbar = ({ onCartClick }) => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full glass-panel border-t-0 rounded-t-none p-4 shadow-lg md:hidden"
+            className="absolute top-full left-0 w-full bg-white dark:bg-nature-900 border-b border-earth-100 dark:border-nature-800 shadow-xl md:hidden"
           >
             <div className="flex flex-col space-y-4 pt-2 pb-4">
               {navLinks.map((link) => (
@@ -132,9 +132,13 @@ const Navbar = ({ onCartClick }) => {
                       </span>
                     )}
                   </button>
-                  <button className="p-2 bg-earth-100 dark:bg-nature-800 rounded-full text-earth-700 dark:text-nature-300">
+                  <Link 
+                    to="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2 bg-earth-100 dark:bg-nature-800 rounded-full text-earth-700 dark:text-nature-300 transition-colors hover:text-nature-600 dark:hover:text-nature-400"
+                  >
                     <User className="w-5 h-5" />
-                  </button>
+                  </Link>
                 </div>
                 <Link 
                   to="/donate" 
