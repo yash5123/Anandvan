@@ -51,10 +51,26 @@ const mockProducts = [
     images: ["/images/shop/bag.jpg"],
     category: "Accessories",
     maker: { name: "AnandVan Weavers" }
+  },
+  {
+    _id: '7',
+    title: "Swan and Flowers Painting",
+    price: 1200,
+    images: ["/images/shop/cloth_paint_1.jpg"],
+    category: "Cloth Painting",
+    maker: { name: "AnandVan Artisans" }
+  },
+  {
+    _id: '8',
+    title: "Plumeria Flower Painting",
+    price: 900,
+    images: ["/images/shop/cloth_paint_2.jpg"],
+    category: "Cloth Painting",
+    maker: { name: "AnandVan Artisans" }
   }
 ];
 
-const categories = ["All", "Clothing", "Home", "Accessories"];
+const categories = ["All", "Clothing", "Home", "Accessories", "Cloth Painting"];
 
 const Shop = () => {
   const [activeCategory, setActiveCategory] = useState("All");
