@@ -111,6 +111,35 @@ const Community = () => {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
+              {/* Featured Video Section */}
+              <div className="mb-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {['IMG_3711.MP4', 'IMG_3710.MP4', 'IMG_3706.MP4', 'IMG_3712.MP4'].map((vid, idx) => (
+                    <motion.div 
+                      key={vid}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: idx * 0.1 }}
+                      className="relative w-full aspect-video bg-earth-200 dark:bg-nature-800 rounded-2xl overflow-hidden shadow-lg border-2 border-white/50 dark:border-nature-700/50 group"
+                    >
+                      <video 
+                        controls 
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      >
+                        <source src={`/videos/${vid}`} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                      {/* Decorative overlay badge */}
+                      <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full text-white text-xs font-medium flex items-center gap-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
+                        Residents at Work
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
               <div className="flex justify-center mb-10">
                 <div className="relative w-full max-w-md">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400 dark:text-nature-500" />
