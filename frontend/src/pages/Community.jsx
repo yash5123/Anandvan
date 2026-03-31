@@ -1,13 +1,37 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, X, Play } from 'lucide-react';
+import { Heart, X, Play, Activity } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
 
-const workingVideos = [
-  { id: 'v1', src: '/videos/IMG_3711.MP4' },
-  { id: 'v2', src: '/videos/IMG_3710.MP4' },
-  { id: 'v3', src: '/videos/IMG_3706.MP4' },
-  { id: 'v4', src: '/videos/IMG_3712.MP4' },
+const residentStories = [
+  { 
+    id: 'v1', 
+    src: '/videos/IMG_3711.MP4',
+    title: "Weaving Resilience",
+    struggle: "Many of our artisans arrived at Anandvan carrying the profound weight of severe physical disabilities or having endured extreme social marginalization. Excluded from traditional employment and facing immense daily hardships, their spirits remained unbroken despite the stark limitation of opportunities.",
+    process: "Seated before the rhythmic clatter of the traditional pit loom, they transform raw, organic cotton into exquisite textiles. The meticulous process requires immense upper body strength, intense focus, and a profound mastery of ancient techniques—turning their past struggles into tangible threads of hope and independence."
+  },
+  { 
+    id: 'v2', 
+    src: '/videos/IMG_3710.MP4',
+    title: "Threads of Independence",
+    struggle: "Battling societal isolation and a chronic lack of formal education, finding a sustainable livelihood seemed impossible for many in our community. The constant battle for basic dignity laid heavily upon them, creating barriers that felt insurmountable.",
+    process: "Today, they masterfully coordinate complex foot pedals and heavy hand shuttles in perfect sync. This rhythmic, highly detailed work not only produces beautiful, sustainable fabrics but acts as a daily meditation, rebuilding lost confidence with every flawless pass of the shuttle."
+  },
+  { 
+    id: 'v3', 
+    src: '/videos/IMG_3706.MP4',
+    title: "The Artisan's Rhythm",
+    struggle: "The deepest challenge was often internal—finding self-worth and purpose after years of continuous dependency on others. Overcoming the physical pain of their ailments was only the first step in a long journey toward self-reliance.",
+    process: "Intensely focused on the loom, every movement is deliberate and practiced. The continuous back-and-forth required to spin and weave the yarn is physically demanding, yet they execute it with an effortless grace that hides the sheer stamina the craft demands."
+  },
+  { 
+    id: 'v4', 
+    src: '/videos/IMG_3712.MP4',
+    title: "A Tapestry of Hope",
+    struggle: "Escaping a life of entrenched poverty and destitution, many residents came to Anandvan with nothing but the clothes on their backs. The struggle was not just for survival, but for a chance to contribute meaningfully to the world.",
+    process: "Using extreme precision and patience, they painstakingly thread looms and craft complex patterns. The dedication required to sit for hours, ensuring not a single thread is out of place, is a powerful visual representation of their reclaimed agency and mastery over their own lives."
+  }
 ];
 
 const galleryImages = [
@@ -48,7 +72,7 @@ const Community = () => {
                 : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
             }`}
           >
-            Resident Directory
+            Resident Stories
           </button>
           <button 
             onClick={() => setActiveTab('gallery')}
@@ -75,38 +99,82 @@ const Community = () => {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
-                {workingVideos.map((video, idx) => (
-                  <motion.div 
-                    key={video.id}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="relative w-full aspect-video bg-earth-200 dark:bg-nature-800 rounded-2xl overflow-hidden shadow-lg border-2 border-white/50 dark:border-nature-700/50 group cursor-pointer"
-                    onClick={() => setSelectedMedia({ type: 'video', ...video })}
-                  >
-                    <video 
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+              <div className="flex flex-col gap-24 py-10">
+                {residentStories.map((story, idx) => {
+                  const isEven = idx % 2 === 0;
+                  return (
+                    <motion.div 
+                      key={story.id}
+                      initial={{ opacity: 0, y: 50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                      className={`flex flex-col md:flex-row gap-8 lg:gap-16 items-center ${isEven ? '' : 'md:flex-row-reverse'}`}
                     >
-                      <source src={video.src} type="video/mp4" />
-                    </video>
-                    {/* Decorative overlay badge */}
-                    <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full text-white text-xs font-medium flex items-center gap-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
-                      Residents at Work
-                    </div>
-                    {/* Play Button Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                       <div className="bg-black/40 backdrop-blur-sm p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300">
-                         <Play className="w-8 h-8 md:w-12 md:h-12 fill-current ml-1" />
-                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+                      {/* Video Side */}
+                      <div 
+                        className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-nature-700/60 cursor-pointer" 
+                        onClick={() => setSelectedMedia({ type: 'video', ...story })}
+                      >
+                        <div className="aspect-[4/3] w-full relative">
+                          <video 
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                          >
+                            <source src={story.src} type="video/mp4" />
+                          </video>
+                          {/* Play Button Overlay */}
+                          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                             <div className="bg-black/40 backdrop-blur-sm p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300">
+                               <Play className="w-10 h-10 md:w-14 md:h-14 fill-current ml-1" />
+                             </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Text Side */}
+                      <div className="w-full md:w-1/2 flex flex-col justify-center space-y-8">
+                        <div className="space-y-2">
+                          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-earth-900 dark:text-nature-50">
+                            {story.title}
+                          </h2>
+                          <div className="h-1 w-20 bg-nature-500 rounded-full"></div>
+                        </div>
+                        
+                        <div className="space-y-6">
+                          <div className="bg-white/60 dark:bg-nature-800/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+                            <div className="absolute top-0 left-0 w-1.5 h-full bg-earth-500"></div>
+                            <h3 className="text-xl font-bold text-earth-800 dark:text-nature-100 flex items-center gap-3 mb-3">
+                              <span className="p-2 bg-earth-100 dark:bg-earth-800 rounded-xl text-earth-600 dark:text-earth-300">
+                                <Heart className="w-5 h-5" />
+                              </span>
+                              The Struggle
+                            </h3>
+                            <p className="text-earth-600 dark:text-nature-300 leading-relaxed text-base md:text-lg">
+                              {story.struggle}
+                            </p>
+                          </div>
+
+                          <div className="bg-white/60 dark:bg-nature-800/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+                            <div className="absolute top-0 left-0 w-1.5 h-full bg-nature-500"></div>
+                            <h3 className="text-xl font-bold text-earth-800 dark:text-nature-100 flex items-center gap-3 mb-3">
+                              <span className="p-2 bg-nature-100 dark:bg-nature-700 rounded-xl text-nature-600 dark:text-nature-300">
+                                <Activity className="w-5 h-5" />
+                              </span>
+                              The Process
+                            </h3>
+                            <p className="text-earth-600 dark:text-nature-300 leading-relaxed text-base md:text-lg">
+                              {story.process}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           )}
