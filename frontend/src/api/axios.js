@@ -9,6 +9,15 @@ const api = axios.create({
   },
 });
 
+// Request interceptor to attach JWT token if it exists (fixes Safari cross-domain issues)
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+}, (error) => Promise.reject(error));
+
 // Response interceptor to handle 401 Unauthorized globally
 api.interceptors.response.use(
   (response) => response,

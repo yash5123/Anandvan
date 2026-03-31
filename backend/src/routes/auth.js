@@ -42,10 +42,10 @@ router.get(
         sendEmail({ to: req.user.email, ...email }); // fire and forget
       }
 
-      // Redirect to frontend with success
+      // Redirect to frontend with success, passing token via URL to bypass Safari cross-origin cookie drops
       const redirectUrl = isNewUser
-        ? `${process.env.FRONTEND_URL || 'http://localhost:5173'}/welcome`
-        : `${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard`;
+        ? `${process.env.FRONTEND_URL || 'http://localhost:5173'}/welcome?token=${token}`
+        : `${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard?token=${token}`;
 
       res.redirect(redirectUrl);
     } catch (error) {

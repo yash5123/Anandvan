@@ -11,13 +11,26 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const { data } = await api.get('/auth/me'); // A self-query to verify the HttpOnly cookie is valid
+        // Attempt to extract token from URL if redirected from OAuth callback
+        const urlParams = new URLSearchParams(window.location.search);
+        const tokenFromUrl = urlParams.get('token');
+        
+        if (tokenFromUrl) {
+          // Store token in localStorage
+          localStorage.setItem('token', tokenFromUrl);
+          
+          // Remove token from URL so it doesn't get copied by the user
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        const { data } = await api.get('/auth/me'); // A self-query to verify auth
         if (data.success) {
           setUser(data.data);
         }
       } catch (error) {
         // Not authenticated
         setUser(null);
+        localStorage.removeItem('token');
       } finally {
         setLoading(false);
       }
@@ -37,6 +50,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Logout failed', error);
     } finally {
+      localStorage.removeItem('token');
       setUser(null);
     }
   };
