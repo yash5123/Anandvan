@@ -35,12 +35,18 @@ const residentStories = [
 ];
 
 const galleryImages = [
-  { id: 1, src: "/images/gallery/IMG_3701.JPG.jpeg", span: "row-span-2 col-span-2" },
-  { id: 2, src: "/images/gallery/IMG_3696.JPG.jpeg", span: "col-span-1" },
-  { id: 3, src: "/images/gallery/IMG_3698.JPG.jpeg", span: "col-span-1" },
-  { id: 4, src: "/images/gallery/IMG_3700.JPG.jpeg", span: "col-span-2 row-span-2" },
-  { id: 5, src: "/images/gallery/IMG_3703.JPG.jpeg", span: "col-span-1 row-span-2" },
-  { id: 6, src: "/images/gallery/IMG_3705.JPG.jpeg", span: "col-span-1" },
+  { id: 1, src: "/images/gallery/1.jpg", span: "row-span-2 col-span-2" },
+  { id: 2, src: "/images/gallery/2.jpg", span: "col-span-1" },
+  { id: 3, src: "/images/gallery/3.jpg", span: "col-span-1" },
+  { id: 4, src: "/images/gallery/4.jpg", span: "col-span-2" },
+  { id: 5, src: "/images/gallery/5.jpg", span: "col-span-1" },
+  { id: 6, src: "/images/gallery/6.jpg", span: "col-span-1" },
+  { id: 7, src: "/images/gallery/IMG_3701.JPG.jpeg", span: "row-span-2 col-span-2" },
+  { id: 8, src: "/images/gallery/IMG_3696.JPG.jpeg", span: "col-span-1" },
+  { id: 9, src: "/images/gallery/IMG_3698.JPG.jpeg", span: "col-span-1" },
+  { id: 10, src: "/images/gallery/IMG_3700.JPG.jpeg", span: "col-span-2 row-span-2" },
+  { id: 11, src: "/images/gallery/IMG_3703.JPG.jpeg", span: "col-span-1 row-span-2" },
+  { id: 12, src: "/images/gallery/IMG_3705.JPG.jpeg", span: "col-span-1" },
 ];
 
 const Community = () => {
