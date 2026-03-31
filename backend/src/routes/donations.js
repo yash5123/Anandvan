@@ -2,7 +2,7 @@ const router = require('express').Router();
 const crypto = require('crypto');
 const razorpay = require('../config/razorpay');
 const Donation = require('../models/Donation');
-const { optionalAuth } = require('../middleware/auth');
+const { requireAuth } = require('../middleware/auth');
 const { paymentLimiter } = require('../middleware/rateLimiter');
 const { validate, donationSchema } = require('../utils/validators');
 const { sendEmail } = require('../config/email');
@@ -17,7 +17,7 @@ const { uploadToCloudinary } = require('../config/cloudinary');
 router.post(
   '/create-order',
   paymentLimiter,
-  optionalAuth,
+  requireAuth,
   validate(donationSchema),
   async (req, res, next) => {
     try {
@@ -56,7 +56,7 @@ router.post(
  * POST /api/donations/verify
  * Verify Razorpay payment and record the donation
  */
-router.post('/verify', optionalAuth, async (req, res, next) => {
+router.post('/verify', requireAuth, async (req, res, next) => {
   try {
     const {
       razorpay_order_id,
@@ -153,7 +153,7 @@ router.post('/verify', optionalAuth, async (req, res, next) => {
  * POST /api/donations/mock-donate
  * Mock donation endpoint for testing/demo without real payment gateway
  */
-router.post('/mock-donate', optionalAuth, async (req, res, next) => {
+router.post('/mock-donate', requireAuth, async (req, res, next) => {
   try {
     const { amount, cause, frequency, name, email, message } = req.body;
 

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, ArrowRight, ShieldCheck, HeartHandshake, Leaf, Users, X, Loader2 } from 'lucide-react';
+import { Heart, ArrowRight, ShieldCheck, HeartHandshake, Leaf, Users, X, Loader2, LogIn } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'react-hot-toast';
 import api from '../api/axios';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import BorderGlow from '../components/ui/BorderGlow';
+import { useAuth } from '../context/AuthContext';
 
 const impactAreas = [
   { icon: HeartHandshake, title: "Medical Care", desc: "Provides specialized treatment, medication, and rehabilitation for residents." },
@@ -13,6 +14,7 @@ const impactAreas = [
 ];
 
 const Donate = () => {
+  const { isAuthenticated, loginWithGoogle } = useAuth();
   const [amount, setAmount] = useState(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [type, setType] = useState('one-time'); // one-time or monthly
@@ -45,6 +47,9 @@ const Donate = () => {
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [latestDonation, setLatestDonation] = useState(null);
 
+  // Login gate modal state
+  const [isLoginGateOpen, setIsLoginGateOpen] = useState(false);
+
   // Fetch recent supporters
   const fetchSupporters = async () => {
     try {
@@ -75,7 +80,13 @@ const Donate = () => {
       toast.error('Please select or enter a valid amount.');
       return;
     }
-    
+
+    // Guard: user must be logged in with Google
+    if (!isAuthenticated) {
+      setIsLoginGateOpen(true);
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const fullName = `${firstName} ${lastName}`.trim() || 'Anonymous';
@@ -301,6 +312,77 @@ const Donate = () => {
 
         </div>
       </div>
+
+      {/* LOGIN GATE MODAL */}
+      <AnimatePresence>
+        {isLoginGateOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-earth-900/70 backdrop-blur-md"
+            onClick={() => setIsLoginGateOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.88, y: 30, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.93, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-nature-900 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative"
+            >
+              {/* Gradient top bar */}
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-nature-400 via-earth-400 to-nature-500" />
+
+              <button
+                onClick={() => setIsLoginGateOpen(false)}
+                className="absolute top-4 right-4 text-earth-300 hover:text-earth-600 dark:text-nature-600 dark:hover:text-nature-300 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="px-8 pt-10 pb-8 text-center">
+                {/* Icon */}
+                <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-nature-100 to-earth-100 dark:from-nature-800 dark:to-nature-700 flex items-center justify-center mb-6 shadow-inner">
+                  <Heart className="w-10 h-10 text-nature-500" fill="currentColor" />
+                </div>
+
+                <h2 className="text-2xl font-serif font-bold text-earth-900 dark:text-nature-50 mb-2">
+                  Sign in to Donate
+                </h2>
+                <p className="text-earth-500 dark:text-nature-400 text-sm mb-8 leading-relaxed">
+                  Please sign in with your Google account to complete your donation of{' '}
+                  <span className="font-bold text-nature-600 dark:text-nature-300">₹{amount}</span>.
+                  Your contribution helps us serve more lives.
+                </p>
+
+                {/* Google Sign-in Button */}
+                <button
+                  onClick={() => { setIsLoginGateOpen(false); loginWithGoogle(); }}
+                  className="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-semibold text-earth-800 dark:text-nature-100 bg-white dark:bg-nature-800 border-2 border-earth-200 dark:border-nature-600 hover:border-nature-400 dark:hover:border-nature-400 hover:shadow-md transition-all duration-200 group mb-3"
+                >
+                  {/* Google SVG logo */}
+                  <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  Continue with Google
+                  <LogIn className="w-4 h-4 opacity-0 group-hover:opacity-100 -ml-1 transition-opacity" />
+                </button>
+
+                <button
+                  onClick={() => setIsLoginGateOpen(false)}
+                  className="w-full py-2.5 text-sm text-earth-400 dark:text-nature-500 hover:text-earth-600 dark:hover:text-nature-300 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* SUCCESS MODAL POPUP */}
       <AnimatePresence>
