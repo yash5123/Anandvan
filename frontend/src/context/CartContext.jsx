@@ -19,6 +19,27 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('anandvan_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
+  // Handle pending cart items after successful login
+  useEffect(() => {
+    if (isAuthenticated) {
+      const pendingItem = localStorage.getItem('pending_cart_item');
+      if (pendingItem) {
+        try {
+          const { product, quantity } = JSON.parse(pendingItem);
+          // Clear it immediately to avoid loops
+          localStorage.removeItem('pending_cart_item');
+          // Add to cart after a short delay for smoother UX
+          setTimeout(() => {
+            addToCart(product, quantity);
+          }, 500);
+        } catch (e) {
+          localStorage.removeItem('pending_cart_item');
+        }
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
+
   const addToCart = (product, quantity = 1) => {
     if (!isAuthenticated) {
       toast((t) => (
@@ -27,6 +48,7 @@ export const CartProvider = ({ children }) => {
           <button 
             onClick={() => {
               toast.dismiss(t.id);
+              localStorage.setItem('pending_cart_item', JSON.stringify({ product, quantity }));
               loginWithGoogle();
             }}
             className="bg-nature-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium w-full mt-1 hover:bg-nature-700 transition-colors"
