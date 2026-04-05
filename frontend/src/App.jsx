@@ -17,6 +17,7 @@ import LoadingScreen from './components/common/LoadingScreen';
 import ScrollProgress from './components/common/ScrollProgress';
 import ClickSpark from './components/ui/ClickSpark';
 import FloatingDonateWidget from './components/common/FloatingDonateWidget';
+import ScrollToTop from './components/common/ScrollToTop';
 import { Toaster } from 'react-hot-toast';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <LoadingScreen />
 
       <ScrollProgress />
