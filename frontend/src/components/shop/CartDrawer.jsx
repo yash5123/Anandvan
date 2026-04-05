@@ -202,8 +202,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
                             <div className="flex items-center gap-3 bg-white px-3 py-1 rounded-full border border-earth-200">
                               <button 
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                disabled={item.quantity <= 1}
-                                className="text-earth-500 hover:text-nature-600 disabled:opacity-50"
+                                className="text-earth-500 hover:text-nature-600 transition-colors"
                               >
                                 <Minus className="w-4 h-4" />
                               </button>
