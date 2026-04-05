@@ -132,7 +132,7 @@ const Donate = () => {
             <span className="text-nature-600 dark:text-nature-400 font-bold tracking-widest uppercase mb-4 block transition-colors duration-300">
               Support Our Mission
             </span>
-            <h1 className="heading-primary mb-6 transition-colors duration-300">Empower Lives, <br/>Restore Dignity</h1>
+            <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Empower Lives, <br/>Restore Dignity</h1>
             <p className="text-xl text-earth-600 dark:text-nature-300 transition-colors duration-300">
               Your contribution directly builds homes, funds medical treatments, and provides the raw materials our residents need to become self-reliant.
             </p>
