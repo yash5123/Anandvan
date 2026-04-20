@@ -61,14 +61,7 @@ const orderSchema = new mongoose.Schema(
       type: addressSchema,
       required: true,
     },
-    razorpayOrderId: {
-      type: String,
-      default: '',
-    },
-    razorpayPaymentId: {
-      type: String,
-      default: '',
-    },
+
     status: {
       type: String,
       enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],

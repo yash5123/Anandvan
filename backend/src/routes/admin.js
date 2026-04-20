@@ -253,13 +253,13 @@ router.get('/donations', async (req, res, next) => {
         .sort('-createdAt')
         .lean();
 
-      const csvHeader = 'Date,Donor,Email,Amount,Cause,Frequency,Payment ID,Public,Message\n';
+      const csvHeader = 'Date,Donor,Email,Amount,Cause,Frequency,Transaction ID,Public,Message\n';
       const csvRows = allDonations
         .map((d) => {
           const name = d.donor?.name || d.guestDonor?.name || 'Anonymous';
           const email = d.donor?.email || d.guestDonor?.email || '';
           const date = new Date(d.createdAt).toISOString().split('T')[0];
-          return `${date},"${name}","${email}",${d.amount},${d.cause},${d.frequency},${d.razorpayPaymentId || ''},${d.isPublic},"${d.message || ''}"`;
+          return `${date},"${name}","${email}",${d.amount},${d.cause},${d.frequency},${d.transactionId || ''},${d.isPublic},"${d.message || ''}"`;
         })
         .join('\n');
 

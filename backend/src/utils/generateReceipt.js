@@ -81,10 +81,10 @@ const generateReceipt = (donation, donorName, donorEmail) => {
       y = doc.y;
       doc.fontSize(12).fillColor(dark).text('Payment Details', leftCol, y);
       y += 20;
-      if (donation.razorpayPaymentId) {
-        addRow('Payment ID', donation.razorpayPaymentId);
+      if (donation.transactionId) {
+        addRow('Transaction ID', donation.transactionId);
       }
-      addRow('Payment Method', 'Online (Razorpay)');
+      addRow('Payment Method', 'Online');
       addRow('Payment Status', 'Successful');
 
       doc.moveDown(2);

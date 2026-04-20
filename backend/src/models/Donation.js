@@ -26,11 +26,7 @@ const donationSchema = new mongoose.Schema(
       enum: ['one-time', 'monthly'],
       default: 'one-time',
     },
-    razorpayPaymentId: {
-      type: String,
-      default: '',
-    },
-    razorpayOrderId: {
+    transactionId: {
       type: String,
       default: '',
     },

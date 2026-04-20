@@ -97,9 +97,7 @@ const ReceiptModal = ({ donation, user, onClose }) => (
           },
           { label: 'Cause',     value: donation.cause     || 'General' },
           { label: 'Frequency', value: donation.frequency === 'monthly' ? 'Monthly' : 'One-time' },
-          ...(donation.razorpayPaymentId
-            ? [{ label: 'Transaction ID', value: donation.razorpayPaymentId.slice(-12), cls: 'font-mono text-xs' }]
-            : []),
+
         ].map((row, i) => (
           <div
             key={i}
