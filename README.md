@@ -33,7 +33,7 @@ AnandVan (meaning **"Forest of Joy"**) is a sanctuary in Pune where physically c
 
 You can browse and buy handcrafted sarees, kurtas, cloth paintings, and more. You can donate ₹500 or ₹50,000. You can watch a 2-minute video of an artisan weaving on a traditional pit loom and understand exactly where your money goes. Every feature exists to close the distance between the artisan and the world.
 
-The site itself is a technical flex too — canvas sparks, real-time weather from the farm, GPS city detection, printable donation receipts, and a live donor leaderboard all built into a silky-smooth, dark-mode-ready interface.
+The site itself is a technical flex too — canvas sparks, real-time weather from the farm, GPS city detection, printable donation receipts, and a live donor leaderboard all built into a silky-smooth, beautifully animated interface.
 
 > [!NOTE]
 > AnandVan began in 2010 with 50 acres of barren wasteland. By 2015, 20 artisans had found shelter. By 2020, 100% organic certification. By 2024 — this website.
@@ -80,7 +80,6 @@ The site itself is a technical flex too — canvas sparks, real-time weather fro
 
 - 📜 **Scroll Progress Bar** — A thin green line tracks how far you've scrolled down any page, sitting fixed at the very top of the viewport.
 
-- 🌙 **Full Dark Mode** — Every single component has a dark variant. Toggle it from the navbar. The transition is smooth and system-wide, including the glassmorphic navbar, product cards, and modals.
 
 - 🎬 **Animated Loading Screen** — Plays on first load before the main content appears.
 
@@ -112,7 +111,7 @@ The site itself is a technical flex too — canvas sparks, real-time weather fro
 - 🎉 **Success Modal** — After a successful donation, an animated pulsing heart fills the screen with your name and amount. Feels genuinely good.
 
 > [!TIP]
-> The donation system uses Razorpay under the hood and sends 80G tax exemption receipts via Nodemailer. The leaderboard fetches from a live `/donations/leaderboard` API endpoint.
+> The leaderboard fetches from a live `/donations/leaderboard` API endpoint and updates immediately after every successful donation — no refresh needed.
 
 ### 🎥 Community & Stories
 
@@ -191,7 +190,7 @@ The site itself is a technical flex too — canvas sparks, real-time weather fro
 | ![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white) | Defines schemas for Products, Residents, Orders, Donations — with auto-slugs and virtuals |
 | ![Passport](https://img.shields.io/badge/Passport.js_Google_OAuth-34A853?style=for-the-badge&logo=google&logoColor=white) | Handles the complete Google OAuth 2.0 login flow on the backend |
 | ![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white) | Issues httpOnly cookie-based tokens to keep sessions secure after Google login |
-| ![Razorpay](https://img.shields.io/badge/Razorpay-02042B?style=for-the-badge&logo=razorpay&logoColor=3395FF) | Payment gateway wired up to process real donations |
+
 | ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white) | Hosts all product images, gallery photos, and artisan media in the cloud |
 | ![PDFKit](https://img.shields.io/badge/PDFKit-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white) | Generates printable donation receipt documents from the backend |
 | ![Nodemailer](https://img.shields.io/badge/Nodemailer-0A9EDC?style=for-the-badge&logo=maildotru&logoColor=white) | Sends 80G tax documentation and donation confirmation emails |
