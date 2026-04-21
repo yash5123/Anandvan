@@ -29,7 +29,7 @@
 
 ## 🎯 About
 
-AnandVan (meaning **"Forest of Joy"**) is a sanctuary in Pune where physically challenged individuals — many recovering from leprosy, severe disability, or social ostracization — find purpose through traditional weaving and artisanship. This platform is their digital storefront, donation channel, and storytelling stage — all in one.
+AnandVan (meaning **"Forest of Joy"** / **आनंदवन**) is a sanctuary in Warora, Maharashtra where physically challenged individuals — many recovering from leprosy, severe disability, or social ostracization — find purpose through traditional weaving and artisanship. This platform is their digital storefront, donation channel, and storytelling stage — all in one.
 
 You can browse and buy handcrafted sarees, kurtas, cloth paintings, and more. You can donate ₹500 or ₹50,000. You can watch a 2-minute video of an artisan weaving on a traditional pit loom and understand exactly where your money goes. Every feature exists to close the distance between the artisan and the world.
 
@@ -54,7 +54,7 @@ The site itself is a technical flex too — canvas sparks, real-time weather fro
 
 ## 🔄 How It Works
 
-1. 🏡 **Land on the homepage** — You're greeted by a full-viewport hero with an animated title, two glowing CTA buttons, and a live weather card showing the current temperature, wind, and humidity *at the actual AnandVan farm* in Pune. No API key. Just vibes and Open-Meteo.
+1. 🏡 **Land on the homepage** — You're greeted by a full-viewport hero with an animated title, two glowing CTA buttons, and a live weather card showing the current temperature, wind, and humidity *at the actual AnandVan farm* in Warora, Maharashtra. No API key. Just vibes and Open-Meteo.
 
 2. ✨ **Click anywhere** — Golden sparks burst out from your cursor. Every single click. A custom canvas animation fires 8 spark particles in all directions and fades them out smoothly. It's tiny and it's delightful.
 
@@ -74,7 +74,7 @@ The site itself is a technical flex too — canvas sparks, real-time weather fro
 
 ### 🌿 Core Experience
 
-- 🌦️ **Live Farm Weather Widget** — The homepage hero shows real-time temperature, wind speed, and humidity for AnandVan's Pune coordinates, fetched from Open-Meteo with zero API keys required. It appears as a glassmorphic card floating in the hero section.
+- 🌦️ **Live Farm Weather Widget** — The homepage hero shows real-time temperature, wind speed, and humidity for AnandVan's Warora coordinates, fetched from Open-Meteo with zero API keys required. It appears as a glassmorphic card floating in the hero section.
 
 - ✨ **ClickSpark Effect** — A custom canvas-based particle system fires 8 golden spark lines from wherever you click on the page. They radiate outward, fade gracefully, and run at 60fps using `requestAnimationFrame`. It's wholesome every time.
 

@@ -7,9 +7,9 @@ const WeatherWidget = () => {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Pune coordinates (approximate for AnandVan)
-  const lat = 18.5204;
-  const lon = 73.8567;
+  // Warora, Maharashtra coordinates (Anandwan / आनंदवन)
+  const lat = 20.2491;
+  const lon = 79.0044;
 
   useEffect(() => {
     const fetchWeather = async () => {
