@@ -1,12 +1,12 @@
 # ──────────────────────────────────────────
-# AnandVan Project — .gitignore
+# AnandVan Project - .gitignore
 # ──────────────────────────────────────────
 
 # Dependencies
 node_modules/
 **/node_modules/
 
-# Environment variables — NEVER commit these
+# Environment variables - NEVER commit these
 .env
 .env.local
 .env.development
@@ -21,7 +21,7 @@ node_modules/
 !.env.example
 !**/.env.example
 
-# Build outputs — Vercel/Render build these
+# Build outputs - Vercel/Render build these
 frontend/dist/
 frontend/build/
 backend/dist/
@@ -89,7 +89,7 @@ coverage/
 backend/uploads/
 backend/temp/
 
-# AI workflows — keep workflow definitions, ignore task artifacts
+# AI workflows - keep workflow definitions, ignore task artifacts
 .agent/tasks/
 .agent/artifacts/
 !*.md

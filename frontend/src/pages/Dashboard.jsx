@@ -32,14 +32,14 @@ const formatOrderId = (order) => {
 };
 
 const getOrderItemNames = (order) =>
-  order.items?.map((i) => i.product?.name || 'Product').join(', ') || '—';
+  order.items?.map((i) => i.product?.name || 'Product').join(', ') || '-';
 
 const STATUS_STYLES = {
-  delivered:  'bg-green-100  dark:bg-green-900/30  text-green-700  dark:text-green-400',
-  confirmed:  'bg-blue-100   dark:bg-blue-900/30   text-blue-700   dark:text-blue-400',
-  shipped:    'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400',
-  cancelled:  'bg-red-100    dark:bg-red-900/30    text-red-700    dark:text-red-400',
-  pending:    'bg-gray-100   dark:bg-gray-900/30   text-gray-600   dark:text-gray-400',
+  delivered: 'bg-green-100  dark:bg-green-900/30  text-green-700  dark:text-green-400',
+  confirmed: 'bg-blue-100   dark:bg-blue-900/30   text-blue-700   dark:text-blue-400',
+  shipped: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400',
+  cancelled: 'bg-red-100    dark:bg-red-900/30    text-red-700    dark:text-red-400',
+  pending: 'bg-gray-100   dark:bg-gray-900/30   text-gray-600   dark:text-gray-400',
 };
 
 /* ─────────────────────────────────────────────────────────────────── */
@@ -82,12 +82,12 @@ const ReceiptModal = ({ donation, user, onClose }) => (
       {/* Details table */}
       <div className="border border-earth-200 dark:border-nature-700 rounded-xl overflow-hidden mb-6 text-sm">
         {[
-          { label: 'Donor Name',     value: user?.name  || 'Donor' },
-          { label: 'Email',          value: user?.email || '—' },
+          { label: 'Donor Name', value: user?.name || 'Donor' },
+          { label: 'Email', value: user?.email || '-' },
           {
             label: 'Amount',
             value: `₹${donation.amount?.toLocaleString('en-IN')}`,
-            cls:   'font-bold text-nature-600 dark:text-nature-400',
+            cls: 'font-bold text-nature-600 dark:text-nature-400',
           },
           {
             label: 'Date',
@@ -95,7 +95,7 @@ const ReceiptModal = ({ donation, user, onClose }) => (
               day: 'numeric', month: 'long', year: 'numeric',
             }),
           },
-          { label: 'Cause',     value: donation.cause     || 'General' },
+          { label: 'Cause', value: donation.cause || 'General' },
           { label: 'Frequency', value: donation.frequency === 'monthly' ? 'Monthly' : 'One-time' },
 
         ].map((row, i) => (
@@ -156,16 +156,16 @@ const Dashboard = () => {
   /* Receipt modal */
   const [receiptDonation, setReceiptDonation] = useState(null);
 
-  /* Profile form fields — phone is stored as 10 bare digits, +91 shown as label */
+  /* Profile form fields - phone is stored as 10 bare digits, +91 shown as label */
   const [phone, setPhone] = useState('');
-  const [city,  setCity]  = useState(user?.city  || '');
+  const [city, setCity] = useState(user?.city || '');
   const [phoneError, setPhoneError] = useState('');
   const [profileSaving, setProfileSaving] = useState(false);
 
   /* Sync form when user loads */
   useEffect(() => {
     if (user) {
-      // DB may store "9876543210" or "+919876543210" — normalise to bare digits
+      // DB may store "9876543210" or "+919876543210" - normalise to bare digits
       const raw = (user.phone || '').replace(/^\+91/, '');
       setPhone(raw);
       setCity(user.city || '');
@@ -279,7 +279,7 @@ const Dashboard = () => {
     const err = validatePhone(phone);
     if (err) { setPhoneError(err); return; }
     setProfileSaving(true);
-    // phone is already bare 10 digits — send directly
+    // phone is already bare 10 digits - send directly
     const result = await updateProfile({ phone, city });
     setProfileSaving(false);
     if (result?.success) {
@@ -293,11 +293,10 @@ const Dashboard = () => {
   const SidebarButton = ({ id, icon: Icon, label }) => (
     <button
       onClick={() => setActiveTab(id)}
-      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-left ${
-        activeTab === id
+      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-left ${activeTab === id
           ? 'bg-nature-600 dark:bg-nature-500 text-white shadow-md'
           : 'text-earth-600 dark:text-nature-400 hover:bg-earth-100 dark:hover:bg-nature-800/50 hover:text-earth-900 dark:hover:text-nature-50'
-      }`}
+        }`}
     >
       <Icon className="w-5 h-5 flex-shrink-0" />
       {label}
@@ -351,10 +350,10 @@ const Dashboard = () => {
             className="w-full lg:w-64 flex-shrink-0"
           >
             <div className="glass-panel p-4 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300 space-y-1">
-              <SidebarButton id="profile"   icon={User}     label="Profile Info"   />
-              <SidebarButton id="orders"    icon={Package}  label="Order History"  />
-              <SidebarButton id="donations" icon={Heart}    label="My Donations"   />
-              <SidebarButton id="settings"  icon={Settings} label="Settings"       />
+              <SidebarButton id="profile" icon={User} label="Profile Info" />
+              <SidebarButton id="orders" icon={Package} label="Order History" />
+              <SidebarButton id="donations" icon={Heart} label="My Donations" />
+              <SidebarButton id="settings" icon={Settings} label="Settings" />
             </div>
           </motion.div>
 
@@ -411,12 +410,11 @@ const Dashboard = () => {
                           <Phone className="w-3.5 h-3.5" /> Phone Number
                         </span>
                       </label>
-                      <div className={`flex rounded-lg overflow-hidden border transition-colors ${
-                        phoneError
+                      <div className={`flex rounded-lg overflow-hidden border transition-colors ${phoneError
                           ? 'border-red-400 dark:border-red-500'
                           : 'border-earth-200 dark:border-nature-700 focus-within:border-nature-500'
-                      }`}>
-                        {/* Static country code — not editable */}
+                        }`}>
+                        {/* Static country code - not editable */}
                         <span className="px-3 py-3 bg-earth-100 dark:bg-nature-700 text-earth-600 dark:text-nature-300 font-medium text-sm border-r border-earth-200 dark:border-nature-600 flex items-center select-none">
                           +91
                         </span>
@@ -556,7 +554,7 @@ const Dashboard = () => {
                                     <CheckCircle2 className="w-3.5 h-3.5" /> Delivered
                                   </button>
                                 ) : (
-                                  <span className="text-xs text-earth-400 dark:text-nature-600">—</span>
+                                  <span className="text-xs text-earth-400 dark:text-nature-600">-</span>
                                 )}
                               </td>
                             </tr>

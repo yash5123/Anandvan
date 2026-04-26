@@ -4,29 +4,29 @@ import { Heart, X, Play, Activity } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
 
 const residentStories = [
-  { 
-    id: 'v1', 
+  {
+    id: 'v1',
     src: '/videos/IMG_3711.MP4',
     title: "Weaving Resilience",
     struggle: "Many of our artisans arrived at Anandvan carrying the profound weight of severe physical disabilities or having endured extreme social marginalization. Excluded from traditional employment and facing immense daily hardships, their spirits remained unbroken despite the stark limitation of opportunities.",
-    process: "Seated before the rhythmic clatter of the traditional pit loom, they transform raw, organic cotton into exquisite textiles. The meticulous process requires immense upper body strength, intense focus, and a profound mastery of ancient techniques—turning their past struggles into tangible threads of hope and independence."
+    process: "Seated before the rhythmic clatter of the traditional pit loom, they transform raw, organic cotton into exquisite textiles. The meticulous process requires immense upper body strength, intense focus, and a profound mastery of ancient techniques-turning their past struggles into tangible threads of hope and independence."
   },
-  { 
-    id: 'v2', 
+  {
+    id: 'v2',
     src: '/videos/IMG_3710.MP4',
     title: "Threads of Independence",
     struggle: "Battling societal isolation and a chronic lack of formal education, finding a sustainable livelihood seemed impossible for many in our community. The constant battle for basic dignity laid heavily upon them, creating barriers that felt insurmountable.",
     process: "Today, they masterfully coordinate complex foot pedals and heavy hand shuttles in perfect sync. This rhythmic, highly detailed work not only produces beautiful, sustainable fabrics but acts as a daily meditation, rebuilding lost confidence with every flawless pass of the shuttle."
   },
-  { 
-    id: 'v3', 
+  {
+    id: 'v3',
     src: '/videos/IMG_3706.MP4',
     title: "The Artisan's Rhythm",
-    struggle: "The deepest challenge was often internal—finding self-worth and purpose after years of continuous dependency on others. Overcoming the physical pain of their ailments was only the first step in a long journey toward self-reliance.",
+    struggle: "The deepest challenge was often internal-finding self-worth and purpose after years of continuous dependency on others. Overcoming the physical pain of their ailments was only the first step in a long journey toward self-reliance.",
     process: "Intensely focused on the loom, every movement is deliberate and practiced. The continuous back-and-forth required to spin and weave the yarn is physically demanding, yet they execute it with an effortless grace that hides the sheer stamina the craft demands."
   },
-  { 
-    id: 'v4', 
+  {
+    id: 'v4',
     src: '/videos/IMG_3712.MP4',
     title: "A Tapestry of Hope",
     struggle: "Escaping a life of entrenched poverty and destitution, many residents came to Anandvan with nothing but the clothes on their backs. The struggle was not just for survival, but for a chance to contribute meaningfully to the world.",
@@ -50,18 +50,18 @@ const galleryImages = [
 ];
 
 const Community = () => {
-  const [activeTab, setActiveTab] = useState('directory'); 
+  const [activeTab, setActiveTab] = useState('directory');
   const [selectedMedia, setSelectedMedia] = useState(null);
 
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
-      
+
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedContent direction="up">
           <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Our Family</h1>
           <p className="text-xl text-earth-600 dark:text-nature-200 leading-relaxed transition-colors duration-300">
-            Meet the resilient hearts uniting under the AnandVan canopy. 
+            Meet the resilient hearts uniting under the AnandVan canopy.
             Every face is a story of triumph, every skill a testament to human potential.
           </p>
         </AnimatedContent>
@@ -70,23 +70,21 @@ const Community = () => {
       {/* Tabs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-center">
         <div className="bg-earth-200/50 dark:bg-nature-800/50 p-1 rounded-full inline-flex transition-colors duration-300">
-          <button 
+          <button
             onClick={() => setActiveTab('directory')}
-            className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${
-              activeTab === 'directory' 
-                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105' 
+            className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${activeTab === 'directory'
+                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105'
                 : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
-            }`}
+              }`}
           >
             Resident Stories
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('gallery')}
-            className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${
-              activeTab === 'gallery' 
-                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105' 
+            className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${activeTab === 'gallery'
+                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105'
                 : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
-            }`}
+              }`}
           >
             Photo Gallery
           </button>
@@ -95,7 +93,7 @@ const Community = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
-          
+
           {/* DIRECTORY VIEW */}
           {activeTab === 'directory' && (
             <motion.div
@@ -109,7 +107,7 @@ const Community = () => {
                 {residentStories.map((story, idx) => {
                   const isEven = idx % 2 === 0;
                   return (
-                    <motion.div 
+                    <motion.div
                       key={story.id}
                       initial={{ opacity: 0, y: 50 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -118,12 +116,12 @@ const Community = () => {
                       className={`flex flex-col md:flex-row gap-8 lg:gap-16 items-center ${isEven ? '' : 'md:flex-row-reverse'}`}
                     >
                       {/* Video Side */}
-                      <div 
-                        className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-nature-700/60 cursor-pointer" 
+                      <div
+                        className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-nature-700/60 cursor-pointer"
                         onClick={() => setSelectedMedia({ type: 'video', ...story })}
                       >
                         <div className="aspect-[4/3] w-full relative">
-                          <video 
+                          <video
                             autoPlay
                             muted
                             loop
@@ -134,9 +132,9 @@ const Community = () => {
                           </video>
                           {/* Play Button Overlay */}
                           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                             <div className="bg-black/40 backdrop-blur-sm p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300">
-                               <Play className="w-10 h-10 md:w-14 md:h-14 fill-current ml-1" />
-                             </div>
+                            <div className="bg-black/40 backdrop-blur-sm p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300">
+                              <Play className="w-10 h-10 md:w-14 md:h-14 fill-current ml-1" />
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -149,7 +147,7 @@ const Community = () => {
                           </h2>
                           <div className="h-1 w-20 bg-nature-500 rounded-full"></div>
                         </div>
-                        
+
                         <div className="space-y-6">
                           <div className="bg-white/60 dark:bg-nature-800/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
                             <div className="absolute top-0 left-0 w-1.5 h-full bg-earth-500"></div>
@@ -196,7 +194,7 @@ const Community = () => {
             >
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
                 {galleryImages.map((img, idx) => (
-                  <motion.div 
+                  <motion.div
                     key={img.id}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -204,9 +202,9 @@ const Community = () => {
                     className={`rounded-2xl overflow-hidden group relative cursor-pointer ${img.span}`}
                     onClick={() => setSelectedMedia({ type: 'image', ...img })}
                   >
-                    <img 
-                      src={img.src} 
-                      alt="Gallery" 
+                    <img
+                      src={img.src}
+                      alt="Gallery"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-earth-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -231,14 +229,14 @@ const Community = () => {
             onClick={() => setSelectedMedia(null)}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-10"
           >
-            <button 
+            <button
               onClick={() => setSelectedMedia(null)}
               className="absolute top-6 right-6 text-white bg-black/40 hover:bg-white hover:text-black p-3 rounded-full transition-colors z-[110]"
               aria-label="Close"
             >
               <X className="w-6 h-6" />
             </button>
-            
+
             {selectedMedia.type === 'video' ? (
               <motion.video
                 initial={{ scale: 0.9, opacity: 0 }}

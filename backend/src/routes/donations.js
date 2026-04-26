@@ -41,7 +41,7 @@ router.post('/mock-donate', requireAuth, async (req, res, next) => {
 
 /**
  * GET /api/donations/leaderboard
- * Public donor wall — only shows isPublic donations
+ * Public donor wall - only shows isPublic donations
  */
 router.get('/leaderboard', async (req, res, next) => {
   try {

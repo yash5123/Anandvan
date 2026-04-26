@@ -1,7 +1,7 @@
 const multer = require('multer');
 const { uploadToCloudinary } = require('../config/cloudinary');
 
-// Use memory storage — files go to buffer, then to Cloudinary
+// Use memory storage - files go to buffer, then to Cloudinary
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {

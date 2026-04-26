@@ -7,7 +7,7 @@ const Village = require('./models/Village');
 const PORT = process.env.PORT || 5000;
 
 // ─── Village Auto-Seed ────────────────────────────────────────────────────────
-// Runs once on every deploy. Safe — upserts only if data is missing.
+// Runs once on every deploy. Safe - upserts only if data is missing.
 const autoSeedVillage = async () => {
   console.log('   Village Data  : Syncing Anandvan record...');
 

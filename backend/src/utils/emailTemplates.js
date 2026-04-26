@@ -51,7 +51,7 @@ const welcomeEmail = (userName) => ({
     <div style="text-align:center;margin:25px 0;">
       <a href="${process.env.FRONTEND_URL}/shop" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Explore Our Collection</a>
     </div>
-    <p style="line-height:1.6;font-size:14px;color:rgba(245,239,224,0.7);">Have questions? Simply reply to this email — we'd love to hear from you.</p>
+    <p style="line-height:1.6;font-size:14px;color:rgba(245,239,224,0.7);">Have questions? Simply reply to this email - we'd love to hear from you.</p>
   `),
 });
 
@@ -72,7 +72,7 @@ const orderConfirmationEmail = (order, userName) => {
     .join('');
 
   return {
-    subject: `Order Confirmed — #${order._id.toString().slice(-8).toUpperCase()} ✨`,
+    subject: `Order Confirmed - #${order._id.toString().slice(-8).toUpperCase()} ✨`,
     html: baseLayout(`
       <h2 style="color:${brandColors.gold};margin-top:0;">Thank you, ${userName}!</h2>
       <p style="line-height:1.6;">Your order has been confirmed and is being prepared with love by our artisans.</p>
@@ -113,7 +113,7 @@ const donationThankYouEmail = (donorName, amount, cause) => ({
     
     <div style="background:rgba(201,147,47,0.1);border-left:4px solid ${brandColors.gold};padding:15px;margin:20px 0;border-radius:0 8px 8px 0;">
       <p style="margin:0;font-style:italic;line-height:1.5;">"Every contribution, no matter how small, brings a smile to someone who thought they were forgotten."</p>
-      <p style="margin:8px 0 0;font-size:13px;color:rgba(245,239,224,0.6);">— A resident of AnandVan</p>
+      <p style="margin:8px 0 0;font-size:13px;color:rgba(245,239,224,0.6);">- A resident of AnandVan</p>
     </div>
     
     <p style="line-height:1.6;">Your 80G tax exemption receipt is attached to this email. You can also download it from your dashboard at any time.</p>
@@ -136,7 +136,7 @@ const shippingUpdateEmail = (userName, orderId, status) => {
   };
 
   return {
-    subject: `Order Update — #${orderId.toString().slice(-8).toUpperCase()} ${status === 'shipped' ? '🚚' : '📦'}`,
+    subject: `Order Update - #${orderId.toString().slice(-8).toUpperCase()} ${status === 'shipped' ? '🚚' : '📦'}`,
     html: baseLayout(`
       <h2 style="color:${brandColors.gold};margin-top:0;">Order Update</h2>
       <p style="line-height:1.6;">Hi ${userName},</p>

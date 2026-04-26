@@ -1,1 +1,1 @@
-// Razorpay removed — payments are handled via COD and mock-donate endpoints.
+// Razorpay removed - payments are handled via COD and mock-donate endpoints.

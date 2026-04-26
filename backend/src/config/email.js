@@ -29,7 +29,7 @@ const sendEmail = async ({ to, subject, html, attachments = [] }) => {
     return info;
   } catch (error) {
     console.error('❌ Email send error:', error.message);
-    // Don't throw — email failure shouldn't break the flow
+    // Don't throw - email failure shouldn't break the flow
     return null;
   }
 };

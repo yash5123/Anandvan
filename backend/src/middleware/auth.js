@@ -73,7 +73,7 @@ const optionalAuth = async (req, res, next) => {
 
     next();
   } catch {
-    // Silently continue — user just isn't authenticated
+    // Silently continue - user just isn't authenticated
     next();
   }
 };

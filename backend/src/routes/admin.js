@@ -116,7 +116,7 @@ router.post('/residents', handleMultipleUpload('residents'), validate(residentSc
 router.put('/residents/:id', handleMultipleUpload('residents'), async (req, res, next) => {
   try {
     const updateData = { ...req.body };
-    
+
     // Parse JSON strings from form-data
     if (typeof updateData.featured === 'string') updateData.featured = updateData.featured === 'true';
     if (typeof updateData.age === 'string') updateData.age = Number(updateData.age);
@@ -125,7 +125,7 @@ router.put('/residents/:id', handleMultipleUpload('residents'), async (req, res,
     if (req.cloudinaryResults?.length > 0) {
       const newPhotos = req.cloudinaryResults.map((r) => r.url);
       updateData.$push = { photos: { $each: newPhotos } };
-      delete updateData.photos; // Don't overwrite—append
+      delete updateData.photos; // Don't overwrite-append
     }
 
     const resident = await Resident.findByIdAndUpdate(req.params.id, updateData, {

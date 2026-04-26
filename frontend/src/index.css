@@ -65,21 +65,21 @@
 /* --- DARK MODE OVERRIDES (AnandVan Custom Integration) --- */
 
 .dark {
-  /* Backgrounds — layered forest darks */
-  --bg-primary:       #060D08;   /* page base — deepest forest */
+  /* Backgrounds - layered forest darks */
+  --bg-primary:       #060D08;   /* page base - deepest forest */
   --bg-secondary:     #0C1810;   /* section backgrounds */
   --bg-tertiary:      #111F14;   /* card backgrounds */
   --bg-elevated:      #162218;   /* hovered cards, modals */
   --bg-glass:         rgba(12, 28, 16, 0.72);  /* glassmorphism panels */
 
   /* Text */
-  --text-primary:     #EEE8DC;   /* main body text — warm ivory */
-  --text-secondary:   #A8B8A4;   /* subtitles, captions — muted sage */
+  --text-primary:     #EEE8DC;   /* main body text - warm ivory */
+  --text-secondary:   #A8B8A4;   /* subtitles, captions - muted sage */
   --text-muted:       #5E7A62;   /* placeholders, labels */
 
-  /* Accents — keep the existing cyan + gold */
-  --accent-cyan:      #4DD9D0;   /* existing cyan — keep identical */
-  --accent-gold:      #C9932F;   /* existing gold — keep identical */
+  /* Accents - keep the existing cyan + gold */
+  --accent-cyan:      #4DD9D0;   /* existing cyan - keep identical */
+  --accent-gold:      #C9932F;   /* existing gold - keep identical */
   --accent-gold-soft: rgba(201, 147, 47, 0.15); /* gold tint for card bg */
 
   /* Borders */
@@ -136,7 +136,7 @@
   color: var(--text-secondary);
 }
 
-/* 2. The Gradient Pastel Cards — Values Section */
+/* 2. The Gradient Pastel Cards - Values Section */
 .dark .value-card {
   background: var(--bg-tertiary) !important;
   background-image: none !important; /* remove the light gradient */
@@ -268,7 +268,7 @@
   color: #fff;
 }
 
-/* 6. Footer — Already Dark, Minor Polish */
+/* 6. Footer - Already Dark, Minor Polish */
 .dark footer {
   background: var(--bg-primary);
   border-top: 1px solid var(--border-subtle);
@@ -325,7 +325,7 @@
   background-color: #060D08;
 }
 
-/* Fix 1 — "Since 2010" Badge */
+/* Fix 1 - "Since 2010" Badge */
 .dark .since-badge,
 .dark .overlay-card {
   background: rgba(6, 13, 8, 0.82) !important;
@@ -348,7 +348,7 @@
   color: #A8B8A4 !important;
 }
 
-/* Fix 2 — "Featured Creations" Section */
+/* Fix 2 - "Featured Creations" Section */
 .dark .products-section {
   background-color: #0C1810 !important;
   background-image: none !important;
@@ -373,7 +373,7 @@
   background: rgba(77, 217, 208, 0.1) !important;
 }
 
-/* Fix 3 — Vision / About Section Text */
+/* Fix 3 - Vision / About Section Text */
 .dark .vision-section,
 .dark .about-section {
   background-color: #0C1810 !important;
@@ -395,7 +395,7 @@
   color: #4DD9D0 !important;
 }
 
-/* Fix 4 — Nuclear Option (Catch-All) */
+/* Fix 4 - Nuclear Option (Catch-All) */
 .dark p,
 .dark span,
 .dark li,
@@ -436,7 +436,7 @@
   color: #EEE8DC !important;
 }
 
-/* Fix 5 — The Beige/Cream Section Background */
+/* Fix 5 - The Beige/Cream Section Background */
 .dark .bg-earth-50,
 .dark .bg-earth-100,
 .dark .bg-nature-50,

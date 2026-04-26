@@ -8,19 +8,19 @@ const OurStory = () => {
     <section className="py-24 bg-white relative vision-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center gap-16">
-          
+
           {/* Image Side */}
           <div className="w-full lg:w-1/2 relative">
             <AnimatedContent direction="right">
               <BorderGlow className="aspect-[4/5] lg:aspect-square">
-                <img 
-                  src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200&auto=format&fit=crop" 
+                <img
+                  src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200&auto=format&fit=crop"
                   alt="AnandVan Community"
                   className="w-full h-full object-cover"
                 />
               </BorderGlow>
             </AnimatedContent>
-            
+
 
           </div>
 
@@ -35,7 +35,7 @@ const OurStory = () => {
               </h2>
               <div className="space-y-6 text-earth-700 text-lg leading-relaxed">
                 <p>
-                  Nestled in the serene landscapes of Maharashtra, AnandVan is more than an agrotourism destination—it's a thriving community built by those who refused to let physical challenges define their limits.
+                  Nestled in the serene landscapes of Maharashtra, AnandVan is more than an agrotourism destination-it's a thriving community built by those who refused to let physical challenges define their limits.
                 </p>
                 <p>
                   Here, residents cultivate organic produce, weave intricate textiles, and construct a life of dignity. By visiting or supporting AnandVan, you aren't just buying a product; you are validating human resilience.

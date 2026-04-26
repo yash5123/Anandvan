@@ -18,12 +18,12 @@ const ClickSpark = ({
     switch (easing) {
       case 'linear': return t;
       case 'ease-in': return t * t;
-      case 'ease-in-out': return t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+      case 'ease-in-out': return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
       default: return t * (2 - t); // ease-out
     }
   }, [easing]);
 
-  // Canvas sizing — ALWAYS matches parent exactly
+  // Canvas sizing - ALWAYS matches parent exactly
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -32,8 +32,8 @@ const ClickSpark = ({
 
     const sync = () => {
       const { width, height } = parent.getBoundingClientRect();
-      if (canvas.width !== Math.round(width) || 
-          canvas.height !== Math.round(height)) {
+      if (canvas.width !== Math.round(width) ||
+        canvas.height !== Math.round(height)) {
         canvas.width = Math.round(width);
         canvas.height = Math.round(height);
       }
@@ -88,7 +88,7 @@ const ClickSpark = ({
     return () => cancelAnimationFrame(animId);
   }, [sparkColor, sparkSize, sparkRadius, duration, easeFunc, extraScale]);
 
-  // Click handler — FRESH rect every time, no caching
+  // Click handler - FRESH rect every time, no caching
   const handleClick = useCallback(e => {
     const canvas = canvasRef.current;
     if (!canvas) return;
