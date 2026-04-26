@@ -39,7 +39,7 @@ const Navbar = ({ onCartClick }) => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 z-50">
-            <img src="/logo.png" alt="AnandVan Logo" className="w-10 h-10 object-contain rounded-lg shadow-sm" />
+            <img src="/logo.png" alt="AnandVan Logo" className="w-10 h-10 object-contain rounded-full shadow-sm" />
             <span className="font-serif text-2xl font-bold tracking-tight text-nature-800">
               Anand<span className="text-earth-600">Van</span>
             </span>
