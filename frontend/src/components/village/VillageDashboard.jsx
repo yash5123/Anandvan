@@ -139,7 +139,7 @@ const VillageDashboard = () => {
             <h3 className="text-lg font-bold mb-2 text-earth-900 dark:text-nature-100 w-full text-left">Population Breakdown</h3>
             <p className="text-sm text-earth-500 mb-6 w-full text-left">Total: <strong className="text-earth-900 dark:text-white">{demographics?.population?.total ?? demographics?.population ?? 0}</strong> | Sex Ratio: <strong>{derived?.sex_ratio || 'N/A'}</strong></p>
             <div className="w-full h-64">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <BarChart data={popData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
                   <XAxis dataKey="name" tick={{fill: '#8b8378', fontSize: 12}} />
                   <YAxis tick={{fill: '#8b8378', fontSize: 12}} />
@@ -158,7 +158,7 @@ const VillageDashboard = () => {
              <h3 className="text-lg font-bold mb-2 text-earth-900 dark:text-nature-100 w-full text-left">Literacy Spread</h3>
              <p className="text-sm text-earth-500 mb-6 w-full text-left">Rate: <strong className="text-emerald-600 dark:text-emerald-400">{derived?.literacy_rate || 'N/A'}%</strong></p>
              <div className="w-full h-64 relative">
-               <ResponsiveContainer width="100%" height="100%">
+               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                   <PieChart>
                     <Pie
                       data={litData}
@@ -215,15 +215,6 @@ const VillageDashboard = () => {
 
         {/* Map */}
         <div className="glass-panel p-2 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 min-h-[300px] relative overflow-hidden">
-          <iframe 
-            width="100%" 
-            height="100%" 
-            style={{ border: 0, borderRadius: '1.25rem', minHeight: '300px' }} 
-            loading="lazy" 
-            allowFullScreen 
-            referrerPolicy="no-referrer-when-downgrade" 
-            src={`https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY_HERE&q=722C%2BW9J+Warora+Maharashtra`}>
-          </iframe>
           {/* Note: since there's no Maps API key provided typically, we might fallback to OSM or an interactive label. But wait, embed/v1 needs an API key. I will use a generic maps link or iframe format without key if possible. Let's use OpenStreetMap for standard embed. */}
           <div className="absolute inset-0 bg-nature-100 dark:bg-nature-900 rounded-3xl flex flex-col items-center justify-center p-6 text-center z-10">
              <MapPin className="w-12 h-12 text-nature-500 mb-4" />

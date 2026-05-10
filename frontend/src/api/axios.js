@@ -25,7 +25,9 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       // Potentially dispatch a logout event, or redirect to login
       // But we will handle this mostly in the AuthContext to avoid circular dependencies
-      console.warn("Unauthorized access - user might need to log in again.");
+      if (!error.config.url.includes('/auth/me')) {
+        console.warn("Unauthorized access - user might need to log in again.");
+      }
     }
     return Promise.reject(error);
   }
