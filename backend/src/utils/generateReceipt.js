@@ -28,7 +28,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
       const dark = '#0D2818';
       const receiptId = donation._id.toString().slice(-8).toUpperCase();
 
-      // ─── Header ───────────────────────────
+      //  Header 
       doc.fontSize(24).fillColor(dark).text('AnandVan', { align: 'center' });
       doc.fontSize(10).fillColor('#666').text('Agrotourism & Organic Farm Resort', { align: 'center' });
       doc.fontSize(9).text('Nagpur, Maharashtra, India', { align: 'center' });
@@ -38,12 +38,12 @@ const generateReceipt = (donation, donorName, donorEmail) => {
       doc.moveTo(50, doc.y).lineTo(545, doc.y).strokeColor(gold).lineWidth(2).stroke();
       doc.moveDown(1);
 
-      // ─── Title ────────────────────────────
+      //  Title 
       doc.fontSize(18).fillColor(dark).text('DONATION RECEIPT', { align: 'center' });
       doc.fontSize(10).fillColor('#666').text('(Under Section 80G of the Income Tax Act, 1961)', { align: 'center' });
       doc.moveDown(1.5);
 
-      // ─── Receipt Details ──────────────────
+      //  Receipt Details 
       const leftCol = 50;
       const rightCol = 300;
       let y = doc.y;
@@ -65,7 +65,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
 
       doc.moveDown(1);
 
-      // ─── Amount Box ───────────────────────
+      //  Amount Box 
       const boxY = doc.y;
       doc.roundedRect(50, boxY, 495, 60, 8).fillAndStroke('#F8F5EE', gold);
       doc.fontSize(14).fillColor('#888').text('Amount Received', 70, boxY + 12);
@@ -77,7 +77,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
       doc.font('Helvetica');
       doc.moveDown(3);
 
-      // ─── Payment Details ──────────────────
+      //  Payment Details 
       y = doc.y;
       doc.fontSize(12).fillColor(dark).text('Payment Details', leftCol, y);
       y += 20;
@@ -89,7 +89,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
 
       doc.moveDown(2);
 
-      // ─── Certification ────────────────────
+      //  Certification 
       doc.moveTo(50, doc.y).lineTo(545, doc.y).strokeColor('#ddd').lineWidth(0.5).stroke();
       doc.moveDown(1);
 
@@ -104,7 +104,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
 
       doc.moveDown(2);
 
-      // ─── Signature ───────────────────────
+      //  Signature 
       doc.fontSize(10).fillColor(dark).text('Authorized Signatory', 350, doc.y);
       doc.fontSize(9).fillColor('#888').text('AnandVan Trust', 350);
 

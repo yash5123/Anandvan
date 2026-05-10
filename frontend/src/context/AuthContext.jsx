@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
 
   const loginWithGoogle = () => {
     // Redirect to the backend oauth route which initiates the Google OAuth flow
-    window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'}/auth/google`;
+    window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth/google`;
   };
 
   const logout = async () => {

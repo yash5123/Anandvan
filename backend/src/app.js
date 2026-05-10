@@ -15,7 +15,7 @@ const app = express();
 // Trust reverse proxy for rate limiters (Render/Vercel)
 app.set('trust proxy', 1);
 
-// ─── Security & Parsing ───────────────────────────
+//  Security & Parsing 
 app.use(helmet());
 app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:5173',
@@ -29,10 +29,10 @@ app.use(cookieParser());
 app.use(morgan('dev'));
 app.use(generalLimiter);
 
-// ─── Passport ─────────────────────────────────────
+//  Passport 
 app.use(passport.initialize());
 
-// ─── Health Check ─────────────────────────────────
+//  Health Check 
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -41,7 +41,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// ─── API Routes ───────────────────────────────────
+//  API Routes 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
 app.use('/api/residents', require('./routes/residents'));
@@ -52,12 +52,12 @@ app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/village', require('./routes/village'));
 
-// ─── 404 ──────────────────────────────────────────
+//  404 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
 });
 
-// ─── Global Error Handler ─────────────────────────
+//  Global Error Handler 
 app.use(errorHandler);
 
 module.exports = app;

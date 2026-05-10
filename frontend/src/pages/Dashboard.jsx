@@ -5,7 +5,7 @@ import {
   X, Printer, Shield, Phone, MapPin, ExternalLink, AlertCircle, LocateFixed, Loader2, CheckCircle2,
 } from 'lucide-react';
 
-/* ─── Indian phone validation ────────────────────────────────────── */
+/*  Indian phone validation  */
 // State stores ONLY the 10 bare digits. +91 is rendered as a static prefix label.
 const INDIAN_PHONE_RE = /^[6-9]\d{9}$/;
 
@@ -22,9 +22,9 @@ import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 /*  Helpers                                                             */
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 const formatOrderId = (order) => {
   if (order.orderNumber) return `#${String(order.orderNumber).padStart(4, '0')}`;
   // Fallback for older orders without a sequential number
@@ -42,9 +42,9 @@ const STATUS_STYLES = {
   pending: 'bg-gray-100   dark:bg-gray-900/30   text-gray-600   dark:text-gray-400',
 };
 
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 /*  Receipt Modal                                                       */
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 const ReceiptModal = ({ donation, user, onClose }) => (
   <motion.div
     initial={{ opacity: 0 }}
@@ -125,9 +125,9 @@ const ReceiptModal = ({ donation, user, onClose }) => (
   </motion.div>
 );
 
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 /*  Spinner helper                                                      */
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 const Spinner = ({ text = 'Loading…' }) => (
   <div className="text-center py-14">
     <div className="w-8 h-8 border-2 border-nature-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
@@ -135,9 +135,9 @@ const Spinner = ({ text = 'Loading…' }) => (
   </div>
 );
 
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 /*  Dashboard                                                           */
-/* ─────────────────────────────────────────────────────────────────── */
+/*  */
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('profile');
   const { user, logout, updateProfile } = useAuth();
@@ -180,7 +180,7 @@ const Dashboard = () => {
     setPhoneError(validatePhone(digits));
   };
 
-  /* ── Locate city via browser GPS + BigDataCloud (no API key) ── */
+  /*  Locate city via browser GPS + BigDataCloud (no API key)  */
   const [locating, setLocating] = useState(false);
 
   const handleLocateCity = () => {
@@ -289,7 +289,7 @@ const Dashboard = () => {
     }
   };
 
-  /* ── Sidebar button ── */
+  /*  Sidebar button  */
   const SidebarButton = ({ id, icon: Icon, label }) => (
     <button
       onClick={() => setActiveTab(id)}
@@ -303,7 +303,7 @@ const Dashboard = () => {
     </button>
   );
 
-  /* ─────────────────────────────────────────────────────────────── */
+  /*  */
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
 
@@ -342,7 +342,7 @@ const Dashboard = () => {
 
         <div className="flex flex-col lg:flex-row gap-8">
 
-          {/* ── Sidebar ── */}
+          {/*  Sidebar  */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -357,11 +357,11 @@ const Dashboard = () => {
             </div>
           </motion.div>
 
-          {/* ── Main content ── */}
+          {/*  Main content  */}
           <div className="flex-grow">
             <AnimatePresence mode="wait">
 
-              {/* ── PROFILE ── */}
+              {/*  PROFILE  */}
               {activeTab === 'profile' && (
                 <motion.div
                   key="profile"
@@ -489,7 +489,7 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/* ── ORDERS ── */}
+              {/*  ORDERS  */}
               {activeTab === 'orders' && (
                 <motion.div
                   key="orders"
@@ -572,7 +572,7 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/* ── DONATIONS ── */}
+              {/*  DONATIONS  */}
               {activeTab === 'donations' && (
                 <motion.div
                   key="donations"
@@ -628,7 +628,7 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/* ── SETTINGS ── */}
+              {/*  SETTINGS  */}
               {activeTab === 'settings' && (
                 <motion.div
                   key="settings"

@@ -6,7 +6,7 @@ const Village = require('./models/Village');
 
 const PORT = process.env.PORT || 5000;
 
-// ─── Village Auto-Seed ────────────────────────────────────────────────────────
+//  Village Auto-Seed 
 // Runs once on every deploy. Safe - upserts only if data is missing.
 const autoSeedVillage = async () => {
   console.log('   Village Data  : Syncing Anandvan record...');
@@ -87,7 +87,7 @@ const autoSeedVillage = async () => {
   console.log('   Village Data  : Synced ✓');
 };
 
-// ─── Start Server ─────────────────────────────────────────────────────────────
+//  Start Server 
 const startServer = async () => {
   try {
     await connectDB();

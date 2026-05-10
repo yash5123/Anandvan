@@ -14,7 +14,7 @@ const Product = require('../models/Product');
 const Gallery = require('../models/Gallery');
 const Donation = require('../models/Donation');
 
-// ─── Resident Data ──────────────────────────────────
+//  Resident Data 
 const residents = [
   {
     name: 'Kamla Bai Pawar',
@@ -118,7 +118,7 @@ const residents = [
   },
 ];
 
-// ─── Product Data ───────────────────────────────────
+//  Product Data 
 // Products will be created after residents so we can link madeBy
 const productTemplates = [
   {
@@ -318,7 +318,7 @@ const productTemplates = [
   },
 ];
 
-// ─── Gallery Data ───────────────────────────────────
+//  Gallery Data 
 const galleryImages = [
   { imageUrl: 'https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800', category: 'Farm Life', caption: 'The organic farm at golden hour - rows of marigold and indigo plants stretch to the horizon' },
   { imageUrl: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800', category: 'Farm Life', caption: 'Fresh harvest from the AnandVan organic vegetable garden' },
@@ -342,7 +342,7 @@ const galleryImages = [
   { imageUrl: 'https://images.unsplash.com/photo-1504439468489-c8920d796a29?w=800', category: 'Daily Life', caption: 'Healthcare checkup at the community health center' },
 ];
 
-// ─── Donation Data ──────────────────────────────────
+//  Donation Data 
 const sampleDonations = [
   { guestDonor: { name: 'Priya Sharma', email: 'priya.s@example.com' }, amount: 5000, cause: 'Healthcare', isPublic: true, message: 'For the beautiful weavers of AnandVan 🙏' },
   { guestDonor: { name: 'Rahul Mehta', email: 'rahul.m@example.com' }, amount: 2500, cause: 'Education', isPublic: true, message: 'Keep creating beautiful things!' },
@@ -351,7 +351,7 @@ const sampleDonations = [
   { guestDonor: { name: 'Vikash Kumar', email: 'vikash.k@example.com' }, amount: 500, cause: 'Healthcare', isPublic: false, message: '' },
 ];
 
-// ─── Seed Function ──────────────────────────────────
+//  Seed Function 
 const seedDB = async () => {
   try {
     await connectDB();

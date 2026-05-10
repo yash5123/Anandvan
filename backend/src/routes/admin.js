@@ -17,9 +17,9 @@ const User = require('../models/User');
 // All admin routes require auth + admin role
 router.use(requireAuth, requireAdmin);
 
-// ─────────────────────────────────────────────
+// 
 // Dashboard
-// ─────────────────────────────────────────────
+// 
 
 /**
  * GET /api/admin/dashboard
@@ -88,9 +88,9 @@ router.get('/dashboard', async (req, res, next) => {
   }
 });
 
-// ─────────────────────────────────────────────
+// 
 // Residents CRUD
-// ─────────────────────────────────────────────
+// 
 
 /**
  * POST /api/admin/residents
@@ -159,9 +159,9 @@ router.delete('/residents/:id', async (req, res, next) => {
   }
 });
 
-// ─────────────────────────────────────────────
+// 
 // Products CRUD
-// ─────────────────────────────────────────────
+// 
 
 /**
  * POST /api/admin/products
@@ -233,9 +233,9 @@ router.delete('/products/:id', async (req, res, next) => {
   }
 });
 
-// ─────────────────────────────────────────────
+// 
 // Donations Management
-// ─────────────────────────────────────────────
+// 
 
 /**
  * GET /api/admin/donations
@@ -289,9 +289,9 @@ router.get('/donations', async (req, res, next) => {
   }
 });
 
-// ─────────────────────────────────────────────
+// 
 // Orders Management
-// ─────────────────────────────────────────────
+// 
 
 /**
  * GET /api/admin/orders
@@ -360,9 +360,9 @@ router.put('/orders/:id/status', async (req, res, next) => {
   }
 });
 
-// ─────────────────────────────────────────────
+// 
 // Gallery Management
-// ─────────────────────────────────────────────
+// 
 
 /**
  * POST /api/admin/gallery

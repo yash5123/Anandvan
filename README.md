@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=AnandVan&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Forest%20of%20Joy%20%E2%80%94%20Where%20Craft%20Meets%20Purpose&descAlignY=62&descSize=20" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=AnandVan&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Forest%20of%20Joy%20-%20Where%20Craft%20Meets%20Purpose&descAlignY=62&descSize=20" width="100%"/>
 
 <div align="center">
 
