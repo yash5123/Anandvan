@@ -60,7 +60,6 @@ const HistoryTimeline = () => {
         </div>
 
         <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Line */}
           <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-1 bg-earth-200 dark:bg-nature-800 transform md:-translate-x-1/2 rounded-full hidden sm:block">
             <motion.div 
               className="absolute top-0 left-0 w-full bg-nature-500 rounded-full"
@@ -77,7 +76,6 @@ const HistoryTimeline = () => {
               return (
                 <div key={index} className="relative flex items-center md:justify-between flex-col md:flex-row w-full sm:pl-[60px] md:pl-0">
                   
-                  {/* Content Box */}
                   <div className={`md:w-5/12 w-full ${isEven ? 'md:pr-10 md:text-right' : 'md:pl-10 md:text-left'} mb-8 md:mb-0 order-2 md:order-none`}>
                     <motion.div
                       initial={{ opacity: 0, x: isEven ? -50 : 50 }}
@@ -93,7 +91,6 @@ const HistoryTimeline = () => {
                     </motion.div>
                   </div>
 
-                  {/* Center Dot */}
                   <motion.div 
                     initial={{ scale: 0, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
@@ -102,7 +99,6 @@ const HistoryTimeline = () => {
                     className="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full border-4 border-white dark:border-nature-950 bg-nature-500 shadow-md z-10 flex items-center justify-center font-bold text-xs text-white hidden sm:flex order-1 md:order-none top-4 md:top-auto"
                   />
 
-                  {/* Year Tag */}
                   <div className={`w-full md:w-5/12 flex items-center ${isEven ? 'md:justify-start' : 'md:justify-end'} mb-2 md:mb-0 order-1 md:order-none`}>
                     <motion.div
                       initial={{ opacity: 0 }}

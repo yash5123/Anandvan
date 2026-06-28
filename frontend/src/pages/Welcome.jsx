@@ -8,7 +8,6 @@ import BorderGlow from '../components/ui/BorderGlow';
 const Welcome = () => {
   return (
     <div className="pt-32 pb-20 min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nature-400/20 dark:bg-nature-500/10 rounded-full blur-3xl -z-10 translate-x-1/3 -translate-y-1/3 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-earth-400/20 dark:bg-earth-500/10 rounded-full blur-3xl -z-10 -translate-x-1/3 translate-y-1/3 pointer-events-none" />
 

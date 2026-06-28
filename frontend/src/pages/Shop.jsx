@@ -85,7 +85,6 @@ const Shop = () => {
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
-      {/* Header Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="relative rounded-3xl overflow-hidden glass-panel shadow-sm border border-earth-200 dark:border-nature-700/50 flex flex-col md:flex-row bg-white/60 dark:bg-nature-800/60">
           <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center text-center md:text-left">
@@ -106,7 +105,6 @@ const Shop = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Filters and Search */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 glass-panel p-4 md:px-8 md:py-6">
           
           <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
@@ -139,7 +137,6 @@ const Shop = () => {
           </div>
         </div>
 
-        {/* Product Grid */}
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProducts.map(product => (

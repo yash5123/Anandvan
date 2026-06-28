@@ -9,7 +9,6 @@ const About = () => {
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
-      {/* Hero Section */}
       <div className="relative overflow-hidden bg-nature-900 dark:bg-nature-950 text-white min-h-[60vh] flex items-center mb-20 transition-colors duration-300">
         <LightRays />
         <div className="absolute inset-0 z-0">
@@ -34,7 +33,6 @@ const About = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Mission & Vision Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
           <AnimatedContent direction="right">
             <div className="glass-card p-10 h-full bg-white/60 dark:bg-nature-900/60 border border-transparent dark:border-nature-700/50 transition-colors duration-300">
@@ -63,14 +61,12 @@ const About = () => {
           </AnimatedContent>
         </div>
 
-        {/* The Journey (Timeline) */}
         <div className="mb-24">
           <div className="text-center mb-16">
             <h2 className="heading-section">The Journey of AnandVan</h2>
           </div>
           
           <div className="max-w-4xl mx-auto relative">
-            {/* Vertical Line */}
             <div className="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-0.5 bg-earth-200 dark:bg-nature-700 transform md:-translate-x-1/2 transition-colors duration-300"></div>
             
             {[
@@ -87,7 +83,6 @@ const About = () => {
                 <div className={`flex flex-col md:flex-row items-center justify-between ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                   <div className="hidden md:block w-5/12"></div>
                   
-                  {/* Timeline Dot */}
                   <div className="absolute left-[16px] md:left-1/2 w-6 h-6 bg-nature-500 rounded-full border-4 border-earth-50 dark:border-nature-900 transform md:-translate-x-1/2 shadow-lg z-10 transition-colors duration-300"></div>
                   
                   <div className="w-full pl-16 md:pl-0 md:w-5/12">
@@ -103,7 +98,6 @@ const About = () => {
           </div>
         </div>
 
-        {/* Village Demographic Data */}
         <div className="mb-24">
           <VillageDashboard />
         </div>

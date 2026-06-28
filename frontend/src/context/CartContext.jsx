@@ -4,17 +4,16 @@ import { useAuth } from './AuthContext';
 
 const CartContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
   const { isAuthenticated, loginWithGoogle } = useAuth();
   const [cartItems, setCartItems] = useState(() => {
-    // Restore cart from local storage if available
     const savedCart = localStorage.getItem('anandvan_cart');
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
-  // Save cart to localStorage whenever it changes
   useEffect(() => {
     localStorage.setItem('anandvan_cart', JSON.stringify(cartItems));
   }, [cartItems]);
@@ -32,7 +31,7 @@ export const CartProvider = ({ children }) => {
           setTimeout(() => {
             addToCart(product, quantity);
           }, 500);
-        } catch (e) {
+        } catch {
           localStorage.removeItem('pending_cart_item');
         }
       }

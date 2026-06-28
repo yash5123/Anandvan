@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import AnimatedContent from '../ui/AnimatedContent';
 import BorderGlow from '../ui/BorderGlow';
-import { default as ProductCard } from '../common/ProductCard'; // We'll create this later
+import { default as ProductCard } from '../common/ProductCard';
 
 const FeaturedProducts = () => {
   // Placeholder data until API integration

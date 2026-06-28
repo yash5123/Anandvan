@@ -56,7 +56,6 @@ const Community = () => {
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
 
-      {/* Header */}
       <div className="text-center max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedContent direction="up">
           <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Our Family</h1>
@@ -67,7 +66,6 @@ const Community = () => {
         </AnimatedContent>
       </div>
 
-      {/* Tabs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-center">
         <div className="bg-earth-200/50 dark:bg-nature-800/50 p-1 rounded-full inline-flex transition-colors duration-300">
           <button
@@ -94,7 +92,6 @@ const Community = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
 
-          {/* DIRECTORY VIEW */}
           {activeTab === 'directory' && (
             <motion.div
               key="directory"
@@ -115,7 +112,6 @@ const Community = () => {
                       transition={{ duration: 0.8 }}
                       className={`flex flex-col md:flex-row gap-8 lg:gap-16 items-center ${isEven ? '' : 'md:flex-row-reverse'}`}
                     >
-                      {/* Video Side */}
                       <div
                         className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-nature-700/60 cursor-pointer"
                         onClick={() => setSelectedMedia({ type: 'video', ...story })}
@@ -130,7 +126,6 @@ const Community = () => {
                           >
                             <source src={story.src} type="video/mp4" />
                           </video>
-                          {/* Play Button Overlay */}
                           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <div className="bg-black/40 backdrop-blur-sm p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300">
                               <Play className="w-10 h-10 md:w-14 md:h-14 fill-current ml-1" />
@@ -139,7 +134,6 @@ const Community = () => {
                         </div>
                       </div>
 
-                      {/* Text Side */}
                       <div className="w-full md:w-1/2 flex flex-col justify-center space-y-8">
                         <div className="space-y-2">
                           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-earth-900 dark:text-nature-50">
@@ -183,7 +177,6 @@ const Community = () => {
             </motion.div>
           )}
 
-          {/* GALLERY VIEW */}
           {activeTab === 'gallery' && (
             <motion.div
               key="gallery"
@@ -219,7 +212,6 @@ const Community = () => {
         </AnimatePresence>
       </div>
 
-      {/* LIGHTBOX MODAL */}
       <AnimatePresence>
         {selectedMedia && (
           <motion.div

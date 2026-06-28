@@ -12,7 +12,6 @@ const Hero = () => {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Text Content (Spans 5 columns on large screens) */}
           <div className="col-span-1 lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left z-20">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -71,10 +70,8 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right Column: Imagery Collage (Spans 7 columns on large screens) */}
           <div className="col-span-1 lg:col-span-7 relative hidden lg:block h-[700px] w-full pl-10 z-10 pointer-events-none">
             
-            {/* Main large image */}
             <motion.div 
               className="absolute top-4 right-0 w-[85%] h-[85%] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-8 border-white dark:border-nature-900 z-10"
               initial={{ opacity: 0, x: 80 }}
@@ -90,7 +87,6 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
             </motion.div>
 
-            {/* Sub overlapping image (bottom left) */}
             <motion.div 
               className="absolute bottom-6 left-0 w-[50%] h-[40%] rounded-2xl overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.2)] dark:shadow-[0_15px_30px_rgba(0,0,0,0.6)] border-8 border-earth-50 dark:border-nature-950 z-20"
               initial={{ opacity: 0, y: 60 }}
@@ -104,7 +100,6 @@ const Hero = () => {
               />
             </motion.div>
 
-            {/* Decorative Glassmorphic Badge */}
             <motion.div
               className="absolute top-24 -left-4 z-30 bg-white/80 dark:bg-nature-900/80 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/50 dark:border-white/10 flex items-center gap-4 px-6 pointer-events-auto"
               initial={{ opacity: 0, scale: 0.5, rotate: -5 }}
@@ -119,7 +114,6 @@ const Hero = () => {
                </div>
             </motion.div>
 
-            {/* Subtle floating dot pattern for texture */}
              <motion.div 
                className="absolute -bottom-8 -right-8 w-40 h-40 opacity-20 z-0"
                style={{ backgroundImage: 'radial-gradient(circle, #388056 2px, transparent 2px)', backgroundSize: '16px 16px' }}
@@ -132,7 +126,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Atmospheric foreground curtain */}
       <motion.div 
         className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-earth-50 dark:from-nature-900 to-transparent z-10 pointer-events-none transition-colors duration-300"
       />

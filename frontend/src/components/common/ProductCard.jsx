@@ -11,7 +11,6 @@ const ProductCard = ({ product }) => {
     <BorderGlow className="h-full">
       <div className="p-4 bg-white/70 dark:bg-nature-900/70 transition-colors duration-300 h-full flex flex-col relative group">
         
-        {/* Category Badge */}
         <div className="absolute top-6 left-6 z-10">
           <span className="px-3 py-1 bg-white/80 dark:bg-nature-800/80 backdrop-blur-md text-nature-800 dark:text-nature-100 text-xs font-bold rounded-full shadow-sm transition-colors duration-300">
             {product.category}
@@ -26,7 +25,6 @@ const ProductCard = ({ product }) => {
           />
         </div>
         
-        {/* Product Details */}
         <div className="flex-grow flex flex-col justify-between">
           <div>
             <Link to={`/shop/${product._id}`}>

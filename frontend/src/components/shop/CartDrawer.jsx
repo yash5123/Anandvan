@@ -60,7 +60,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
     );
   };
   
-  // Form State
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -75,6 +74,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
     if (isOpen && view === 'success') {
       setView('cart');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const handleClose = () => {
@@ -119,7 +119,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -128,7 +127,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
             className="fixed inset-0 bg-earth-900/40 backdrop-blur-sm z-[100]"
           />
 
-          {/* Drawer */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -136,7 +134,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-earth-50 shadow-2xl z-[110] flex flex-col"
           >
-            {/* Header */}
             <div className="p-6 border-b border-earth-200 flex items-center justify-between bg-white text-earth-800 shrink-0">
               {view === 'checkout' ? (
                 <button 
@@ -160,7 +157,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
               </button>
             </div>
 
-            {/* Content Area - Cart View */}
             {view === 'cart' && (
               <>
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
@@ -222,7 +218,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
                   )}
                 </div>
 
-                {/* Cart Footer */}
                 {cartItems.length > 0 && (
                   <div className="p-6 bg-white border-t border-earth-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] shrink-0">
                     <div className="flex justify-between items-center mb-6 text-xl">
@@ -243,22 +238,18 @@ const CartDrawer = ({ isOpen, onClose }) => {
               </>
             )}
 
-            {/* Content Area - Checkout View */}
             {view === 'checkout' && (
               <form onSubmit={handleCheckoutSubmit} className="flex-1 flex flex-col overflow-hidden">
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
                   
-                  {/* Order Summary Summary */}
                   <div className="bg-white p-4 rounded-xl border border-earth-200 flex justify-between items-center shadow-sm">
                     <span className="font-medium text-earth-700">Total to Pay (COD)</span>
                     <span className="font-bold text-xl text-nature-700">₹{cartTotal}</span>
                   </div>
 
-                  {/* Delivery Address Form */}
                   <div className="space-y-4">
                     <h3 className="font-serif font-bold text-lg text-earth-900 border-b border-earth-200 pb-2">Delivery Details</h3>
                     
-                    {/* Detect Location Button */}
                     <button
                       type="button"
                       onClick={handleDetectLocation}
@@ -309,7 +300,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     </div>
                   </div>
 
-                  {/* Payment Method */}
                   <div className="space-y-4 pt-2">
                      <h3 className="font-serif font-bold text-lg text-earth-900 border-b border-earth-200 pb-2">Payment Method</h3>
                      <div className="bg-nature-50 border-2 border-nature-500 p-4 rounded-xl flex items-start gap-3">
@@ -323,7 +313,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
 
                 </div>
 
-                {/* Checkout Footer */}
                 <div className="p-6 bg-white border-t border-earth-200">
                   <button 
                     type="submit"
@@ -340,7 +329,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
               </form>
             )}
 
-            {/* Content Area - Success View */}
             {view === 'success' && (
               <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-white space-y-6">
                 <motion.div

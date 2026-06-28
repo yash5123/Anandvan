@@ -22,9 +22,6 @@ import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
-/*  */
-/*  Helpers                                                             */
-/*  */
 const formatOrderId = (order) => {
   if (order.orderNumber) return `#${String(order.orderNumber).padStart(4, '0')}`;
   // Fallback for older orders without a sequential number
@@ -42,9 +39,6 @@ const STATUS_STYLES = {
   pending: 'bg-gray-100   dark:bg-gray-900/30   text-gray-600   dark:text-gray-400',
 };
 
-/*  */
-/*  Receipt Modal                                                       */
-/*  */
 const ReceiptModal = ({ donation, user, onClose }) => (
   <motion.div
     initial={{ opacity: 0 }}
@@ -61,7 +55,6 @@ const ReceiptModal = ({ donation, user, onClose }) => (
       className="bg-white dark:bg-nature-900 rounded-2xl shadow-2xl w-full max-w-md p-8 relative"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Close */}
       <button
         onClick={onClose}
         className="absolute top-4 right-4 text-earth-400 hover:text-earth-700 dark:hover:text-white transition-colors"
@@ -70,7 +63,6 @@ const ReceiptModal = ({ donation, user, onClose }) => (
         <X className="w-5 h-5" />
       </button>
 
-      {/* Header */}
       <div className="text-center mb-6">
         <Heart className="w-10 h-10 text-nature-600 mx-auto mb-3" />
         <h2 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50">
@@ -79,7 +71,6 @@ const ReceiptModal = ({ donation, user, onClose }) => (
         <p className="text-earth-400 dark:text-nature-400 text-sm mt-1">AnandVan Foundation</p>
       </div>
 
-      {/* Details table */}
       <div className="border border-earth-200 dark:border-nature-700 rounded-xl overflow-hidden mb-6 text-sm">
         {[
           { label: 'Donor Name', value: user?.name || 'Donor' },
@@ -125,9 +116,6 @@ const ReceiptModal = ({ donation, user, onClose }) => (
   </motion.div>
 );
 
-/*  */
-/*  Spinner helper                                                      */
-/*  */
 const Spinner = ({ text = 'Loading…' }) => (
   <div className="text-center py-14">
     <div className="w-8 h-8 border-2 border-nature-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
@@ -135,25 +123,19 @@ const Spinner = ({ text = 'Loading…' }) => (
   </div>
 );
 
-/*  */
-/*  Dashboard                                                           */
-/*  */
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('profile');
   const { user, logout, updateProfile } = useAuth();
   const navigate = useNavigate();
 
-  /* Orders */
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
   const ordersFetched = useRef(false);
 
-  /* Donations */
   const [donations, setDonations] = useState([]);
   const [donationsLoading, setDonationsLoading] = useState(false);
   const donationsFetched = useRef(false);
 
-  /* Receipt modal */
   const [receiptDonation, setReceiptDonation] = useState(null);
 
   /* Profile form fields - phone is stored as 10 bare digits, +91 shown as label */
@@ -162,7 +144,6 @@ const Dashboard = () => {
   const [phoneError, setPhoneError] = useState('');
   const [profileSaving, setProfileSaving] = useState(false);
 
-  /* Sync form when user loads */
   useEffect(() => {
     if (user) {
       // DB may store "9876543210" or "+919876543210" - normalise to bare digits
@@ -174,7 +155,6 @@ const Dashboard = () => {
   }, [user]);
 
   const handlePhoneChange = (e) => {
-    // Only allow digits, cap at 10 characters
     const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
     setPhone(digits);
     setPhoneError(validatePhone(digits));
@@ -289,7 +269,6 @@ const Dashboard = () => {
     }
   };
 
-  /*  Sidebar button  */
   const SidebarButton = ({ id, icon: Icon, label }) => (
     <button
       onClick={() => setActiveTab(id)}
@@ -303,11 +282,9 @@ const Dashboard = () => {
     </button>
   );
 
-  /*  */
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
 
-      {/* Receipt Modal */}
       <AnimatePresence>
         {receiptDonation && (
           <ReceiptModal
@@ -320,7 +297,6 @@ const Dashboard = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Page header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
@@ -342,7 +318,6 @@ const Dashboard = () => {
 
         <div className="flex flex-col lg:flex-row gap-8">
 
-          {/*  Sidebar  */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -357,11 +332,9 @@ const Dashboard = () => {
             </div>
           </motion.div>
 
-          {/*  Main content  */}
           <div className="flex-grow">
             <AnimatePresence mode="wait">
 
-              {/*  PROFILE  */}
               {activeTab === 'profile' && (
                 <motion.div
                   key="profile"
@@ -375,7 +348,6 @@ const Dashboard = () => {
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    {/* Name – read-only (from Google) */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         Full Name
@@ -389,7 +361,6 @@ const Dashboard = () => {
                       <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
                     </div>
 
-                    {/* Email – read-only (from Google) */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         Email Address
@@ -403,7 +374,6 @@ const Dashboard = () => {
                       <p className="text-xs text-earth-400 dark:text-nature-600 mt-1">Managed via your Google account</p>
                     </div>
 
-                    {/* Phone – +91 prefix label + 10-digit only input */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         <span className="flex items-center gap-1">
@@ -414,7 +384,6 @@ const Dashboard = () => {
                           ? 'border-red-400 dark:border-red-500'
                           : 'border-earth-200 dark:border-nature-700 focus-within:border-nature-500'
                         }`}>
-                        {/* Static country code - not editable */}
                         <span className="px-3 py-3 bg-earth-100 dark:bg-nature-700 text-earth-600 dark:text-nature-300 font-medium text-sm border-r border-earth-200 dark:border-nature-600 flex items-center select-none">
                           +91
                         </span>
@@ -440,7 +409,6 @@ const Dashboard = () => {
                       )}
                     </div>
 
-                    {/* City – editable + locate button */}
                     <div>
                       <label className="block text-sm font-medium text-earth-500 dark:text-nature-400 mb-2">
                         <span className="flex items-center justify-between">
@@ -489,7 +457,6 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/*  ORDERS  */}
               {activeTab === 'orders' && (
                 <motion.div
                   key="orders"
@@ -572,7 +539,6 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/*  DONATIONS  */}
               {activeTab === 'donations' && (
                 <motion.div
                   key="donations"
@@ -628,7 +594,6 @@ const Dashboard = () => {
                 </motion.div>
               )}
 
-              {/*  SETTINGS  */}
               {activeTab === 'settings' && (
                 <motion.div
                   key="settings"
@@ -637,7 +602,6 @@ const Dashboard = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="space-y-6"
                 >
-                  {/* Google account card */}
                   <div className="glass-panel p-8 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
                     <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-1 transition-colors duration-300">
                       Settings
@@ -646,7 +610,6 @@ const Dashboard = () => {
                       Manage your account and preferences
                     </p>
 
-                    {/* Account info */}
                     <div className="flex items-center gap-4 p-5 rounded-xl bg-earth-50 dark:bg-nature-800/60 border border-earth-200 dark:border-nature-700/50 mb-7">
                       <div className="w-12 h-12 rounded-full bg-nature-100 dark:bg-nature-700 flex items-center justify-center flex-shrink-0 overflow-hidden">
                         {user?.photo ? (
@@ -687,7 +650,6 @@ const Dashboard = () => {
                     </button>
                   </div>
 
-                  {/* Account info summary */}
                   <div className="glass-panel p-6 rounded-2xl bg-white/70 dark:bg-nature-900/40 border dark:border-nature-700/50 transition-colors duration-300">
                     <h4 className="font-semibold text-earth-800 dark:text-nature-100 mb-4 transition-colors duration-300">
                       Account Information

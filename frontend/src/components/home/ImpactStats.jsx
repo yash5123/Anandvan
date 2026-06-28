@@ -41,7 +41,6 @@ const StatCounter = ({ endValue, label, suffix = "" }) => {
 const ImpactStats = () => {
   return (
     <section className="py-24 bg-nature-900 relative overflow-hidden">
-      {/* Background Decor */}
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2000&auto=format&fit=crop')] opacity-10 bg-cover bg-fixed bg-center mix-blend-overlay"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

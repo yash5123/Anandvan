@@ -8,10 +8,8 @@ import { motion } from 'framer-motion';
 const LightRays = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-earth-50">
-      {/* Soft overlay gradient */}
       <div className="absolute inset-0 bg-forest-mist opacity-50 mix-blend-multiply" />
       
-      {/* Animated Light Ray 1 */}
       <motion.div
         className="absolute -top-1/4 -right-1/4 w-[150%] h-[150%] rounded-full bg-gradient-radial from-nature-100/40 via-transparent to-transparent opacity-80"
         animate={{
@@ -25,7 +23,6 @@ const LightRays = () => {
         }}
       />
 
-      {/* Animated Light Ray 2 */}
       <motion.div
         className="absolute top-1/4 -left-1/4 w-[120%] h-[120%] rounded-full bg-gradient-radial from-earth-200/30 via-transparent to-transparent opacity-60 mix-blend-screen"
         animate={{

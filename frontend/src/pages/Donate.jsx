@@ -32,25 +32,20 @@ const Donate = () => {
     if(val) setAmount(parseInt(val, 10) || 0);
   };
 
-  // Form states
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Leaderboard states
   const [supporters, setSupporters] = useState([]);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   
-  // Success modal states
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [latestDonation, setLatestDonation] = useState(null);
 
-  // Login gate modal state
   const [isLoginGateOpen, setIsLoginGateOpen] = useState(false);
 
-  // Fetch recent supporters
   const fetchSupporters = async () => {
     try {
       const { data } = await api.get('/donations/leaderboard?limit=5');
@@ -66,7 +61,6 @@ const Donate = () => {
     fetchSupporters();
   }, []);
 
-  // Time ago helper
   const timeAgo = (dateStr) => {
     const diff = Math.floor((new Date() - new Date(dateStr)) / 1000);
     if (diff < 60) return `Just now`;
@@ -125,7 +119,6 @@ const Donate = () => {
   return (
     <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
       
-      {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="text-center max-w-3xl mx-auto">
           <AnimatedContent direction="up">
@@ -143,13 +136,11 @@ const Donate = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
-          {/* Main Donation Form */}
           <div className="lg:col-span-7">
             <BorderGlow>
               <div className="bg-white/80 dark:bg-nature-900/80 backdrop-blur-xl rounded-2xl p-8 shadow-xl transition-colors duration-300">
                 <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Choose Your Impact</h3>
                 
-                {/* Donation Type Toggle */}
                 <div className="flex p-1 bg-earth-100 dark:bg-nature-800 rounded-lg mb-8 transition-colors duration-300">
                   <button 
                     onClick={() => setType('one-time')}
@@ -165,7 +156,6 @@ const Donate = () => {
                   </button>
                 </div>
 
-                {/* Amount Selection */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
                   {presetAmounts.map((preset) => (
                     <button
@@ -182,7 +172,6 @@ const Donate = () => {
                   ))}
                 </div>
 
-                {/* Custom Amount */}
                 <div className="mb-8">
                   <div className="relative">
                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-earth-500 dark:text-nature-400 font-bold text-xl">₹</span>
@@ -196,7 +185,6 @@ const Donate = () => {
                   </div>
                 </div>
 
-                {/* Form Fields */}
                 <div className="space-y-4 mb-4">
                   <div className="grid grid-cols-2 gap-4">
                     <input 
@@ -251,7 +239,6 @@ const Donate = () => {
             </BorderGlow>
           </div>
 
-          {/* Right Sidebar: Impact & Info */}
           <div className="lg:col-span-5 space-y-8">
             <AnimatedContent direction="left">
               <div className="bg-nature-900 dark:bg-nature-950 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
@@ -313,7 +300,6 @@ const Donate = () => {
         </div>
       </div>
 
-      {/* LOGIN GATE MODAL */}
       <AnimatePresence>
         {isLoginGateOpen && (
           <motion.div
@@ -331,7 +317,6 @@ const Donate = () => {
               onClick={(e) => e.stopPropagation()}
               className="bg-white dark:bg-nature-900 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative"
             >
-              {/* Gradient top bar */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-nature-400 via-earth-400 to-nature-500" />
 
               <button
@@ -342,7 +327,6 @@ const Donate = () => {
               </button>
 
               <div className="px-8 pt-10 pb-8 text-center">
-                {/* Icon */}
                 <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-nature-100 to-earth-100 dark:from-nature-800 dark:to-nature-700 flex items-center justify-center mb-6 shadow-inner">
                   <Heart className="w-10 h-10 text-nature-500" fill="currentColor" />
                 </div>
@@ -356,7 +340,6 @@ const Donate = () => {
                   Your contribution helps us serve more lives.
                 </p>
 
-                {/* Google Sign-in Button */}
                 <button
                   onClick={() => { setIsLoginGateOpen(false); loginWithGoogle(); }}
                   className="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-semibold text-earth-800 dark:text-nature-100 bg-white dark:bg-nature-800 border-2 border-earth-200 dark:border-nature-600 hover:border-nature-400 dark:hover:border-nature-400 hover:shadow-md transition-all duration-200 group mb-3"
@@ -384,7 +367,6 @@ const Donate = () => {
         )}
       </AnimatePresence>
 
-      {/* SUCCESS MODAL POPUP */}
       <AnimatePresence>
         {isSuccessOpen && latestDonation && (
           <motion.div 
@@ -440,7 +422,6 @@ const Donate = () => {
         )}
       </AnimatePresence>
 
-      {/* LEADERBOARD FULL MODAL */}
       <AnimatePresence>
         {isLeaderboardOpen && (
           <motion.div 

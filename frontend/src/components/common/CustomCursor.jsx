@@ -39,7 +39,6 @@ const CustomCursor = () => {
   
   return (
     <>
-      {/* Small dot */}
       <motion.div
         className="fixed top-0 left-0 w-3 h-3 bg-nature-700 rounded-full pointer-events-none z-[9999] mix-blend-difference hidden md:block"
         animate={{
@@ -49,7 +48,6 @@ const CustomCursor = () => {
         }}
         transition={{ type: 'tween', ease: 'backOut', duration: 0.1 }}
       />
-      {/* Larger trailing circle */}
       <motion.div
         className="fixed top-0 left-0 w-8 h-8 border border-nature-600 rounded-full pointer-events-none z-[9998] mix-blend-difference hidden md:block"
         animate={{

@@ -88,7 +88,6 @@ const VillageDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-        {/* Basic Info Card */}
         <div className="glass-panel p-8 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 col-span-1 lg:col-span-1">
           <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-earth-900 dark:text-nature-100">
             <MapPin className="text-nature-500" /> Location Details
@@ -132,7 +131,6 @@ const VillageDashboard = () => {
           )}
         </div>
 
-        {/* Demographics Area */}
         <div className="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
           
           <div className="glass-panel p-6 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 flex flex-col items-center">
@@ -192,7 +190,6 @@ const VillageDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Facilities Checklist */}
         <div className="glass-panel p-8 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700">
            <h3 className="text-xl font-bold mb-6 text-earth-900 dark:text-nature-100">Village Facilities</h3>
            <div className="grid grid-cols-2 gap-y-6 gap-x-4">
@@ -213,7 +210,6 @@ const VillageDashboard = () => {
            </div>
         </div>
 
-        {/* Map */}
         <div className="glass-panel p-2 bg-white dark:bg-nature-800 rounded-3xl shadow-sm border border-earth-100 dark:border-nature-700 min-h-[300px] relative overflow-hidden">
           {/* Note: since there's no Maps API key provided typically, we might fallback to OSM or an interactive label. But wait, embed/v1 needs an API key. I will use a generic maps link or iframe format without key if possible. Let's use OpenStreetMap for standard embed. */}
           <div className="absolute inset-0 bg-nature-100 dark:bg-nature-900 rounded-3xl flex flex-col items-center justify-center p-6 text-center z-10">

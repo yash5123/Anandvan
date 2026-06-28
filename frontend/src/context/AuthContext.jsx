@@ -7,7 +7,6 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Check session on mount
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
@@ -16,19 +15,17 @@ export const AuthProvider = ({ children }) => {
         const tokenFromUrl = urlParams.get('token');
         
         if (tokenFromUrl) {
-          // Store token in localStorage
           localStorage.setItem('token', tokenFromUrl);
           
           // Remove token from URL so it doesn't get copied by the user
           window.history.replaceState({}, document.title, window.location.pathname);
         }
 
-        const { data } = await api.get('/auth/me'); // A self-query to verify auth
+        const { data } = await api.get('/auth/me');
         if (data.success) {
           setUser(data.data);
         }
-      } catch (error) {
-        // Not authenticated
+      } catch {
         setUser(null);
         localStorage.removeItem('token');
       } finally {
@@ -40,7 +37,6 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const loginWithGoogle = () => {
-    // Redirect to the backend oauth route which initiates the Google OAuth flow
     window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth/google`;
   };
 
@@ -82,6 +78,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

@@ -1,24 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+// Generate random sparkles for the background once at module load
+const sparkles = Array.from({ length: 40 }).map((_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  size: Math.random() * 4 + 1,
+  duration: Math.random() * 3 + 2,
+  delay: Math.random() * 2,
+}));
+
 const NewsletterSparkle = () => {
-  // Generate random sparkles for the background
-  const sparkles = Array.from({ length: 40 }).map((_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 4 + 1,
-    duration: Math.random() * 3 + 2,
-    delay: Math.random() * 2,
-  }));
 
   return (
     <section className="relative py-32 bg-earth-900 dark:bg-black overflow-hidden text-center flex flex-col items-center justify-center transition-colors duration-300">
       
-      {/* Deep Gradient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,128,86,0.2)_0%,transparent_60%)] pointer-events-none" />
 
-      {/* Sparkles Background */}
       <div className="absolute inset-0 pointer-events-none">
         {sparkles.map((sparkle) => (
           <motion.div
@@ -82,7 +81,6 @@ const NewsletterSparkle = () => {
         </motion.div>
       </div>
       
-      {/* Bottom fade line */}
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </section>
   );

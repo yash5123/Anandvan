@@ -8,13 +8,11 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
 
-          {/* Brand & Mission */}
           <div className="col-span-1">
             <h2 className="font-serif text-3xl font-bold mb-4 text-white dark:text-nature-50 transition-colors duration-300">AnandVan</h2>
             <p className="text-earth-300 dark:text-nature-400 text-sm leading-relaxed mb-6 transition-colors duration-300">
               A community born out of compassion, dedicated to empowering physically challenged artisans and promoting organic, sustainable living.
             </p>
-            {/* Facebook */}
             <div className="flex space-x-4">
               <a
                 href="https://www.facebook.com/Anandwansmartvillage/"
@@ -30,7 +28,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Explore Links */}
           <div>
             <h3 className="font-bold mb-4 text-white dark:text-nature-200 uppercase tracking-wider text-sm transition-colors duration-300">Explore</h3>
             <ul className="space-y-3">
@@ -40,7 +37,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Details */}
           <div>
             <h3 className="font-bold mb-4 text-white dark:text-nature-200 uppercase tracking-wider text-sm transition-colors duration-300">Contact</h3>
             <ul className="space-y-4">
@@ -73,7 +69,6 @@ const Footer = () => {
 
         </div>
 
-        {/* Copyright Bar */}
         <div className="border-t border-earth-800 dark:border-nature-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-earth-400 dark:text-nature-500 transition-colors duration-300">
           <p>&copy; {new Date().getFullYear()} AnandVan Resort. All rights reserved.</p>
           <p className="mt-2 md:mt-0 flex items-center gap-1">

@@ -1,4 +1,4 @@
-﻿import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 
 const ClickSpark = ({
   sparkColor = '#C9932F',
@@ -13,7 +13,6 @@ const ClickSpark = ({
   const canvasRef = useRef(null);
   const sparksRef = useRef([]);
 
-  // Easing function
   const easeFunc = useCallback(t => {
     switch (easing) {
       case 'linear': return t;
@@ -45,7 +44,6 @@ const ClickSpark = ({
     return () => ro.disconnect();
   }, []);
 
-  // Draw loop
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -93,7 +91,6 @@ const ClickSpark = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Get fresh bounding rect at the moment of click
     const rect = canvas.getBoundingClientRect();
 
     // clientX/Y is viewport-relative, rect.left/top is also viewport-relative

@@ -37,7 +37,6 @@ const Navbar = ({ onCartClick }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-2 z-50">
             <img src="/logo.png" alt="AnandVan Logo" className="w-10 h-10 object-contain rounded-full shadow-sm" />
             <span className="font-serif text-2xl font-bold tracking-tight text-nature-800">
@@ -45,7 +44,6 @@ const Navbar = ({ onCartClick }) => {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8 items-center bg-white/40 dark:bg-nature-900/60 backdrop-blur-md px-8 py-2.5 rounded-full border border-white/50 dark:border-nature-800/60 shadow-sm transition-colors duration-300">
             {navLinks.map((link) => (
               <Link
@@ -67,7 +65,6 @@ const Navbar = ({ onCartClick }) => {
             ))}
           </nav>
 
-          {/* Icons Context */}
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
             <button onClick={onCartClick} className="relative p-2 text-earth-700 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-400 transition-colors">
@@ -86,7 +83,6 @@ const Navbar = ({ onCartClick }) => {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-3">
             <ThemeToggle />
             <button 
@@ -99,7 +95,6 @@ const Navbar = ({ onCartClick }) => {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div

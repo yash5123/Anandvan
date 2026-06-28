@@ -1,6 +1,5 @@
 import axios from 'axios';
 
-// Create an instance built for our backend
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
   withCredentials: true, // Important for sending/receiving httpOnly cookies
@@ -18,7 +17,6 @@ api.interceptors.request.use((config) => {
   return config;
 }, (error) => Promise.reject(error));
 
-// Response interceptor to handle 401 Unauthorized globally
 api.interceptors.response.use(
   (response) => response,
   (error) => {

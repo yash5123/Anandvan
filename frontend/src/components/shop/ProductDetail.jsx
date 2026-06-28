@@ -37,14 +37,12 @@ const ProductDetail = () => {
   return (
     <div className="pt-24 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      {/* Breadcrumb */}
       <Link to="/shop" className="inline-flex items-center text-earth-500 hover:text-nature-600 mb-8 transition-colors">
         <ArrowLeft className="w-4 h-4 mr-2" /> Back to Shop
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
         
-        {/* Left: Image Gallery */}
         <AnimatedContent direction="right" className="space-y-4">
           <div className="aspect-[4/5] md:aspect-square w-full rounded-2xl overflow-hidden glass-panel p-2">
             <motion.img 
@@ -74,7 +72,6 @@ const ProductDetail = () => {
           )}
         </AnimatedContent>
 
-        {/* Right: Product Info */}
         <AnimatedContent direction="left" className="flex flex-col justify-center">
           <div className="mb-2">
             <span className="px-3 py-1 bg-nature-100 text-nature-800 text-xs font-bold rounded-full">
@@ -128,7 +125,6 @@ const ProductDetail = () => {
             </button>
           </div>
 
-          {/* Trust Badges */}
           <div className="grid grid-cols-2 gap-4 mt-8 bg-earth-100/50 p-6 rounded-2xl glass-panel border-none">
             <div className="flex items-center gap-3">
               <ShieldCheck className="w-6 h-6 text-nature-600" />
