@@ -227,7 +227,7 @@ The stack is a full MERN application (MongoDB, Express, React, Node) - but with 
 
 <div align="center">
 
-Made with ❤️ by the **AnandVan Team**
+Made with 💚 by the **AnandVan Team**
 
 *For the weavers, the dreamers, and the unbroken.*
 
