@@ -229,7 +229,7 @@ The stack is a full MERN application (MongoDB, Express, React, Node) - but with 
 
 Made with 💚 by the **AnandVan Team**
 
-*For the weavers, the dreamers, and the unbroken.*
+*For the weavers, the dreamers, and the unbroken*
 
 [![Visit AnandVan](https://img.shields.io/badge/🌿_anandvan--delta.vercel.app-Visit_Now-43aa8b?style=for-the-badge)](https://anandvan-delta.vercel.app/)
 
