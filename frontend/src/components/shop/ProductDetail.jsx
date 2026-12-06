@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingCart, Heart, ShieldCheck, Leaf, User, AlertCircle } from 'lucide-react';
+import { ArrowLeft, ShoppingCart, Heart, ShieldCheck, Leaf, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import AnimatedContent from '../ui/AnimatedContent';
 import ProductCard from '../common/ProductCard';
@@ -100,6 +100,7 @@ const ProductDetail = () => {
               transition={{ duration: 0.5 }}
               src={images[activeImage]} 
               alt={product.name}
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/shop/saree.jpg'; }}
               className="w-full h-full object-cover rounded-xl"
             />
           </div>
@@ -164,25 +165,6 @@ const ProductDetail = () => {
               </div>
             )}
           </div>
-
-          {product.madeBy && (
-            <div className="mb-8 p-4 rounded-2xl bg-white/70 border border-earth-200 flex items-center gap-4">
-              {product.madeBy.photos?.[0] ? (
-                <img src={product.madeBy.photos[0]} alt={product.madeBy.name} className="w-12 h-12 rounded-full object-cover" />
-              ) : (
-                <div className="w-12 h-12 rounded-full bg-nature-100 flex items-center justify-center text-nature-700">
-                  <User className="w-6 h-6" />
-                </div>
-              )}
-              <div>
-                <p className="text-xs uppercase tracking-wider text-nature-600 font-bold">Crafted By</p>
-                <p className="font-serif font-bold text-earth-900">{product.madeBy.name}</p>
-                {product.madeBy.craftSpecialty && (
-                  <p className="text-xs text-earth-600">{product.madeBy.craftSpecialty}</p>
-                )}
-              </div>
-            </div>
-          )}
 
           <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 pt-6 border-t border-earth-200">
             <div className="flex items-center border border-earth-300 rounded-full bg-white h-14 px-2 w-full sm:w-auto">

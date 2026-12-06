@@ -14,7 +14,6 @@ const ProductCard = ({ product }) => {
 
   const productName = product.name || product.title || 'Artisan Craft';
   const imageUrl = product.images?.[0] || '/images/shop/saree.jpg';
-  const makerName = product.madeBy?.name || product.maker?.name;
   const outOfStock = typeof product.stock === 'number' && product.stock <= 0;
   const isWishlisted = (user?.wishlist || []).includes(product._id);
 
@@ -76,6 +75,7 @@ const ProductCard = ({ product }) => {
           <img 
             src={imageUrl} 
             alt={productName} 
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/shop/saree.jpg'; }}
             className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
           />
           {outOfStock && (
@@ -94,9 +94,6 @@ const ProductCard = ({ product }) => {
                 {productName}
               </h3>
             </Link>
-            {makerName && (
-              <p className="text-xs text-earth-500 mt-1">Crafted by {makerName}</p>
-            )}
           </div>
           <div className="mt-4 space-y-4">
             <div className="flex items-center justify-between">

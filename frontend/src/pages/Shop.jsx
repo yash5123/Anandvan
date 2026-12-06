@@ -52,16 +52,16 @@ const Shop = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 glass-panel p-4 md:px-8 md:py-6">
+        <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 mb-12 glass-panel p-4 md:px-6 md:py-5">
           
-          <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
+          <div className="flex flex-wrap gap-2 w-full lg:w-auto">
             {categories.map(cat => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full whitespace-nowrap transition-all font-medium text-sm ${
+                className={`px-4 py-2 rounded-full whitespace-nowrap transition-all font-medium text-sm ${
                   activeCategory === cat 
-                    ? 'bg-nature-600 text-white shadow-md transform -translate-y-0.5' 
+                    ? 'bg-nature-600 text-white shadow-md' 
                     : 'bg-white text-earth-600 hover:bg-nature-50'
                 }`}
               >
@@ -70,8 +70,8 @@ const Shop = () => {
             ))}
           </div>
 
-          <div className="flex w-full md:w-auto gap-4">
-            <div className="relative w-full md:w-64">
+          <div className="flex w-full lg:w-auto shrink-0">
+            <div className="relative w-full lg:w-64">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400" />
               <input 
                 type="text" 

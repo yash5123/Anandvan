@@ -48,15 +48,13 @@ const FeaturedProducts = () => {
                       <img 
                         src={product.images?.[0] || '/images/shop/saree.jpg'} 
                         alt={product.name} 
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/shop/saree.jpg'; }}
                         className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
                     <div className="flex-grow flex flex-col justify-between mt-4 space-y-3">
                       <div>
                         <h3 className="font-serif font-bold text-lg text-earth-800">{product.name}</h3>
-                        {product.madeBy?.name && (
-                          <p className="text-xs text-earth-500 mt-1">By {product.madeBy.name}</p>
-                        )}
                       </div>
                       <p className="font-bold text-xl text-nature-900 border-t border-earth-100 pt-4">₹{product.price?.toLocaleString('en-IN')}</p>
                     </div>

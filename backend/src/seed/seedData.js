@@ -143,10 +143,10 @@ const productTemplates = [
     fabric: 'Organic Cotton',
     colors: ['Indigo', 'White'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600'],
+    images: ['/images/shop/saree.jpg'],
     madeByIndex: 0,
     stock: 5,
-    featured: true,
+    featured: false,
   },
   {
     name: 'Forest Whisper Pashmina Shawl',
@@ -159,7 +159,7 @@ const productTemplates = [
     images: ['https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600'],
     madeByIndex: 1, // Ramkumar
     stock: 4,
-    featured: true,
+    featured: false,
   },
   {
     name: 'Sunset Merino Wool Shawl',
@@ -169,7 +169,7 @@ const productTemplates = [
     fabric: 'Merino Wool',
     colors: ['Orange', 'Rust'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=600'],
+    images: ['/images/shop/stole.jpg'],
     madeByIndex: 1,
     stock: 6,
     featured: false,
@@ -182,10 +182,10 @@ const productTemplates = [
     fabric: 'Organic Cotton',
     colors: ['Teal', 'Silver'],
     sizes: ['S', 'M', 'L', 'XL'],
-    images: ['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600'],
+    images: ['/images/shop/kurta.jpg'],
     madeByIndex: 2, // Sunita
     stock: 8,
-    featured: true,
+    featured: false,
   },
   {
     name: 'Embroidered A-Line Kurti',
@@ -195,7 +195,7 @@ const productTemplates = [
     fabric: 'Cotton Blend',
     colors: ['Ivory', 'Gold'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    images: ['https://images.unsplash.com/photo-1583391733981-8b530be4558d?w=600'],
+    images: ['/images/shop/kurta.jpg'],
     madeByIndex: 2,
     stock: 12,
     featured: false,
@@ -211,7 +211,7 @@ const productTemplates = [
     images: ['/images/shop/dupatta.jpg'],
     madeByIndex: 5, // Ganesh
     stock: 15,
-    featured: false,
+    featured: true,
   },
   {
     name: 'Kutch Mirror Dupatta',
@@ -221,10 +221,10 @@ const productTemplates = [
     fabric: 'Georgette',
     colors: ['Red', 'Blue', 'Green'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600'],
+    images: ['/images/shop/dupatta.jpg'],
     madeByIndex: 6, // Lakshmi
     stock: 7,
-    featured: true,
+    featured: false,
   },
   {
     name: 'Little Pearl Kids Kurta Set',
@@ -234,7 +234,7 @@ const productTemplates = [
     fabric: 'Organic Cotton',
     colors: ['Light Blue', 'White'],
     sizes: ['3-4Y', '5-6Y', '7-8Y'],
-    images: ['https://images.unsplash.com/photo-1519238263530-99bdd5fdbef4?w=600'],
+    images: ['/images/shop/kurta.jpg'],
     madeByIndex: 2,
     stock: 10,
     featured: false,
@@ -260,7 +260,7 @@ const productTemplates = [
     fabric: 'Genuine Leather',
     colors: ['Brown', 'Tan'],
     sizes: ['S', 'M', 'L'],
-    images: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600'],
+    images: ['/images/shop/stole.jpg'],
     madeByIndex: 9, // Vikram
     stock: 20,
     featured: false,
@@ -299,7 +299,7 @@ const productTemplates = [
     fabric: 'Pure Silk',
     colors: ['Yellow', 'Indigo'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=600'],
+    images: ['/images/shop/stole.jpg'],
     madeByIndex: 3, // Mohan Lal
     stock: 5,
     featured: false,
@@ -315,7 +315,7 @@ const productTemplates = [
     images: ['/images/shop/kurta.jpg'],
     madeByIndex: 7, // Baburao
     stock: 10,
-    featured: false,
+    featured: true,
   },
   {
     name: 'Woven Cotton Bedcover',
@@ -391,7 +391,7 @@ const sampleDonations = [
   { guestDonor: { name: 'Vikash Kumar', email: 'vikash.k@example.com' }, amount: 500, cause: 'Healthcare', isPublic: false, message: '' },
 ];
 
-const CATALOG_SEED_VERSION = 2;
+const CATALOG_SEED_VERSION = 3;
 
 /**
  * Idempotent one-time catalog sync for auto-deploys (Render).
@@ -432,6 +432,10 @@ const syncCatalogData = async () => {
         (!existing.images?.length || existing.images[0].startsWith('https://images.unsplash.com'))
       ) {
         existing.images = productData.images;
+        changed = true;
+      }
+      if (existing.featured !== productData.featured) {
+        existing.featured = productData.featured;
         changed = true;
       }
       if (!existing.slug || changed) {

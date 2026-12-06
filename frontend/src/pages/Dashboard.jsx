@@ -683,9 +683,6 @@ const Dashboard = () => {
                             >
                               {item.name}
                             </Link>
-                            {item.madeBy?.name && (
-                              <p className="text-xs text-earth-500">By {item.madeBy.name}</p>
-                            )}
                             <p className="font-bold text-nature-700 mt-1">₹{item.price?.toLocaleString('en-IN')}</p>
                             <div className="flex gap-2 mt-2">
                               <button

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, X, Play, Activity, Award, Sparkles } from 'lucide-react';
+import { Heart, X, Play, Activity } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import api from '../api/axios';
 
@@ -64,28 +64,15 @@ const galleryCategories = ['All', 'Farm Life', 'Crafting', 'Celebrations', 'Dail
 const Community = () => {
   const [activeTab, setActiveTab] = useState('directory');
   const [selectedMedia, setSelectedMedia] = useState(null);
-  const [residents, setResidents] = useState([]);
   const [galleryItems, setGalleryItems] = useState(localGalleryFallback);
   const [galleryCategory, setGalleryCategory] = useState('All');
 
   useEffect(() => {
-    const loadCommunityData = async () => {
+    const loadGalleryData = async () => {
       try {
-        const [resResult, galResult] = await Promise.allSettled([
-          api.get('/residents?limit=20'),
-          api.get('/gallery?limit=30'),
-        ]);
-
-        if (resResult.status === 'fulfilled' && resResult.value.data?.success) {
-          setResidents(resResult.value.data.data || []);
-        }
-
-        if (
-          galResult.status === 'fulfilled' &&
-          galResult.value.data?.success &&
-          galResult.value.data.data?.length > 0
-        ) {
-          const remoteItems = galResult.value.data.data.map((item, idx) => ({
+        const { data } = await api.get('/gallery?limit=30');
+        if (data?.success && data.data?.length > 0) {
+          const remoteItems = data.data.map((item, idx) => ({
             id: item._id,
             src: item.imageUrl,
             caption: item.caption,
@@ -99,7 +86,7 @@ const Community = () => {
       }
     };
 
-    loadCommunityData();
+    loadGalleryData();
   }, []);
 
   const visibleGallery =
@@ -228,48 +215,6 @@ const Community = () => {
                   );
                 })}
               </div>
-
-              {residents.length > 0 && (
-                <div className="mt-20 pt-16 border-t border-earth-200">
-                  <div className="text-center max-w-2xl mx-auto mb-12">
-                    <span className="text-nature-600 font-bold tracking-widest uppercase text-xs mb-2 inline-flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" /> Master Artisans
-                    </span>
-                    <h2 className="font-serif text-3xl md:text-4xl font-bold text-earth-900">
-                      Meet Our Resident Makers
-                    </h2>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {residents.map((resident) => (
-                      <div key={resident._id} className="glass-card bg-white/75 p-6 rounded-2xl flex flex-col">
-                        <div className="flex items-center gap-4 mb-4">
-                          <img
-                            src={resident.photos?.[0] || '/images/gallery/1.jpg'}
-                            alt={resident.name}
-                            className="w-16 h-16 rounded-full object-cover border-2 border-nature-200"
-                          />
-                          <div>
-                            <h3 className="font-serif text-xl font-bold text-earth-900">{resident.name}</h3>
-                            <p className="text-sm font-medium text-nature-700 flex items-center gap-1">
-                              <Award className="w-3.5 h-3.5" /> {resident.craftSpecialty}
-                            </p>
-                            <p className="text-xs text-earth-500">
-                              Age {resident.age} · {resident.yearsAtAnandVan} yrs at AnandVan
-                            </p>
-                          </div>
-                        </div>
-                        <p className="text-xs font-semibold text-earth-700 bg-earth-100/80 px-3 py-1.5 rounded-lg mb-3">
-                          {resident.condition}
-                        </p>
-                        <p className="text-sm text-earth-600 leading-relaxed flex-grow">
-                          {resident.bio}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </motion.div>
           )}
 

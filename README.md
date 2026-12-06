@@ -62,7 +62,7 @@ The site itself is a technical flex too - canvas sparks, real-time weather from 
 
 4. 🛒 **Add to cart** - A slide-in drawer opens from the right. Your cart count badge updates instantly on the navbar icon.
 
-5. 🎥 **Meet the artisans** - Head to Community. Watch four auto-playing looped videos of artisans at their pit looms alongside live resident artisan profiles fetched from MongoDB. Next to each video, read their story - "The Struggle" (what they overcame) and "The Process" (what they do now). Click any video or photo for a full-screen lightbox. Flip to the Gallery tab for 12 local photos plus live Cloudinary gallery photos in a dynamic bento grid with category filters.
+5. 🎥 **Meet the artisans** - Head to Community. Watch four auto-playing looped videos of artisans at their pit looms. Next to each video, read their story - "The Struggle" (what they overcame) and "The Process" (what they do now). Click any video or photo for a full-screen lightbox. Flip to the Gallery tab for 12 local photos plus live Cloudinary gallery photos in a dynamic bento grid with category filters.
 
 6. ❤️ **Donate** - Pick ₹500, ₹1000, ₹2000, ₹5000, or type any custom amount, select a cause (`Any` / `Healthcare` / `Education` / `General`), toggle between one-time and monthly, and opt in/out of the public Community Wall. Add a message. Hit donate. A login gate appears if you're not signed in - one click with Google and you're through. A success modal confirms your gift with a transaction reference, emails an 80G PDF receipt when SMTP is configured, and updates the supporters sidebar live.
 
@@ -91,7 +91,7 @@ The site itself is a technical flex too - canvas sparks, real-time weather from 
 
 - 🏷️ **Category Filters** - One-click filter pills: All / Sarees / Kurtas & Kurtis / Shawls & Dupattas / Kids' Wear / Accessories / Home / Cloth Painting. Active state animates with a shadow lift and colour change.
 
-- 📦 **Product Detail Pages** - Each product has its own route (`/product/:id`) with full details, fabric, colors, sizes, stock count, wishlist toggle, and maker info.
+- 📦 **Product Detail Pages** - Each product has its own route (`/product/:id`) with full details, fabric, colors, sizes, stock count, and wishlist toggle.
 
 - 🛍️ **Slide-In Cart Drawer** - Your cart slides in from the right edge of the screen. Cart item count shows as a live badge on the shopping bag icon in the navbar.
 
@@ -114,7 +114,7 @@ The site itself is a technical flex too - canvas sparks, real-time weather from 
 
 ### 🎥 Community & Stories
 
-- 📹 **Artisan Video Stories & Resident Makers** - Four auto-playing, muted, looping videos of real artisans paired with "The Struggle" and "The Process" cards, plus a live MongoDB-backed resident maker directory fetched from `/api/residents`.
+- 📹 **Artisan Video Stories** - Four auto-playing, muted, looping videos of real artisans paired with "The Struggle" and "The Process" cards laid out in alternating left-right flow.
 
 - 🖼️ **Photo Gallery** - 12 local photos combined with live Cloudinary-hosted photos from `/api/gallery` in a category-filterable bento masonry grid (`Farm Life`, `Crafting`, `Celebrations`, `Daily Life`). Hover any image for a scale + heart overlay animation. Click for a full-screen lightbox.
 
