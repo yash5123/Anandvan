@@ -89,7 +89,7 @@ The site itself is a technical flex too - canvas sparks, real-time weather from 
 
 - 🔍 **Live Product Search** - Type anything in the search bar and the product grid filters in real time without a page reload.
 
-- 🏷️ **Category Filters** - One-click filter pills: All / Sarees / Kurtas & Kurtis / Shawls & Dupattas / Kids' Wear / Accessories / Home / Cloth Painting. Active state animates with a shadow lift and colour change.
+- 🏷️ **Category Filters** - One-click filter pills: All / Sarees / Kurtas & Kurtis / Shawls & Dupattas / Kids' Wear / Accessories / Home / Cloth Painting. Active state highlights with a shadow and colour change.
 
 - 📦 **Product Detail Pages** - Each product has its own route (`/product/:id`) with full details, fabric, colors, sizes, stock count, and wishlist toggle.
 
@@ -274,7 +274,7 @@ npm run build
 > 💬 The About page's journey timeline traces Anandwan from **1949** (Baba Amte's foundation) through **2024** (the Digital Village), paired with a live Recharts demographic dashboard from Census 2011 data.
 
 > [!NOTE]
-> 💬 Every `Product` references its artisan via `madeBy` (`Resident`), and the `Resident` model defines a `products` virtual field (plus `GET /api/residents/:slug` populates their products) - so every item in the shop is traceable back to the hands that made it.
+> 💬 Every `Product` references its artisan via `madeBy` (`Resident`), and the `Resident` model defines a `products` virtual field (plus `GET /api/residents/:slug` populates their products) - keeping maker attribution traceable in the database and Admin portal.
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" />
 
