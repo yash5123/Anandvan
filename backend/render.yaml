@@ -19,9 +19,7 @@ services:
         sync: false
       - key: GOOGLE_CALLBACK_URL
         sync: false
-      - key: RAZORPAY_KEY_ID
-        sync: false
-      - key: RAZORPAY_KEY_SECRET
+      - key: ADMIN_EMAIL
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
         sync: false

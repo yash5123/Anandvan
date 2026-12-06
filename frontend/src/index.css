@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -7,44 +7,44 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-white font-sans antialiased selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-white transition-colors duration-300;
+    @apply bg-earth-50 text-earth-900 font-sans antialiased selection:bg-nature-500 selection:text-white transition-colors duration-300;
   }
 }
 
 @layer components {
   /* Glassmorphism Premium Utility */
   .glass-panel {
-    @apply bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/8 shadow-[0_8px_32px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] rounded-2xl;
+    @apply bg-white/30 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-2xl;
   }
   
   .glass-card {
-    @apply bg-white/40 dark:bg-white/4 backdrop-blur-md border border-white/50 dark:border-white/8 shadow-sm rounded-xl hover:shadow-md transition-all duration-300;
+    @apply bg-white/40 backdrop-blur-md border border-white/50 shadow-sm rounded-xl hover:shadow-md transition-all duration-300;
   }
 
   .glass-nav {
-    @apply bg-earth-50/80 dark:bg-black/90 backdrop-blur-lg border-b border-earth-200/50 dark:border-white/8 sticky top-0 z-50 transition-colors duration-300;
+    @apply bg-earth-50/80 backdrop-blur-lg border-b border-earth-200/50 sticky top-0 z-50 transition-colors duration-300;
   }
 
   /* Button Utilities */
   .btn-primary {
-    @apply px-6 py-3 rounded-full bg-nature-600 dark:bg-nature-500 text-white font-medium hover:bg-nature-700 dark:hover:bg-nature-400 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 active:scale-95;
+    @apply px-6 py-3 rounded-full bg-nature-600 text-white font-medium hover:bg-nature-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 active:scale-95;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 rounded-full bg-earth-200 dark:bg-white/10 text-earth-800 dark:text-white font-medium hover:bg-earth-300 dark:hover:bg-white/20 transition-all duration-300 active:scale-95;
+    @apply px-6 py-3 rounded-full bg-earth-200 text-earth-800 font-medium hover:bg-earth-300 transition-all duration-300 active:scale-95;
   }
 
   .btn-outline {
-    @apply px-6 py-3 rounded-full border border-nature-600 dark:border-nature-400 text-nature-600 dark:text-nature-400 font-medium hover:bg-nature-50 dark:hover:bg-white/10 transition-all duration-300 active:scale-95;
+    @apply px-6 py-3 rounded-full border border-nature-600 text-nature-600 font-medium hover:bg-nature-50 transition-all duration-300 active:scale-95;
   }
 
   /* Text Elements */
   .heading-hero {
-    @apply font-serif text-5xl md:text-7xl font-bold tracking-tight text-nature-900 dark:text-white leading-tight transition-colors duration-300;
+    @apply font-serif text-5xl md:text-7xl font-bold tracking-tight text-nature-900 leading-tight transition-colors duration-300;
   }
 
   .heading-section {
-    @apply font-serif text-4xl md:text-5xl font-bold text-earth-800 dark:text-white tracking-tight transition-colors duration-300;
+    @apply font-serif text-4xl md:text-5xl font-bold text-earth-800 tracking-tight transition-colors duration-300;
   }
 }
 
@@ -60,387 +60,4 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-nature-400;
-}
-
-/* --- DARK MODE OVERRIDES (AnandVan Custom Integration) --- */
-
-.dark {
-  /* Backgrounds - layered forest darks */
-  --bg-primary:       #060D08;   /* page base - deepest forest */
-  --bg-secondary:     #0C1810;   /* section backgrounds */
-  --bg-tertiary:      #111F14;   /* card backgrounds */
-  --bg-elevated:      #162218;   /* hovered cards, modals */
-  --bg-glass:         rgba(12, 28, 16, 0.72);  /* glassmorphism panels */
-
-  /* Text */
-  --text-primary:     #EEE8DC;   /* main body text - warm ivory */
-  --text-secondary:   #A8B8A4;   /* subtitles, captions - muted sage */
-  --text-muted:       #5E7A62;   /* placeholders, labels */
-
-  /* Accents - keep the existing cyan + gold */
-  --accent-cyan:      #4DD9D0;   /* existing cyan - keep identical */
-  --accent-gold:      #C9932F;   /* existing gold - keep identical */
-  --accent-gold-soft: rgba(201, 147, 47, 0.15); /* gold tint for card bg */
-
-  /* Borders */
-  --border-subtle:    rgba(255, 255, 255, 0.07);
-  --border-medium:    rgba(255, 255, 255, 0.13);
-  --border-gold:      rgba(201, 147, 47, 0.3);
-
-  /* Shadows */
-  --shadow-card:      0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0,0,0,0.3);
-  --shadow-glow-gold: 0 0 40px rgba(201, 147, 47, 0.12);
-}
-
-/* 1. The White "Vision / About" Section */
-.dark .vision-section,
-.dark .about-section {
-  background-color: var(--bg-secondary) !important;
-  color: var(--text-primary);
-}
-
-.dark .vision-section h2,
-.dark .about-section h2 {
-  color: var(--text-primary);
-}
-
-.dark .vision-section p,
-.dark .about-section p {
-  color: var(--text-secondary);
-}
-
-/* The gold left-border quote block */
-.dark .vision-section blockquote,
-.dark blockquote.pull-quote {
-  border-left: 3px solid var(--accent-gold);
-  color: var(--text-secondary);
-  background: rgba(201, 147, 47, 0.06);
-  padding: 1rem 1.5rem;
-  border-radius: 0 8px 8px 0;
-}
-
-/* "THE ANANDVAN VISION" eyebrow label */
-.dark .eyebrow-label {
-  color: var(--accent-cyan);
-}
-
-/* "Since 2010" badge overlay on the image */
-.dark .since-badge {
-  background: rgba(6, 13, 8, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-gold);
-  color: var(--accent-gold);
-}
-
-.dark .since-badge span {
-  color: var(--text-secondary);
-}
-
-/* 2. The Gradient Pastel Cards - Values Section */
-.dark .value-card {
-  background: var(--bg-tertiary) !important;
-  background-image: none !important; /* remove the light gradient */
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.dark .value-card:hover {
-  border-color: var(--border-gold);
-  box-shadow: var(--shadow-card), var(--shadow-glow-gold);
-  background: var(--bg-elevated) !important;
-}
-
-/* Card icon container (the circular icon bg) */
-.dark .value-card .icon-wrapper {
-  background: rgba(77, 217, 208, 0.1); /* soft cyan tint */
-  border: 1px solid rgba(77, 217, 208, 0.2);
-}
-
-/* Card icon SVG/color */
-.dark .value-card .icon-wrapper svg,
-.dark .value-card .icon-wrapper i {
-  color: var(--accent-cyan) !important;
-  stroke: var(--accent-cyan) !important;
-}
-
-/* Card headings */
-.dark .value-card h3 {
-  color: var(--text-primary);
-}
-
-/* Card body text */
-.dark .value-card p {
-  color: var(--text-secondary);
-}
-
-/* Section title above the cards: "The values that drive us..." */
-.dark .values-section {
-  background-color: var(--bg-secondary) !important;
-}
-
-.dark .values-section h2 {
-  color: var(--text-primary);
-}
-
-.dark .values-section > p {
-  color: var(--text-secondary);
-}
-
-/* 3. The Artisan Spotlight Section */
-.dark .artisan-spotlight-section {
-  background-color: var(--bg-secondary) !important;
-  background-image: none !important;
-}
-
-.dark .artisan-spotlight-section .section-label {
-  color: var(--accent-cyan);
-  letter-spacing: 0.15em;
-}
-
-.dark .artisan-spotlight-section h2 {
-  color: var(--text-primary);
-}
-
-.dark .artisan-spotlight-section p,
-.dark .artisan-spotlight-section blockquote {
-  color: var(--text-secondary);
-}
-
-/* The artisan image placeholder (currently shows a teal gradient blob) */
-.dark .artisan-image-wrapper {
-  border: 1px solid var(--border-medium);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
-
-/* If image fails to load, show a tasteful dark fallback */
-.dark .artisan-image-wrapper img {
-  filter: brightness(0.9) contrast(1.05);
-}
-
-/* 4. Stats / Impact Section */
-.dark .stat-card {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.dark .stat-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-gold);
-  box-shadow: var(--shadow-glow-gold);
-}
-
-.dark .stat-card .stat-number {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-.dark .stat-card .stat-label {
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-}
-
-/* 5. Navigation Bar Refinement in Dark Mode */
-.dark nav,
-.dark .navbar {
-  background: rgba(6, 13, 8, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Active nav link underline */
-.dark .nav-link.active {
-  color: var(--accent-cyan);
-}
-.dark .nav-link.active::after {
-  background-color: var(--accent-cyan);
-}
-
-/* "Support Us" button */
-.dark .support-btn {
-  background: linear-gradient(135deg, #1a9e96, #0d7a74);
-  border: none;
-  color: #fff;
-}
-
-/* 6. Footer - Already Dark, Minor Polish */
-.dark footer {
-  background: var(--bg-primary);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.dark footer h4 {
-  color: var(--text-primary);
-}
-
-.dark footer p,
-.dark footer a {
-  color: var(--text-secondary);
-}
-
-.dark footer a:hover {
-  color: var(--accent-cyan);
-}
-
-.dark footer .copyright {
-  color: var(--text-muted);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.dark footer .made-with {
-  color: var(--text-muted);
-}
-
-/* 7. Smooth Section Transitions (Kill the Flash) */
-.dark * {
-  transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease;
-}
-
-/* Every section defaults to dark if not specifically targeted */
-.dark section {
-  background-color: var(--bg-secondary);
-}
-
-/* Kill any hardcoded white backgrounds */
-.dark [style*="background: white"],
-.dark [style*="background: #fff"],
-.dark [style*="background-color: white"],
-.dark [style*="background-color: #fff"] {
-  background-color: var(--bg-secondary) !important;
-}
-
-/* --- DARK MODE VISIBILITY FIXES (Prompt 2) --- */
-
-.dark {
-  color-scheme: dark;
-}
-
-.dark body {
-  color: #A8B8A4;
-  background-color: #060D08;
-}
-
-/* Fix 1 - "Since 2010" Badge */
-.dark .since-badge,
-.dark .overlay-card {
-  background: rgba(6, 13, 8, 0.82) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(201, 147, 47, 0.35) !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
-}
-
-.dark .since-badge h3,
-.dark .since-badge .year,
-.dark .since-badge strong,
-.dark .since-badge p.font-bold {
-  color: #C9932F !important;
-  text-shadow: 0 0 20px rgba(201, 147, 47, 0.3);
-}
-
-.dark .since-badge p,
-.dark .since-badge span {
-  color: #A8B8A4 !important;
-}
-
-/* Fix 2 - "Featured Creations" Section */
-.dark .products-section {
-  background-color: #0C1810 !important;
-  background-image: none !important;
-}
-
-.dark .products-section h2,
-.dark .products-section h1 {
-  color: #EEE8DC !important;
-}
-
-.dark .products-section p {
-  color: #A8B8A4 !important;
-}
-
-.dark .view-all-btn {
-  color: #4DD9D0 !important;
-  border-color: #4DD9D0 !important;
-  background: transparent !important;
-}
-
-.dark .view-all-btn:hover {
-  background: rgba(77, 217, 208, 0.1) !important;
-}
-
-/* Fix 3 - Vision / About Section Text */
-.dark .vision-section,
-.dark .about-section {
-  background-color: #0C1810 !important;
-}
-
-.dark .vision-section p {
-  color: #A8B8A4 !important;
-}
-
-.dark .vision-section blockquote {
-  color: #C9B99A !important;
-  border-left-color: #C9932F !important;
-  font-style: italic;
-}
-
-.dark .vision-section .label,
-.dark .section-eyebrow,
-.dark .eyebrow-label {
-  color: #4DD9D0 !important;
-}
-
-/* Fix 4 - Nuclear Option (Catch-All) */
-.dark p,
-.dark span,
-.dark li,
-.dark td {
-  color: var(--text-secondary, #A8B8A4);
-}
-
-.dark h1,
-.dark h2,
-.dark h3,
-.dark h4 {
-  color: var(--text-primary, #EEE8DC);
-}
-
-.dark [style*="color: #2C"],
-.dark [style*="color: #1B"],
-.dark [style*="color: #3B"],
-.dark [style*="color: rgb(44"],
-.dark [style*="color: rgb(27"] {
-  color: #A8B8A4 !important;
-}
-
-.dark .text-earth-900,
-.dark .text-earth-800,
-.dark .text-earth-700,
-.dark .text-nature-900,
-.dark .text-nature-800,
-.dark .text-nature-700 {
-  color: #A8B8A4 !important;
-}
-
-.dark h1.text-earth-900,
-.dark h2.text-earth-900,
-.dark h3.text-earth-800,
-.dark h2.text-earth-800,
-.dark .font-bold.text-earth-800,
-.dark .font-bold.text-earth-900 {
-  color: #EEE8DC !important;
-}
-
-/* Fix 5 - The Beige/Cream Section Background */
-.dark .bg-earth-50,
-.dark .bg-earth-100,
-.dark .bg-nature-50,
-.dark .bg-white {
-  background-color: #0C1810 !important;
-  background-image: none !important;
 }

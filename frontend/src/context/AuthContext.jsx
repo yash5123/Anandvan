@@ -10,15 +10,18 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        // Attempt to extract token from URL if redirected from OAuth callback
         const urlParams = new URLSearchParams(window.location.search);
-        const tokenFromUrl = urlParams.get('token');
-        
-        if (tokenFromUrl) {
-          localStorage.setItem('token', tokenFromUrl);
-          
-          // Remove token from URL so it doesn't get copied by the user
+        const authCode = urlParams.get('code');
+
+        if (authCode) {
+          // Strip authorization code from URL immediately
           window.history.replaceState({}, document.title, window.location.pathname);
+          const { data: exchangeData } = await api.post('/auth/exchange', { code: authCode });
+          if (exchangeData.success && exchangeData.data) {
+            localStorage.setItem('token', exchangeData.data.token);
+            setUser(exchangeData.data.user);
+            return;
+          }
         }
 
         const { data } = await api.get('/auth/me');
@@ -64,6 +67,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const toggleWishlist = async (productId) => {
+    try {
+      const { data } = await api.put(`/users/me/wishlist/${productId}`);
+      if (data.success) {
+        setUser(prev => {
+          if (!prev) return prev;
+          const current = prev.wishlist || [];
+          const nextWishlist = data.inWishlist
+            ? [...new Set([...current, productId])]
+            : current.filter(id => id !== productId);
+          return { ...prev, wishlist: nextWishlist };
+        });
+        return { success: true, inWishlist: data.inWishlist, message: data.message };
+      }
+      return { success: false, error: 'Wishlist update failed' };
+    } catch (error) {
+      return { success: false, error: error.response?.data?.message || 'Failed to update wishlist' };
+    }
+  };
+
   return (
     <AuthContext.Provider value={{
       user,
@@ -71,7 +94,9 @@ export const AuthProvider = ({ children }) => {
       loginWithGoogle,
       logout,
       updateProfile,
-      isAuthenticated: !!user
+      toggleWishlist,
+      isAuthenticated: !!user,
+      isAdmin: user?.role === 'admin',
     }}>
       {children}
     </AuthContext.Provider>

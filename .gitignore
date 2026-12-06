@@ -23,8 +23,12 @@ node_modules/
 
 # Build outputs - Vercel/Render build these
 frontend/dist/
+frontend/dist-ssr/
 frontend/build/
 backend/dist/
+
+# Local env overrides
+*.local
 
 # Vite cache
 frontend/.vite/

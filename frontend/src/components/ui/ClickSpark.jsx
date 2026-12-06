@@ -109,9 +109,16 @@ const ClickSpark = ({
     sparksRef.current.push(...newSparks);
   }, [sparkCount]);
 
+  // Listen on window when mounted as a pointer-events-none global overlay
+  useEffect(() => {
+    if (children) return;
+    window.addEventListener('click', handleClick);
+    return () => window.removeEventListener('click', handleClick);
+  }, [children, handleClick]);
+
   return (
     <div
-      onClick={handleClick}
+      onClick={children ? handleClick : undefined}
       style={{ position: 'relative', display: 'inline-block', cursor: 'pointer', ...(!children ? { width: '100vw', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 9999, pointerEvents: 'none' } : {}) }}
       className={!children ? "click-spark-canvas" : "click-spark-wrapper"}
     >

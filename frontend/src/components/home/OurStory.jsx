@@ -33,7 +33,7 @@ const OurStory = () => {
               </h2>
               <div className="space-y-6 text-earth-700 text-lg leading-relaxed">
                 <p>
-                  Nestled in the serene landscapes of Maharashtra, AnandVan is more than an agrotourism destination-it's a thriving community built by those who refused to let physical challenges define their limits.
+                  Nestled in the serene landscapes of Warora, Maharashtra, AnandVan is more than a sanctuary—it's a thriving self-reliant community built by those who refused to let physical challenges or social stigma define their limits.
                 </p>
                 <p>
                   Here, residents cultivate organic produce, weave intricate textiles, and construct a life of dignity. By visiting or supporting AnandVan, you aren't just buying a product; you are validating human resilience.

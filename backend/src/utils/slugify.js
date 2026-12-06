@@ -33,4 +33,4 @@ const createUniqueSlug = async (text, Model, excludeId = null) => {
   return slug;
 };
 
-module.exports = { createSlug, createUniqueSlug };
+module.exports = { createUniqueSlug };

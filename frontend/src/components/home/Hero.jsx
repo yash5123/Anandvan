@@ -17,32 +17,32 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="inline-block mb-6 px-6 py-2 rounded-full border border-nature-300 dark:border-nature-700/50 bg-white/40 dark:bg-nature-900/50 backdrop-blur-md shadow-sm"
+              className="inline-block mb-6 px-6 py-2 rounded-full border border-nature-300 bg-white/40 backdrop-blur-md shadow-sm"
             >
-              <span className="text-nature-700 dark:text-nature-200 font-bold tracking-widest text-sm uppercase">
+              <span className="text-nature-700 font-bold tracking-widest text-sm uppercase">
                 A Community of Resilience
               </span>
             </motion.div>
 
             <motion.h1 
-              className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-earth-900 dark:text-nature-50 leading-tight mb-8"
+              className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-earth-900 leading-tight mb-8"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             >
               Beauty Born from <br className="hidden lg:block"/>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-nature-600 to-earth-500 dark:from-nature-300 dark:to-earth-300">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-nature-600 to-earth-500">
                 Unbroken Spirits
               </span>
             </motion.h1>
 
             <motion.p 
-              className="text-lg md:text-xl text-earth-700 dark:text-earth-300 mb-10 max-w-lg leading-relaxed font-medium"
+              className="text-lg md:text-xl text-earth-700 mb-10 max-w-lg leading-relaxed font-medium"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             >
-              Discover premium, <span className="text-nature-600 dark:text-nature-400 font-bold">handcrafted goods</span> created by physically challenged
+              Discover premium, <span className="text-nature-600 font-bold">handcrafted goods</span> created by physically challenged
               artisans. Empower lives while embracing sustainable, organic living in the heart of nature.
             </motion.p>
 
@@ -55,7 +55,7 @@ const Hero = () => {
               <Link to="/shop" className="btn-primary w-full sm:w-auto text-lg px-8 py-4 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
                 Shop the Collection
               </Link>
-              <Link to="/community" className="btn-outline w-full sm:w-auto text-lg px-8 py-4 bg-white/60 dark:bg-nature-900/60 backdrop-blur-md border border-earth-300 hover:bg-white dark:border-nature-700 transition-all">
+              <Link to="/community" className="btn-outline w-full sm:w-auto text-lg px-8 py-4 bg-white/60 backdrop-blur-md border border-earth-300 hover:bg-white transition-all">
                 Meet the Artisans
               </Link>
             </motion.div>
@@ -73,7 +73,7 @@ const Hero = () => {
           <div className="col-span-1 lg:col-span-7 relative hidden lg:block h-[700px] w-full pl-10 z-10 pointer-events-none">
             
             <motion.div 
-              className="absolute top-4 right-0 w-[85%] h-[85%] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-8 border-white dark:border-nature-900 z-10"
+              className="absolute top-4 right-0 w-[85%] h-[85%] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] border-8 border-white z-10"
               initial={{ opacity: 0, x: 80 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
@@ -88,7 +88,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.div 
-              className="absolute bottom-6 left-0 w-[50%] h-[40%] rounded-2xl overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.2)] dark:shadow-[0_15px_30px_rgba(0,0,0,0.6)] border-8 border-earth-50 dark:border-nature-950 z-20"
+              className="absolute bottom-6 left-0 w-[50%] h-[40%] rounded-2xl overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.2)] border-8 border-earth-50 z-20"
               initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
@@ -101,7 +101,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.div
-              className="absolute top-24 -left-4 z-30 bg-white/80 dark:bg-nature-900/80 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/50 dark:border-white/10 flex items-center gap-4 px-6 pointer-events-auto"
+              className="absolute top-24 -left-4 z-30 bg-white/80 backdrop-blur-xl p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 px-6 pointer-events-auto"
               initial={{ opacity: 0, scale: 0.5, rotate: -5 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.8, delay: 0.8, type: "spring" }}
@@ -109,8 +109,8 @@ const Hero = () => {
             >
                <div className="w-12 h-12 bg-nature-500 rounded-full flex items-center justify-center text-white font-bold text-xl drop-shadow-md">✓</div>
                <div className="text-left">
-                 <p className="font-serif font-bold text-earth-900 dark:text-white text-lg">100% Organic</p>
-                 <p className="text-sm font-medium text-earth-600 dark:text-nature-300">Sustainable Practices</p>
+                 <p className="font-serif font-bold text-earth-900 text-lg">100% Organic</p>
+                 <p className="text-sm font-medium text-earth-600">Sustainable Practices</p>
                </div>
             </motion.div>
 
@@ -127,7 +127,7 @@ const Hero = () => {
       </div>
 
       <motion.div 
-        className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-earth-50 dark:from-nature-900 to-transparent z-10 pointer-events-none transition-colors duration-300"
+        className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-earth-50 to-transparent z-10 pointer-events-none transition-colors duration-300"
       />
     </section>
   );

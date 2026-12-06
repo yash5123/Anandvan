@@ -1,11 +1,24 @@
 const router = require('express').Router();
 const { requireAuth } = require('../middleware/auth');
 const { requireAdmin } = require('../middleware/admin');
-const { handleSingleUpload, handleMultipleUpload } = require('../middleware/upload');
-const { validate, productSchema, residentSchema } = require('../utils/validators');
+const { handleMultipleUpload } = require('../middleware/upload');
+const {
+  validate,
+  productSchema,
+  productUpdateSchema,
+  residentSchema,
+  residentUpdateSchema,
+} = require('../utils/validators');
 const { deleteFromCloudinary } = require('../config/cloudinary');
 const { sendEmail } = require('../config/email');
 const { shippingUpdateEmail } = require('../utils/emailTemplates');
+
+const escapeCsvCell = (value) => {
+  const str = String(value ?? '').replace(/[\r\n]+/g, ' ');
+  // Neutralize spreadsheet formula prefixes (=, +, -, @, tab)
+  const safe = /^[=+\-@\t]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
 
 const Resident = require('../models/Resident');
 const Product = require('../models/Product');
@@ -111,37 +124,38 @@ router.post('/residents', handleMultipleUpload('residents'), validate(residentSc
 
 /**
  * PUT /api/admin/residents/:id
- * Update a resident
+ * Update a resident (allowlisted + Joi validated, triggers slug pre-save hook)
  */
-router.put('/residents/:id', handleMultipleUpload('residents'), async (req, res, next) => {
-  try {
-    const updateData = { ...req.body };
+router.put(
+  '/residents/:id',
+  handleMultipleUpload('residents'),
+  validate(residentUpdateSchema),
+  async (req, res, next) => {
+    try {
+      const resident = await Resident.findById(req.params.id);
+      if (!resident) {
+        return res.status(404).json({ success: false, message: 'Resident not found.' });
+      }
 
-    // Parse JSON strings from form-data
-    if (typeof updateData.featured === 'string') updateData.featured = updateData.featured === 'true';
-    if (typeof updateData.age === 'string') updateData.age = Number(updateData.age);
-    if (typeof updateData.yearsAtAnandVan === 'string') updateData.yearsAtAnandVan = Number(updateData.yearsAtAnandVan);
+      const allowedFields = ['name', 'age', 'condition', 'yearsAtAnandVan', 'craftSpecialty', 'bio', 'featured'];
+      for (const field of allowedFields) {
+        if (req.validatedBody[field] !== undefined) {
+          resident[field] = req.validatedBody[field];
+        }
+      }
 
-    if (req.cloudinaryResults?.length > 0) {
-      const newPhotos = req.cloudinaryResults.map((r) => r.url);
-      updateData.$push = { photos: { $each: newPhotos } };
-      delete updateData.photos; // Don't overwrite-append
+      if (req.cloudinaryResults?.length > 0) {
+        const newPhotos = req.cloudinaryResults.map((r) => r.url);
+        resident.photos = [...resident.photos, ...newPhotos];
+      }
+
+      await resident.save();
+      res.json({ success: true, data: resident });
+    } catch (error) {
+      next(error);
     }
-
-    const resident = await Resident.findByIdAndUpdate(req.params.id, updateData, {
-      new: true,
-      runValidators: true,
-    });
-
-    if (!resident) {
-      return res.status(404).json({ success: false, message: 'Resident not found.' });
-    }
-
-    res.json({ success: true, data: resident });
-  } catch (error) {
-    next(error);
   }
-});
+);
 
 /**
  * DELETE /api/admin/residents/:id
@@ -183,39 +197,50 @@ router.post('/products', handleMultipleUpload('products'), validate(productSchem
 
 /**
  * PUT /api/admin/products/:id
- * Update a product
+ * Update a product (allowlisted + Joi validated, triggers slug pre-save hook)
  */
-router.put('/products/:id', handleMultipleUpload('products'), async (req, res, next) => {
-  try {
-    const updateData = { ...req.body };
+router.put(
+  '/products/:id',
+  handleMultipleUpload('products'),
+  validate(productUpdateSchema),
+  async (req, res, next) => {
+    try {
+      const product = await Product.findById(req.params.id);
+      if (!product) {
+        return res.status(404).json({ success: false, message: 'Product not found.' });
+      }
 
-    // Parse JSON strings
-    if (typeof updateData.price === 'string') updateData.price = Number(updateData.price);
-    if (typeof updateData.stock === 'string') updateData.stock = Number(updateData.stock);
-    if (typeof updateData.featured === 'string') updateData.featured = updateData.featured === 'true';
-    if (typeof updateData.colors === 'string') updateData.colors = JSON.parse(updateData.colors);
-    if (typeof updateData.sizes === 'string') updateData.sizes = JSON.parse(updateData.sizes);
+      const allowedFields = [
+        'name',
+        'description',
+        'price',
+        'category',
+        'fabric',
+        'colors',
+        'sizes',
+        'madeBy',
+        'stock',
+        'featured',
+      ];
+      for (const field of allowedFields) {
+        if (req.validatedBody[field] !== undefined) {
+          product[field] = req.validatedBody[field];
+        }
+      }
 
-    if (req.cloudinaryResults?.length > 0) {
-      const newImages = req.cloudinaryResults.map((r) => r.url);
-      updateData.$push = { images: { $each: newImages } };
-      delete updateData.images;
+      if (req.cloudinaryResults?.length > 0) {
+        const newImages = req.cloudinaryResults.map((r) => r.url);
+        product.images = [...product.images, ...newImages];
+      }
+
+      await product.save();
+      const populated = await Product.findById(product._id).populate('madeBy', 'name slug');
+      res.json({ success: true, data: populated });
+    } catch (error) {
+      next(error);
     }
-
-    const product = await Product.findByIdAndUpdate(req.params.id, updateData, {
-      new: true,
-      runValidators: true,
-    }).populate('madeBy', 'name slug');
-
-    if (!product) {
-      return res.status(404).json({ success: false, message: 'Product not found.' });
-    }
-
-    res.json({ success: true, data: product });
-  } catch (error) {
-    next(error);
   }
-});
+);
 
 /**
  * DELETE /api/admin/products/:id
@@ -259,7 +284,17 @@ router.get('/donations', async (req, res, next) => {
           const name = d.donor?.name || d.guestDonor?.name || 'Anonymous';
           const email = d.donor?.email || d.guestDonor?.email || '';
           const date = new Date(d.createdAt).toISOString().split('T')[0];
-          return `${date},"${name}","${email}",${d.amount},${d.cause},${d.frequency},${d.transactionId || ''},${d.isPublic},"${d.message || ''}"`;
+          return [
+            date,
+            escapeCsvCell(name),
+            escapeCsvCell(email),
+            d.amount,
+            escapeCsvCell(d.cause),
+            escapeCsvCell(d.frequency),
+            escapeCsvCell(d.transactionId || ''),
+            d.isPublic,
+            escapeCsvCell(d.message || ''),
+          ].join(',');
         })
         .join('\n');
 

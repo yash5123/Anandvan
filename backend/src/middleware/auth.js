@@ -51,34 +51,6 @@ const requireAuth = async (req, res, next) => {
 };
 
 /**
- * Optional authentication middleware.
- * Same as requireAuth but doesn't block if no token found.
- * Useful for guest checkout / anonymous browsing with personalization.
- */
-const optionalAuth = async (req, res, next) => {
-  try {
-    let token;
-
-    if (req.cookies?.token) {
-      token = req.cookies.token;
-    } else if (req.headers.authorization?.startsWith('Bearer ')) {
-      token = req.headers.authorization.split(' ')[1];
-    }
-
-    if (token) {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      const user = await User.findById(decoded.id).select('-__v');
-      if (user) req.user = user;
-    }
-
-    next();
-  } catch {
-    // Silently continue - user just isn't authenticated
-    next();
-  }
-};
-
-/**
  * Generate JWT token for a user
  */
 const generateToken = (userId) => {
@@ -102,4 +74,4 @@ const setTokenCookie = (res, token) => {
   });
 };
 
-module.exports = { requireAuth, optionalAuth, generateToken, setTokenCookie };
+module.exports = { requireAuth, generateToken, setTokenCookie };

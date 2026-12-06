@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, X, Play, Activity } from 'lucide-react';
+import { Heart, X, Play, Activity, Award, Sparkles } from 'lucide-react';
 import AnimatedContent from '../components/ui/AnimatedContent';
+import api from '../api/axios';
 
 const residentStories = [
   {
@@ -34,32 +35,85 @@ const residentStories = [
   }
 ];
 
-const galleryImages = [
-  { id: 1, src: "/images/gallery/1.jpg", span: "row-span-2 col-span-2" },
-  { id: 2, src: "/images/gallery/2.jpg", span: "col-span-1" },
-  { id: 3, src: "/images/gallery/3.jpg", span: "col-span-1" },
-  { id: 4, src: "/images/gallery/4.jpg", span: "col-span-2" },
-  { id: 5, src: "/images/gallery/5.jpg", span: "col-span-1" },
-  { id: 6, src: "/images/gallery/6.jpg", span: "col-span-1" },
-  { id: 7, src: "/images/gallery/IMG_3701.JPG.jpeg", span: "row-span-2 col-span-2" },
-  { id: 8, src: "/images/gallery/IMG_3696.JPG.jpeg", span: "col-span-1" },
-  { id: 9, src: "/images/gallery/IMG_3698.JPG.jpeg", span: "col-span-1" },
-  { id: 10, src: "/images/gallery/IMG_3700.JPG.jpeg", span: "col-span-2 row-span-2" },
-  { id: 11, src: "/images/gallery/IMG_3703.JPG.jpeg", span: "col-span-1 row-span-2" },
-  { id: 12, src: "/images/gallery/IMG_3705.JPG.jpeg", span: "col-span-1" },
+const localGalleryFallback = [
+  { id: 1, src: "/images/gallery/1.jpg", category: "Crafting", span: "row-span-2 col-span-2" },
+  { id: 2, src: "/images/gallery/2.jpg", category: "Farm Life", span: "col-span-1" },
+  { id: 3, src: "/images/gallery/3.jpg", category: "Daily Life", span: "col-span-1" },
+  { id: 4, src: "/images/gallery/4.jpg", category: "Crafting", span: "col-span-2" },
+  { id: 5, src: "/images/gallery/5.jpg", category: "Farm Life", span: "col-span-1" },
+  { id: 6, src: "/images/gallery/6.jpg", category: "Celebrations", span: "col-span-1" },
+  { id: 7, src: "/images/gallery/IMG_3701.JPG.jpeg", category: "Crafting", span: "row-span-2 col-span-2" },
+  { id: 8, src: "/images/gallery/IMG_3696.JPG.jpeg", category: "Daily Life", span: "col-span-1" },
+  { id: 9, src: "/images/gallery/IMG_3698.JPG.jpeg", category: "Crafting", span: "col-span-1" },
+  { id: 10, src: "/images/gallery/IMG_3700.JPG.jpeg", category: "Farm Life", span: "col-span-2 row-span-2" },
+  { id: 11, src: "/images/gallery/IMG_3703.JPG.jpeg", category: "Daily Life", span: "col-span-1 row-span-2" },
+  { id: 12, src: "/images/gallery/IMG_3705.JPG.jpeg", category: "Crafting", span: "col-span-1" },
 ];
+
+const bentoSpans = [
+  'row-span-2 col-span-2',
+  'col-span-1',
+  'col-span-1',
+  'col-span-2',
+  'col-span-1',
+  'col-span-1',
+];
+
+const galleryCategories = ['All', 'Farm Life', 'Crafting', 'Celebrations', 'Daily Life'];
 
 const Community = () => {
   const [activeTab, setActiveTab] = useState('directory');
   const [selectedMedia, setSelectedMedia] = useState(null);
+  const [residents, setResidents] = useState([]);
+  const [galleryItems, setGalleryItems] = useState(localGalleryFallback);
+  const [galleryCategory, setGalleryCategory] = useState('All');
+
+  useEffect(() => {
+    const loadCommunityData = async () => {
+      try {
+        const [resResult, galResult] = await Promise.allSettled([
+          api.get('/residents?limit=20'),
+          api.get('/gallery?limit=30'),
+        ]);
+
+        if (resResult.status === 'fulfilled' && resResult.value.data?.success) {
+          setResidents(resResult.value.data.data || []);
+        }
+
+        if (
+          galResult.status === 'fulfilled' &&
+          galResult.value.data?.success &&
+          galResult.value.data.data?.length > 0
+        ) {
+          const remoteItems = galResult.value.data.data.map((item, idx) => ({
+            id: item._id,
+            src: item.imageUrl,
+            caption: item.caption,
+            category: item.category,
+            span: bentoSpans[idx % bentoSpans.length],
+          }));
+          setGalleryItems([...localGalleryFallback, ...remoteItems]);
+        }
+      } catch {
+        // Keep local fallback assets if offline
+      }
+    };
+
+    loadCommunityData();
+  }, []);
+
+  const visibleGallery =
+    galleryCategory === 'All'
+      ? galleryItems
+      : galleryItems.filter((img) => img.category === galleryCategory);
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50 transition-colors duration-300">
 
       <div className="text-center max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <AnimatedContent direction="up">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Our Family</h1>
-          <p className="text-xl text-earth-600 dark:text-nature-200 leading-relaxed transition-colors duration-300">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 mb-6">Our Family</h1>
+          <p className="text-xl text-earth-600 leading-relaxed">
             Meet the resilient hearts uniting under the AnandVan canopy.
             Every face is a story of triumph, every skill a testament to human potential.
           </p>
@@ -67,12 +121,12 @@ const Community = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-center">
-        <div className="bg-earth-200/50 dark:bg-nature-800/50 p-1 rounded-full inline-flex transition-colors duration-300">
+        <div className="bg-earth-200/50 p-1 rounded-full inline-flex">
           <button
             onClick={() => setActiveTab('directory')}
             className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${activeTab === 'directory'
-                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105'
-                : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
+                ? 'bg-white text-nature-700 shadow-md transform scale-105'
+                : 'text-earth-600 hover:text-earth-900'
               }`}
           >
             Resident Stories
@@ -80,8 +134,8 @@ const Community = () => {
           <button
             onClick={() => setActiveTab('gallery')}
             className={`px-8 py-3 rounded-full font-bold text-sm transition-all ${activeTab === 'gallery'
-                ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-50 shadow-md transform scale-105'
-                : 'text-earth-600 dark:text-nature-400 hover:text-earth-900 dark:hover:text-nature-100'
+                ? 'bg-white text-nature-700 shadow-md transform scale-105'
+                : 'text-earth-600 hover:text-earth-900'
               }`}
           >
             Photo Gallery
@@ -113,7 +167,7 @@ const Community = () => {
                       className={`flex flex-col md:flex-row gap-8 lg:gap-16 items-center ${isEven ? '' : 'md:flex-row-reverse'}`}
                     >
                       <div
-                        className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 dark:border-nature-700/60 cursor-pointer"
+                        className="w-full md:w-1/2 relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 cursor-pointer"
                         onClick={() => setSelectedMedia({ type: 'video', ...story })}
                       >
                         <div className="aspect-[4/3] w-full relative">
@@ -136,35 +190,35 @@ const Community = () => {
 
                       <div className="w-full md:w-1/2 flex flex-col justify-center space-y-8">
                         <div className="space-y-2">
-                          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-earth-900 dark:text-nature-50">
+                          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-earth-900">
                             {story.title}
                           </h2>
                           <div className="h-1 w-20 bg-nature-500 rounded-full"></div>
                         </div>
 
                         <div className="space-y-6">
-                          <div className="bg-white/60 dark:bg-nature-800/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+                          <div className="bg-white/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
                             <div className="absolute top-0 left-0 w-1.5 h-full bg-earth-500"></div>
-                            <h3 className="text-xl font-bold text-earth-800 dark:text-nature-100 flex items-center gap-3 mb-3">
-                              <span className="p-2 bg-earth-100 dark:bg-earth-800 rounded-xl text-earth-600 dark:text-earth-300">
+                            <h3 className="text-xl font-bold text-earth-800 flex items-center gap-3 mb-3">
+                              <span className="p-2 bg-earth-100 rounded-xl text-earth-600">
                                 <Heart className="w-5 h-5" />
                               </span>
                               The Struggle
                             </h3>
-                            <p className="text-earth-600 dark:text-nature-300 leading-relaxed text-base md:text-lg">
+                            <p className="text-earth-600 leading-relaxed text-base md:text-lg">
                               {story.struggle}
                             </p>
                           </div>
 
-                          <div className="bg-white/60 dark:bg-nature-800/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+                          <div className="bg-white/60 p-6 md:p-8 rounded-3xl glass-panel relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
                             <div className="absolute top-0 left-0 w-1.5 h-full bg-nature-500"></div>
-                            <h3 className="text-xl font-bold text-earth-800 dark:text-nature-100 flex items-center gap-3 mb-3">
-                              <span className="p-2 bg-nature-100 dark:bg-nature-700 rounded-xl text-nature-600 dark:text-nature-300">
+                            <h3 className="text-xl font-bold text-earth-800 flex items-center gap-3 mb-3">
+                              <span className="p-2 bg-nature-100 rounded-xl text-nature-600">
                                 <Activity className="w-5 h-5" />
                               </span>
                               The Process
                             </h3>
-                            <p className="text-earth-600 dark:text-nature-300 leading-relaxed text-base md:text-lg">
+                            <p className="text-earth-600 leading-relaxed text-base md:text-lg">
                               {story.process}
                             </p>
                           </div>
@@ -174,6 +228,48 @@ const Community = () => {
                   );
                 })}
               </div>
+
+              {residents.length > 0 && (
+                <div className="mt-20 pt-16 border-t border-earth-200">
+                  <div className="text-center max-w-2xl mx-auto mb-12">
+                    <span className="text-nature-600 font-bold tracking-widest uppercase text-xs mb-2 inline-flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5" /> Master Artisans
+                    </span>
+                    <h2 className="font-serif text-3xl md:text-4xl font-bold text-earth-900">
+                      Meet Our Resident Makers
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {residents.map((resident) => (
+                      <div key={resident._id} className="glass-card bg-white/75 p-6 rounded-2xl flex flex-col">
+                        <div className="flex items-center gap-4 mb-4">
+                          <img
+                            src={resident.photos?.[0] || '/images/gallery/1.jpg'}
+                            alt={resident.name}
+                            className="w-16 h-16 rounded-full object-cover border-2 border-nature-200"
+                          />
+                          <div>
+                            <h3 className="font-serif text-xl font-bold text-earth-900">{resident.name}</h3>
+                            <p className="text-sm font-medium text-nature-700 flex items-center gap-1">
+                              <Award className="w-3.5 h-3.5" /> {resident.craftSpecialty}
+                            </p>
+                            <p className="text-xs text-earth-500">
+                              Age {resident.age} · {resident.yearsAtAnandVan} yrs at AnandVan
+                            </p>
+                          </div>
+                        </div>
+                        <p className="text-xs font-semibold text-earth-700 bg-earth-100/80 px-3 py-1.5 rounded-lg mb-3">
+                          {resident.condition}
+                        </p>
+                        <p className="text-sm text-earth-600 leading-relaxed flex-grow">
+                          {resident.bio}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -185,23 +281,42 @@ const Community = () => {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
+              <div className="flex flex-wrap justify-center gap-2 mb-8">
+                {galleryCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setGalleryCategory(cat)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                      galleryCategory === cat
+                        ? 'bg-nature-600 text-white shadow-sm'
+                        : 'bg-white text-earth-600 hover:bg-nature-50'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
-                {galleryImages.map((img, idx) => (
+                {visibleGallery.map((img, idx) => (
                   <motion.div
                     key={img.id}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className={`rounded-2xl overflow-hidden group relative cursor-pointer ${img.span}`}
+                    transition={{ delay: Math.min(idx * 0.05, 0.4) }}
+                    className={`rounded-2xl overflow-hidden group relative cursor-pointer ${img.span || 'col-span-1'}`}
                     onClick={() => setSelectedMedia({ type: 'image', ...img })}
                   >
                     <img
                       src={img.src}
-                      alt="Gallery"
+                      alt={img.caption || 'Gallery'}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-earth-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-earth-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
                       <Heart className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-500 delay-100" />
+                      {img.caption && (
+                        <p className="text-white text-xs mt-2 line-clamp-2">{img.caption}</p>
+                      )}
                     </div>
                   </motion.div>
                 ))}
@@ -248,7 +363,7 @@ const Community = () => {
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
                 src={selectedMedia.src}
-                alt="Expanded Frame"
+                alt={selectedMedia.caption || 'Expanded Frame'}
                 className="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain"
                 onClick={(e) => e.stopPropagation()}
               />

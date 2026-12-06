@@ -10,6 +10,7 @@ import Donate from './pages/Donate';
 import Community from './pages/Community';
 import About from './pages/About';
 import Dashboard from './pages/Dashboard';
+import Admin from './pages/Admin';
 import Login from './pages/Login';
 import Welcome from './pages/Welcome';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -36,14 +37,13 @@ function App() {
         onClose={() => setIsCartOpen(false)} 
       />
 
-      <div className="flex flex-col min-h-screen bg-earth-50 text-earth-900 dark:bg-nature-900 dark:text-earth-50 selection:bg-nature-500 selection:text-white dark:selection:bg-nature-400 dark:selection:text-earth-900 transition-colors duration-300">
+      <div className="flex flex-col min-h-screen bg-earth-50 text-earth-900 selection:bg-nature-500 selection:text-white transition-colors duration-300">
         <Navbar onCartClick={() => setIsCartOpen(true)} />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:id" element={<ProductDetail />} />
-            <Route path="/shop/:id" element={<ProductDetail />} />
             <Route path="/donate" element={<Donate />} />
             <Route path="/community" element={<Community />} />
             <Route path="/about" element={<About />} />
@@ -54,6 +54,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin" 
+              element={
+                <ProtectedRoute requireAdmin>
+                  <Admin />
                 </ProtectedRoute>
               } 
             />

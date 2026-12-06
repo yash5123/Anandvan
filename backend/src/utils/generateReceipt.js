@@ -15,7 +15,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
         margin: 50,
         info: {
           Title: `AnandVan Donation Receipt - ${donation._id}`,
-          Author: 'AnandVan Agrotourism & Organic Farm Resort',
+          Author: 'AnandVan — Maharogi Sewa Samiti, Warora',
         },
       });
 
@@ -30,8 +30,8 @@ const generateReceipt = (donation, donorName, donorEmail) => {
 
       //  Header 
       doc.fontSize(24).fillColor(dark).text('AnandVan', { align: 'center' });
-      doc.fontSize(10).fillColor('#666').text('Agrotourism & Organic Farm Resort', { align: 'center' });
-      doc.fontSize(9).text('Nagpur, Maharashtra, India', { align: 'center' });
+      doc.fontSize(10).fillColor('#666').text('Maharogi Sewa Samiti · Artisan Community', { align: 'center' });
+      doc.fontSize(9).text('At & Post Anandwan 442914, Warora, Chandrapur, Maharashtra, India', { align: 'center' });
       doc.moveDown(0.5);
 
       // Divider
@@ -95,7 +95,7 @@ const generateReceipt = (donation, donorName, donorEmail) => {
 
       doc.fontSize(9).fillColor('#666').text(
         'This receipt is issued for the purpose of claiming deduction under Section 80G of the Income Tax Act, 1961. ' +
-        'AnandVan Agrotourism & Organic Farm Resort is a registered charitable organization. ' +
+        'AnandVan (Maharogi Sewa Samiti, Warora) is a registered charitable organization. ' +
         'This is a computer-generated receipt and does not require a physical signature.',
         50,
         doc.y,

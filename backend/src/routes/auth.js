@@ -1,9 +1,25 @@
+const crypto = require('crypto');
 const router = require('express').Router();
 const passport = require('passport');
+const User = require('../models/User');
 const { requireAuth, generateToken, setTokenCookie } = require('../middleware/auth');
 const { authLimiter } = require('../middleware/rateLimiter');
 const { sendEmail } = require('../config/email');
 const { welcomeEmail } = require('../utils/emailTemplates');
+
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+
+const serializeUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  photo: user.photo,
+  phone: user.phone,
+  city: user.city,
+  role: user.role,
+  wishlist: (user.wishlist || []).map((id) => id.toString()),
+  createdAt: user.createdAt,
+});
 
 // Apply rate limiter to all auth routes
 router.use(authLimiter);
@@ -22,18 +38,27 @@ router.get(
 
 /**
  * GET /api/auth/google/callback
- * Handle Google OAuth callback
+ * Handle Google OAuth callback using a short-lived single-use exchange code
  */
 router.get(
   '/google/callback',
   passport.authenticate('google', {
     session: false,
-    failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=auth_failed`,
+    failureRedirect: `${FRONTEND_URL}/login?error=auth_failed`,
   }),
   async (req, res) => {
     try {
       const token = generateToken(req.user._id);
       setTokenCookie(res, token);
+
+      // Generate a short-lived, single-use code instead of placing the JWT in the URL
+      const exchangeCode = crypto.randomBytes(32).toString('hex');
+      const authCodeHash = crypto.createHash('sha256').update(exchangeCode).digest('hex');
+
+      await User.findByIdAndUpdate(req.user._id, {
+        authCodeHash,
+        authCodeExpires: new Date(Date.now() + 2 * 60 * 1000),
+      });
 
       // Send welcome email for new users (created in last 10 seconds)
       const isNewUser = Date.now() - new Date(req.user.createdAt).getTime() < 10000;
@@ -42,18 +67,56 @@ router.get(
         sendEmail({ to: req.user.email, ...email }); // fire and forget
       }
 
-      // Redirect to frontend with success, passing token via URL to bypass Safari cross-origin cookie drops
-      const redirectUrl = isNewUser
-        ? `${process.env.FRONTEND_URL || 'http://localhost:5173'}/welcome?token=${token}`
-        : `${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard?token=${token}`;
-
-      res.redirect(redirectUrl);
+      const redirectPath = isNewUser ? '/welcome' : '/dashboard';
+      res.redirect(`${FRONTEND_URL}${redirectPath}?code=${exchangeCode}`);
     } catch (error) {
       console.error('Auth callback error:', error);
-      res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=server_error`);
+      res.redirect(`${FRONTEND_URL}/login?error=server_error`);
     }
   }
 );
+
+/**
+ * POST /api/auth/exchange
+ * Exchange a short-lived single-use OAuth code for a session token + user profile
+ */
+router.post('/exchange', async (req, res, next) => {
+  try {
+    const { code } = req.body;
+    if (!code || typeof code !== 'string') {
+      return res.status(400).json({ success: false, message: 'Authorization code is required.' });
+    }
+
+    const authCodeHash = crypto.createHash('sha256').update(code).digest('hex');
+    const user = await User.findOneAndUpdate(
+      {
+        authCodeHash,
+        authCodeExpires: { $gt: new Date() },
+      },
+      {
+        $unset: { authCodeHash: 1, authCodeExpires: 1 },
+      },
+      { new: true }
+    ).select('-__v');
+
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Invalid or expired authorization code.' });
+    }
+
+    const token = generateToken(user._id);
+    setTokenCookie(res, token);
+
+    res.json({
+      success: true,
+      data: {
+        token,
+        user: serializeUser(user),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 /**
  * GET /api/auth/me
@@ -62,16 +125,7 @@ router.get(
 router.get('/me', requireAuth, (req, res) => {
   res.json({
     success: true,
-    data: {
-      id: req.user._id,
-      name: req.user.name,
-      email: req.user.email,
-      photo: req.user.photo,
-      phone: req.user.phone,
-      city: req.user.city,
-      role: req.user.role,
-      createdAt: req.user.createdAt,
-    },
+    data: serializeUser(req.user),
   });
 });
 

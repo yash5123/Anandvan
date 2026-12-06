@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
+import { detectUserLocation } from '../../utils/geolocation';
 
 const CartDrawer = ({ isOpen, onClose }) => {
   const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
@@ -14,50 +15,27 @@ const CartDrawer = ({ isOpen, onClose }) => {
   const [locating, setLocating] = useState(false);
 
   // Detect location using browser GPS + reverse geocoding
-  const handleDetectLocation = () => {
-    if (!navigator.geolocation) {
-      toast.error('Geolocation is not supported by your browser.');
-      return;
-    }
+  const handleDetectLocation = async () => {
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords }) => {
-        try {
-          const res = await fetch(
-            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`
-          );
-          const data = await res.json();
-          const city = data.city || data.locality || '';
-          const state = data.principalSubdivision || '';
-          const pincode = data.postcode || '';
-          setFormData(prev => ({
-            ...prev,
-            ...(city && { city }),
-            ...(state && { state }),
-            ...(pincode && { pincode }),
-          }));
-          const detected = [city, state, pincode].filter(Boolean).join(', ');
-          if (detected) {
-            toast.success(`Detected: ${detected}`);
-          } else {
-            toast.error('Could not detect location details. Please fill manually.');
-          }
-        } catch {
-          toast.error('Failed to fetch location. Please try again.');
-        } finally {
-          setLocating(false);
-        }
-      },
-      (err) => {
-        setLocating(false);
-        if (err.code === err.PERMISSION_DENIED) {
-          toast.error('Location access denied. Please allow it in browser settings.');
-        } else {
-          toast.error('Could not get your location.');
-        }
-      },
-      { timeout: 10000, maximumAge: 60000 }
-    );
+    try {
+      const { city, state, pincode } = await detectUserLocation();
+      setFormData(prev => ({
+        ...prev,
+        ...(city && { city }),
+        ...(state && { state }),
+        ...(pincode && { pincode }),
+      }));
+      const detected = [city, state, pincode].filter(Boolean).join(', ');
+      if (detected) {
+        toast.success(`Detected: ${detected}`);
+      } else {
+        toast.error('Could not detect location details. Please fill manually.');
+      }
+    } catch (err) {
+      toast.error(err.message || 'Could not get your location.');
+    } finally {
+      setLocating(false);
+    }
   };
   
   const [formData, setFormData] = useState({
@@ -87,17 +65,33 @@ const CartDrawer = ({ isOpen, onClose }) => {
 
   const handleCheckoutSubmit = async (e) => {
     e.preventDefault();
+
+    const validItems = cartItems.filter((item) => /^[a-f\d]{24}$/i.test(item.id || ''));
+    if (validItems.length !== cartItems.length) {
+      toast.error('Some items in your cart are outdated. Please re-add them from the shop.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       const response = await api.post('/orders/cod', {
-        items: cartItems,
-        address: formData,
-        total: cartTotal,
+        items: validItems.map((item) => ({
+          product: item.id,
+          quantity: item.quantity,
+        })),
+        address: {
+          fullName: formData.name,
+          line1: formData.address,
+          city: formData.city,
+          state: formData.state,
+          pincode: formData.pincode,
+          phone: formData.phone,
+        },
       });
 
       if (response.data.success) {
-        setOrderId(`AV-${response.data.data.orderId}`);
+        setOrderId(`AV-${String(response.data.data.orderId).padStart(4, '0')}`);
         clearCart();
         setView('success');
         toast.success('Order placed successfully!');

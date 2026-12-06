@@ -1,5 +1,16 @@
 const mongoose = require('mongoose');
-const slugify = require('slugify');
+const { createUniqueSlug } = require('../utils/slugify');
+
+const PRODUCT_CATEGORIES = [
+  'Sarees',
+  'Kurtas & Kurtis',
+  'Shawls & Dupattas',
+  "Kids' Wear",
+  'Accessories',
+  'Home',
+  'Cloth Painting',
+  'Clothing',
+];
 
 const productSchema = new mongoose.Schema(
   {
@@ -20,7 +31,7 @@ const productSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Sarees', 'Kurtas & Kurtis', 'Shawls & Dupattas', "Kids' Wear", 'Accessories'],
+      enum: PRODUCT_CATEGORIES,
     },
     fabric: {
       type: String,
@@ -65,24 +76,10 @@ const productSchema = new mongoose.Schema(
   }
 );
 
-// Auto-generate slug before save
-productSchema.pre('save', function (next) {
-  if (this.isModified('name') || !this.slug) {
-    this.slug = slugify(this.name, { lower: true, strict: true });
-  }
-  next();
-});
-
-// Ensure slug uniqueness
+// Auto-generate unique slug when name changes or slug is missing
 productSchema.pre('save', async function (next) {
-  if (this.isModified('slug') || this.isNew) {
-    const existing = await this.constructor.findOne({
-      slug: this.slug,
-      _id: { $ne: this._id },
-    });
-    if (existing) {
-      this.slug = `${this.slug}-${Date.now().toString(36)}`;
-    }
+  if (this.isModified('name') || !this.slug) {
+    this.slug = await createUniqueSlug(this.name, this.constructor, this._id);
   }
   next();
 });
@@ -94,3 +91,4 @@ productSchema.index({ madeBy: 1 });
 productSchema.index({ price: 1 });
 
 module.exports = mongoose.model('Product', productSchema);
+module.exports.PRODUCT_CATEGORIES = PRODUCT_CATEGORIES;

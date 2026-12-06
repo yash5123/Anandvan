@@ -13,11 +13,15 @@ const impactAreas = [
   { icon: Leaf, title: "Raw Materials", desc: "Funds seeds, threads, wood, and other supplies for our artisan and farming projects." }
 ];
 
+const DONATION_CAUSES = ['Any', 'Healthcare', 'Education', 'General'];
+
 const Donate = () => {
-  const { isAuthenticated, loginWithGoogle } = useAuth();
+  const { user, isAuthenticated, loginWithGoogle } = useAuth();
   const [amount, setAmount] = useState(1000);
   const [customAmount, setCustomAmount] = useState("");
   const [type, setType] = useState('one-time'); // one-time or monthly
+  const [cause, setCause] = useState('Any');
+  const [isPublic, setIsPublic] = useState(true);
   
   const presetAmounts = [500, 1000, 2000, 5000];
 
@@ -39,6 +43,7 @@ const Donate = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [supporters, setSupporters] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([]);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
@@ -46,11 +51,26 @@ const Donate = () => {
 
   const [isLoginGateOpen, setIsLoginGateOpen] = useState(false);
 
+  useEffect(() => {
+    if (user) {
+      const parts = (user.name || '').trim().split(/\s+/);
+      setFirstName(prev => prev || parts[0] || '');
+      setLastName(prev => prev || parts.slice(1).join(' ') || '');
+      setEmail(prev => prev || user.email || '');
+    }
+  }, [user]);
+
   const fetchSupporters = async () => {
     try {
-      const { data } = await api.get('/donations/leaderboard?limit=5');
-      if (data.success) {
-        setSupporters(data.data);
+      const [recentRes, boardRes] = await Promise.all([
+        api.get('/donations/leaderboard?limit=3&sort=recent'),
+        api.get('/donations/leaderboard?limit=50&sort=amount'),
+      ]);
+      if (recentRes.data.success) {
+        setSupporters(recentRes.data.data);
+      }
+      if (boardRes.data.success) {
+        setLeaderboard(boardRes.data.data);
       }
     } catch (error) {
       console.error('Failed to fetch leaderboard:', error);
@@ -83,13 +103,14 @@ const Donate = () => {
 
     setIsSubmitting(true);
     try {
-      const fullName = `${firstName} ${lastName}`.trim() || 'Anonymous';
+      const fullName = `${firstName} ${lastName}`.trim() || user?.name || 'Anonymous';
       const payload = {
         amount,
-        cause: 'General',
+        cause,
         frequency: type,
         name: fullName,
-        email,
+        email: email.trim() || user?.email || '',
+        isPublic,
         message
       };
 
@@ -99,34 +120,33 @@ const Donate = () => {
         setLatestDonation({
           name: fullName,
           amount,
+          cause,
+          transactionId: res.data.data?.transactionId,
           message: "Your generosity seeds hope and nurtures lives! 🌟"
         });
         setIsSuccessOpen(true);
-        // Reset form slightly
-        setFirstName('');
-        setLastName('');
-        setEmail('');
         setMessage('');
-        fetchSupporters(); // update leaderboard
+        fetchSupporters();
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Donation failed. Please try again.');
+      const data = err.response?.data;
+      toast.error(data?.errors?.join(', ') || data?.message || 'Donation failed. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50 transition-colors duration-300">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="text-center max-w-3xl mx-auto">
           <AnimatedContent direction="up">
-            <span className="text-nature-600 dark:text-nature-400 font-bold tracking-widest uppercase mb-4 block transition-colors duration-300">
+            <span className="text-nature-600 font-bold tracking-widest uppercase mb-4 block transition-colors duration-300">
               Support Our Mission
             </span>
-            <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Empower Lives, <br/>Restore Dignity</h1>
-            <p className="text-xl text-earth-600 dark:text-nature-300 transition-colors duration-300">
+            <h1 className="font-serif text-5xl md:text-6xl font-bold text-earth-900 mb-6 transition-colors duration-300">Empower Lives, <br/>Restore Dignity</h1>
+            <p className="text-xl text-earth-600 transition-colors duration-300">
               Your contribution directly builds homes, funds medical treatments, and provides the raw materials our residents need to become self-reliant.
             </p>
           </AnimatedContent>
@@ -138,19 +158,19 @@ const Donate = () => {
           
           <div className="lg:col-span-7">
             <BorderGlow>
-              <div className="bg-white/80 dark:bg-nature-900/80 backdrop-blur-xl rounded-2xl p-8 shadow-xl transition-colors duration-300">
-                <h3 className="font-serif text-2xl font-bold text-earth-900 dark:text-nature-50 mb-6 transition-colors duration-300">Choose Your Impact</h3>
+              <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-8 shadow-xl transition-colors duration-300">
+                <h3 className="font-serif text-2xl font-bold text-earth-900 mb-6 transition-colors duration-300">Choose Your Impact</h3>
                 
-                <div className="flex p-1 bg-earth-100 dark:bg-nature-800 rounded-lg mb-8 transition-colors duration-300">
+                <div className="flex p-1 bg-earth-100 rounded-lg mb-8 transition-colors duration-300">
                   <button 
                     onClick={() => setType('one-time')}
-                    className={`flex-1 py-3 text-sm font-bold rounded-md transition-all ${type === 'one-time' ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-100 shadow-sm' : 'text-earth-600 dark:text-nature-400 hover:text-earth-800 dark:hover:text-nature-200'}`}
+                    className={`flex-1 py-3 text-sm font-bold rounded-md transition-all ${type === 'one-time' ? 'bg-white text-nature-700 shadow-sm' : 'text-earth-600 hover:text-earth-800'}`}
                   >
                     Give Once
                   </button>
                   <button 
                     onClick={() => setType('monthly')}
-                    className={`flex-1 py-3 text-sm font-bold rounded-md transition-all ${type === 'monthly' ? 'bg-white dark:bg-nature-700 text-nature-700 dark:text-nature-100 shadow-sm' : 'text-earth-600 dark:text-nature-400 hover:text-earth-800 dark:hover:text-nature-200'}`}
+                    className={`flex-1 py-3 text-sm font-bold rounded-md transition-all ${type === 'monthly' ? 'bg-white text-nature-700 shadow-sm' : 'text-earth-600 hover:text-earth-800'}`}
                   >
                     Monthly
                   </button>
@@ -163,8 +183,8 @@ const Donate = () => {
                       onClick={() => handlePresetClick(preset)}
                       className={`py-4 rounded-xl font-bold text-lg border-2 transition-all ${
                         amount === preset && !customAmount
-                          ? 'border-nature-500 bg-nature-50 dark:bg-nature-800/80 text-nature-700 dark:text-nature-200'
-                          : 'border-earth-200 dark:border-nature-700 text-earth-700 dark:text-nature-300 hover:border-nature-300 dark:hover:border-nature-500'
+                          ? 'border-nature-500 bg-nature-50 text-nature-700'
+                          : 'border-earth-200 text-earth-700 hover:border-nature-300'
                       }`}
                     >
                       ₹{preset}
@@ -174,14 +194,34 @@ const Donate = () => {
 
                 <div className="mb-8">
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-earth-500 dark:text-nature-400 font-bold text-xl">₹</span>
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-earth-500 font-bold text-xl">₹</span>
                     <input 
                       type="text" 
                       placeholder="Custom Amount"
                       value={customAmount}
                       onChange={handleCustomChange}
-                      className="w-full pl-10 pr-4 py-4 rounded-xl border border-earth-200 dark:border-nature-700 bg-white dark:bg-nature-800 focus:border-nature-500 dark:focus:border-nature-400 focus:ring-2 focus:ring-nature-200 outline-none transition-all text-lg font-bold text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500"
+                      className="w-full pl-10 pr-4 py-4 rounded-xl border border-earth-200 bg-white focus:border-nature-500 focus:ring-2 focus:ring-nature-200 outline-none transition-all text-lg font-bold text-earth-900 placeholder:text-earth-400"
                     />
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-earth-700 mb-2">Direct Your Gift (Cause)</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {DONATION_CAUSES.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setCause(item)}
+                        className={`py-2 px-3 rounded-lg text-sm font-semibold border transition-all ${
+                          cause === item
+                            ? 'border-nature-500 bg-nature-50 text-nature-700'
+                            : 'border-earth-200 text-earth-600 hover:border-nature-300'
+                        }`}
+                      >
+                        {item === 'Any' ? 'Where Needed' : item}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -192,14 +232,14 @@ const Donate = () => {
                       placeholder="First Name (Optional)" 
                       value={firstName}
                       onChange={e => setFirstName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                      className="w-full px-4 py-3 rounded-lg bg-earth-50 border border-earth-200 text-earth-900 placeholder:text-earth-400 focus:outline-none focus:border-nature-400 transition-colors" 
                     />
                     <input 
                       type="text" 
                       placeholder="Last Name" 
                       value={lastName}
                       onChange={e => setLastName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                      className="w-full px-4 py-3 rounded-lg bg-earth-50 border border-earth-200 text-earth-900 placeholder:text-earth-400 focus:outline-none focus:border-nature-400 transition-colors" 
                     />
                   </div>
                   <input 
@@ -207,19 +247,28 @@ const Donate = () => {
                     placeholder="Email Address (Optional)" 
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors" 
+                    className="w-full px-4 py-3 rounded-lg bg-earth-50 border border-earth-200 text-earth-900 placeholder:text-earth-400 focus:outline-none focus:border-nature-400 transition-colors" 
                   />
                   <textarea 
                     placeholder="Leave a message of support... (Optional)" 
                     value={message}
                     onChange={e => setMessage(e.target.value)}
                     rows="2"
-                    className="w-full px-4 py-3 rounded-lg bg-earth-50 dark:bg-nature-900/50 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-nature-50 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:border-nature-400 transition-colors resize-none" 
+                    className="w-full px-4 py-3 rounded-lg bg-earth-50 border border-earth-200 text-earth-900 placeholder:text-earth-400 focus:outline-none focus:border-nature-400 transition-colors resize-none" 
                   />
+                  <label className="flex items-center gap-2 text-sm text-earth-700 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={isPublic}
+                      onChange={(e) => setIsPublic(e.target.checked)}
+                      className="rounded border-earth-300 text-nature-600 focus:ring-nature-500"
+                    />
+                    Show my contribution on the public Community Wall
+                  </label>
                 </div>
 
-                <div className="flex items-start gap-3 mb-8 text-sm text-earth-600 dark:text-nature-300">
-                  <ShieldCheck className="w-5 h-5 text-nature-600 dark:text-nature-400 flex-shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 mb-8 text-sm text-earth-600">
+                  <ShieldCheck className="w-5 h-5 text-nature-600 flex-shrink-0 mt-0.5" />
                   <p>All donations are secure and encrypted. You will receive an 80G tax exemption receipt on your provided email address within 24 hours.</p>
                 </div>
 
@@ -241,8 +290,8 @@ const Donate = () => {
 
           <div className="lg:col-span-5 space-y-8">
             <AnimatedContent direction="left">
-              <div className="bg-nature-900 dark:bg-nature-950 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 dark:bg-white/5 rounded-full blur-2xl -mt-10 -mr-10"></div>
+              <div className="bg-nature-900 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden transition-colors duration-300">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mt-10 -mr-10"></div>
                 
                 <h3 className="font-serif text-2xl font-bold mb-6 relative z-10">Where Your Money Goes</h3>
                 
@@ -263,23 +312,23 @@ const Donate = () => {
             </AnimatedContent>
 
             <AnimatedContent direction="up" delay={0.2}>
-              <div className="glass-panel dark:bg-nature-900/60 p-6 rounded-2xl border dark:border-nature-700/50">
-                <h4 className="font-bold text-earth-900 dark:text-nature-50 mb-4 flex items-center gap-2 transition-colors duration-300">
-                  <Users className="w-5 h-5 text-nature-600 dark:text-nature-400" /> Recent Supporters
+              <div className="glass-panel p-6 rounded-2xl border">
+                <h4 className="font-bold text-earth-900 mb-4 flex items-center gap-2 transition-colors duration-300">
+                  <Users className="w-5 h-5 text-nature-600" /> Recent Supporters
                 </h4>
                 <div className="space-y-4 min-h-[160px]">
                   {supporters.length === 0 ? (
-                    <p className="text-sm text-earth-500 dark:text-nature-400 italic text-center py-6">
+                    <p className="text-sm text-earth-500 italic text-center py-6">
                       Be the first to donate today!
                     </p>
                   ) : (
                     supporters.slice(0, 3).map((donor, idx) => (
-                      <div key={idx} className="flex justify-between items-center pb-4 border-b border-earth-100 dark:border-nature-800 last:border-0 last:pb-0 transition-colors duration-300">
+                      <div key={idx} className="flex justify-between items-center pb-4 border-b border-earth-100 last:border-0 last:pb-0 transition-colors duration-300">
                         <div>
-                          <p className="font-semibold text-earth-800 dark:text-nature-100">{donor.name}</p>
-                          <p className="text-xs text-earth-500 dark:text-nature-400">{timeAgo(donor.date)}</p>
+                          <p className="font-semibold text-earth-800">{donor.name}</p>
+                          <p className="text-xs text-earth-500">{timeAgo(donor.date)}</p>
                         </div>
-                        <span className="font-bold text-nature-700 dark:text-nature-300">₹{donor.amount}</span>
+                        <span className="font-bold text-nature-700">₹{donor.amount}</span>
                       </div>
                     ))
                   )}
@@ -288,7 +337,7 @@ const Donate = () => {
                 {supporters.length > 0 && (
                   <button 
                     onClick={() => setIsLeaderboardOpen(true)}
-                    className="w-full mt-6 py-2 text-nature-600 dark:text-nature-400 font-bold hover:bg-nature-50 dark:hover:bg-nature-800 rounded-lg transition-colors flex items-center justify-center gap-1"
+                    className="w-full mt-6 py-2 text-nature-600 font-bold hover:bg-nature-50 rounded-lg transition-colors flex items-center justify-center gap-1"
                   >
                     View Community Leaderboard <ArrowRight className="w-4 h-4" />
                   </button>
@@ -315,34 +364,34 @@ const Donate = () => {
               exit={{ scale: 0.93, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-nature-900 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative"
+              className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative"
             >
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-nature-400 via-earth-400 to-nature-500" />
 
               <button
                 onClick={() => setIsLoginGateOpen(false)}
-                className="absolute top-4 right-4 text-earth-300 hover:text-earth-600 dark:text-nature-600 dark:hover:text-nature-300 transition-colors"
+                className="absolute top-4 right-4 text-earth-300 hover:text-earth-600 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="px-8 pt-10 pb-8 text-center">
-                <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-nature-100 to-earth-100 dark:from-nature-800 dark:to-nature-700 flex items-center justify-center mb-6 shadow-inner">
+                <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-nature-100 to-earth-100 flex items-center justify-center mb-6 shadow-inner">
                   <Heart className="w-10 h-10 text-nature-500" fill="currentColor" />
                 </div>
 
-                <h2 className="text-2xl font-serif font-bold text-earth-900 dark:text-nature-50 mb-2">
+                <h2 className="text-2xl font-serif font-bold text-earth-900 mb-2">
                   Sign in to Donate
                 </h2>
-                <p className="text-earth-500 dark:text-nature-400 text-sm mb-8 leading-relaxed">
+                <p className="text-earth-500 text-sm mb-8 leading-relaxed">
                   Please sign in with your Google account to complete your donation of{' '}
-                  <span className="font-bold text-nature-600 dark:text-nature-300">₹{amount}</span>.
+                  <span className="font-bold text-nature-600">₹{amount}</span>.
                   Your contribution helps us serve more lives.
                 </p>
 
                 <button
                   onClick={() => { setIsLoginGateOpen(false); loginWithGoogle(); }}
-                  className="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-semibold text-earth-800 dark:text-nature-100 bg-white dark:bg-nature-800 border-2 border-earth-200 dark:border-nature-600 hover:border-nature-400 dark:hover:border-nature-400 hover:shadow-md transition-all duration-200 group mb-3"
+                  className="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-semibold text-earth-800 bg-white border-2 border-earth-200 hover:border-nature-400 hover:shadow-md transition-all duration-200 group mb-3"
                 >
                   {/* Google SVG logo */}
                   <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
@@ -357,7 +406,7 @@ const Donate = () => {
 
                 <button
                   onClick={() => setIsLoginGateOpen(false)}
-                  className="w-full py-2.5 text-sm text-earth-400 dark:text-nature-500 hover:text-earth-600 dark:hover:text-nature-300 transition-colors"
+                  className="w-full py-2.5 text-sm text-earth-400 hover:text-earth-600 transition-colors"
                 >
                   Cancel
                 </button>
@@ -381,32 +430,35 @@ const Donate = () => {
               animate={{ scale: 1, y: 0 }} 
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-nature-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative"
+              className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative"
             >
               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-nature-400 via-nature-500 to-earth-400"></div>
               
               <button 
                 onClick={() => setIsSuccessOpen(false)}
-                className="absolute top-4 right-4 text-earth-400 hover:text-earth-600 dark:text-nature-500 dark:hover:text-nature-300"
+                className="absolute top-4 right-4 text-earth-400 hover:text-earth-600"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="p-8 text-center">
-                <div className="w-20 h-20 mx-auto bg-nature-100 dark:bg-nature-800 rounded-full flex items-center justify-center mb-6">
+                <div className="w-20 h-20 mx-auto bg-nature-100 rounded-full flex items-center justify-center mb-6">
                   <Heart className="w-10 h-10 text-nature-500 animate-pulse drop-shadow-[0_0_10px_rgba(74,103,65,0.5)]" fill="currentColor" />
                 </div>
                 
-                <h2 className="text-3xl font-serif font-bold text-earth-900 dark:text-nature-50 mb-2">Thank You!</h2>
+                <h2 className="text-3xl font-serif font-bold text-earth-900 mb-2">Thank You!</h2>
                 
-                <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-4 my-6 border border-nature-100 dark:border-nature-700/50">
-                  <p className="text-lg text-earth-800 dark:text-nature-200">
-                    <span className="font-bold text-nature-700 dark:text-nature-300">{latestDonation.name}</span> has generously donated<br/>
-                    <span className="font-bold text-2xl text-earth-900 dark:text-white mt-1 block">₹{latestDonation.amount}</span>
+                <div className="bg-nature-50 rounded-xl p-4 my-6 border border-nature-100">
+                  <p className="text-lg text-earth-800">
+                    <span className="font-bold text-nature-700">{latestDonation.name}</span> has generously donated<br/>
+                    <span className="font-bold text-2xl text-earth-900 mt-1 block">₹{latestDonation.amount?.toLocaleString('en-IN')}</span>
                   </p>
+                  {latestDonation.transactionId && (
+                    <p className="text-xs font-mono text-earth-500 mt-2">Ref: {latestDonation.transactionId}</p>
+                  )}
                 </div>
                 
-                <p className="text-earth-600 dark:text-nature-400 italic font-medium">
+                <p className="text-earth-600 italic font-medium">
                   "{latestDonation.message}"
                 </p>
                 
@@ -436,34 +488,36 @@ const Donate = () => {
               animate={{ y: 0, opacity: 1 }} 
               exit={{ y: 20, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-nature-900 rounded-2xl w-full max-w-lg max-h-[80vh] flex flex-col shadow-2xl"
+              className="bg-white rounded-2xl w-full max-w-lg max-h-[80vh] flex flex-col shadow-2xl"
             >
-              <div className="p-6 border-b border-earth-100 dark:border-nature-800 flex justify-between items-center">
-                <h2 className="font-serif text-2xl font-bold flex items-center gap-2 dark:text-nature-50">
+              <div className="p-6 border-b border-earth-100 flex justify-between items-center">
+                <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
                   <Users className="text-nature-600" /> Community Leaderboard
                 </h2>
-                <button onClick={() => setIsLeaderboardOpen(false)} className="text-earth-400 hover:text-earth-800 dark:hover:text-nature-200 p-1">
+                <button onClick={() => setIsLeaderboardOpen(false)} className="text-earth-400 hover:text-earth-800 p-1">
                   <X className="w-6 h-6" />
                 </button>
               </div>
               
               <div className="flex-1 overflow-y-auto p-6 space-y-4">
-                {supporters.map((donor, idx) => (
-                  <div key={idx} className="bg-earth-50 dark:bg-nature-800/50 rounded-xl p-4 flex justify-between items-center border border-earth-100 dark:border-nature-800">
+                {(leaderboard.length > 0 ? leaderboard : supporters).map((donor, idx) => (
+                  <div key={donor.id || idx} className="bg-earth-50 rounded-xl p-4 flex justify-between items-center border border-earth-100">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-nature-100 dark:bg-nature-700 text-nature-700 dark:text-nature-200 font-bold flex items-center justify-center text-lg">
-                        {donor.name.charAt(0).toUpperCase()}
+                      <div className="w-10 h-10 rounded-full bg-nature-100 text-nature-700 font-bold flex items-center justify-center text-sm flex-shrink-0">
+                        #{idx + 1}
                       </div>
                       <div>
-                        <p className="font-bold text-earth-900 dark:text-nature-100">{donor.name}</p>
-                        <p className="text-xs text-earth-500 dark:text-nature-400">{timeAgo(donor.date)}</p>
+                        <p className="font-bold text-earth-900">{donor.name}</p>
+                        <p className="text-xs text-earth-500">
+                          {donor.cause || 'Any'} · {timeAgo(donor.date)}
+                        </p>
                         {donor.message && (
-                          <p className="text-sm text-nature-600 dark:text-nature-400 mt-1 italic line-clamp-2">"{donor.message}"</p>
+                          <p className="text-sm text-nature-600 mt-1 italic line-clamp-2">"{donor.message}"</p>
                         )}
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-black text-lg text-earth-800 dark:text-nature-200">₹{donor.amount}</p>
+                      <p className="font-black text-lg text-earth-800">₹{donor.amount?.toLocaleString('en-IN')}</p>
                     </div>
                   </div>
                 ))}

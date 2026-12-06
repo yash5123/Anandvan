@@ -1,5 +1,8 @@
 const router = require('express').Router();
+const mongoose = require('mongoose');
 const Product = require('../models/Product');
+
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * GET /api/products
@@ -16,14 +19,14 @@ router.get('/', async (req, res, next) => {
       search,
       sort = '-createdAt',
       page = 1,
-      limit = 12,
+      limit = 24,
       madeBy,
     } = req.query;
 
     const filter = {};
 
-    if (category) filter.category = category;
-    if (fabric) filter.fabric = { $regex: fabric, $options: 'i' };
+    if (category && category !== 'All') filter.category = category;
+    if (fabric) filter.fabric = { $regex: escapeRegex(fabric), $options: 'i' };
     if (color) filter.colors = { $in: Array.isArray(color) ? color : [color] };
     if (madeBy) filter.madeBy = madeBy;
     if (minPrice || maxPrice) {
@@ -31,18 +34,21 @@ router.get('/', async (req, res, next) => {
       if (minPrice) filter.price.$gte = Number(minPrice);
       if (maxPrice) filter.price.$lte = Number(maxPrice);
     }
-    if (search) {
-      filter.$text = { $search: search };
+    if (search && search.trim()) {
+      const regex = { $regex: escapeRegex(search.trim()), $options: 'i' };
+      filter.$or = [{ name: regex }, { description: regex }, { fabric: regex }, { category: regex }];
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const pageNum = Math.max(1, Number(page) || 1);
+    const limitNum = Math.min(50, Math.max(1, Number(limit) || 24));
+    const skip = (pageNum - 1) * limitNum;
 
     const [products, total] = await Promise.all([
       Product.find(filter)
         .populate('madeBy', 'name slug craftSpecialty photos')
         .sort(sort)
         .skip(skip)
-        .limit(Number(limit))
+        .limit(limitNum)
         .lean(),
       Product.countDocuments(filter),
     ]);
@@ -51,10 +57,10 @@ router.get('/', async (req, res, next) => {
       success: true,
       data: products,
       pagination: {
-        page: Number(page),
-        limit: Number(limit),
+        page: pageNum,
+        limit: limitNum,
         total,
-        pages: Math.ceil(total / Number(limit)),
+        pages: Math.ceil(total / limitNum),
       },
     });
   } catch (error) {
@@ -99,11 +105,16 @@ router.get('/by-resident/:residentId', async (req, res, next) => {
 
 /**
  * GET /api/products/:slug
- * Get single product by slug
+ * Get single product by ObjectId or slug
  */
 router.get('/:slug', async (req, res, next) => {
   try {
-    const product = await Product.findOne({ slug: req.params.slug })
+    const identifier = req.params.slug;
+    const query = mongoose.Types.ObjectId.isValid(identifier)
+      ? { $or: [{ _id: identifier }, { slug: identifier }] }
+      : { slug: identifier };
+
+    const product = await Product.findOne(query)
       .populate('madeBy', 'name slug craftSpecialty bio photos')
       .lean();
 

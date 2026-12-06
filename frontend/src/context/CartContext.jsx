@@ -40,6 +40,13 @@ export const CartProvider = ({ children }) => {
   }, [isAuthenticated]);
 
   const addToCart = (product, quantity = 1) => {
+    const normalizedItem = {
+      id: product.id || product._id,
+      title: product.title || product.name || 'Artisan Product',
+      price: product.price,
+      image: product.image || product.images?.[0] || '/images/shop/saree.jpg',
+    };
+
     if (!isAuthenticated) {
       toast((t) => (
         <div className="flex flex-col gap-2">
@@ -47,7 +54,7 @@ export const CartProvider = ({ children }) => {
           <button 
             onClick={() => {
               toast.dismiss(t.id);
-              localStorage.setItem('pending_cart_item', JSON.stringify({ product, quantity }));
+              localStorage.setItem('pending_cart_item', JSON.stringify({ product: normalizedItem, quantity }));
               loginWithGoogle();
             }}
             className="bg-nature-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium w-full mt-1 hover:bg-nature-700 transition-colors"
@@ -60,19 +67,19 @@ export const CartProvider = ({ children }) => {
     }
     
     setCartItems(prevItems => {
-      const existingItem = prevItems.find(item => item.id === product.id);
+      const existingItem = prevItems.find(item => item.id === normalizedItem.id);
       
       if (existingItem) {
-        toast.success(`Updated quantity for ${product.title}`);
+        toast.success(`Updated quantity for ${normalizedItem.title}`);
         return prevItems.map(item =>
-          item.id === product.id
+          item.id === normalizedItem.id
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
       
-      toast.success(`Added ${product.title} to your cart`);
-      return [...prevItems, { ...product, quantity }];
+      toast.success(`Added ${normalizedItem.title} to your cart`);
+      return [...prevItems, { ...normalizedItem, quantity }];
     });
   };
 

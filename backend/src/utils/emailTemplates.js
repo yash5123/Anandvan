@@ -3,6 +3,8 @@
  * All templates use inline styles for maximum email client compatibility.
  */
 
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+
 const brandColors = {
   forestDark: '#0D2818',
   warmBrown: '#3B1F0A',
@@ -23,7 +25,7 @@ const baseLayout = (content) => `
     <!-- Logo -->
     <div style="text-align:center;margin-bottom:30px;">
       <h1 style="font-size:28px;color:${brandColors.gold};margin:0;">🌿 AnandVan</h1>
-      <p style="font-size:12px;color:rgba(245,239,224,0.6);margin:5px 0 0;">Agrotourism & Organic Farm Resort</p>
+      <p style="font-size:12px;color:rgba(245,239,224,0.6);margin:5px 0 0;">Maharogi Sewa Samiti · Artisan Community</p>
     </div>
     <!-- Content -->
     <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:30px;">
@@ -31,7 +33,7 @@ const baseLayout = (content) => `
     </div>
     <!-- Footer -->
     <div style="text-align:center;margin-top:30px;font-size:12px;color:rgba(245,239,224,0.4);">
-      <p>AnandVan Agrotourism & Organic Farm Resort, Nagpur, Maharashtra</p>
+      <p>Anandwan, Tal. Warora, Dist. Chandrapur, Maharashtra 442914</p>
       <p>Crafted with purpose. Worn with pride.</p>
     </div>
   </div>
@@ -49,7 +51,7 @@ const welcomeEmail = (userName) => ({
     <p style="line-height:1.6;">Welcome to the AnandVan community. We're so glad you're here.</p>
     <p style="line-height:1.6;">AnandVan is a living community of extraordinary individuals who craft beauty from the earth. Every handmade garment you purchase directly supports our residents' healthcare, nutrition, and dignified living.</p>
     <div style="text-align:center;margin:25px 0;">
-      <a href="${process.env.FRONTEND_URL}/shop" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Explore Our Collection</a>
+      <a href="${FRONTEND_URL}/shop" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Explore Our Collection</a>
     </div>
     <p style="line-height:1.6;font-size:14px;color:rgba(245,239,224,0.7);">Have questions? Simply reply to this email - we'd love to hear from you.</p>
   `),
@@ -63,7 +65,7 @@ const orderConfirmationEmail = (order, userName) => {
     .map(
       (item) => `
     <tr>
-      <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.1);">${item.product?.name || 'Product'}</td>
+      <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.1);">${item.product?.name || item.productName || 'Product'}</td>
       <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.1);text-align:center;">${item.quantity}</td>
       <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.1);text-align:right;">₹${item.price.toLocaleString('en-IN')}</td>
     </tr>
@@ -71,8 +73,12 @@ const orderConfirmationEmail = (order, userName) => {
     )
     .join('');
 
+  const orderLabel = order.orderNumber
+    ? String(order.orderNumber).padStart(4, '0')
+    : order._id.toString().slice(-8).toUpperCase();
+
   return {
-    subject: `Order Confirmed - #${order._id.toString().slice(-8).toUpperCase()} ✨`,
+    subject: `Order Confirmed - #${orderLabel} ✨`,
     html: baseLayout(`
       <h2 style="color:${brandColors.gold};margin-top:0;">Thank you, ${userName}!</h2>
       <p style="line-height:1.6;">Your order has been confirmed and is being prepared with love by our artisans.</p>
@@ -96,7 +102,7 @@ const orderConfirmationEmail = (order, userName) => {
       </div>
       
       <div style="text-align:center;margin:25px 0;">
-        <a href="${process.env.FRONTEND_URL}/dashboard" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Track Your Order</a>
+        <a href="${FRONTEND_URL}/dashboard" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Track Your Order</a>
       </div>
     `),
   };
@@ -119,7 +125,7 @@ const donationThankYouEmail = (donorName, amount, cause) => ({
     <p style="line-height:1.6;">Your 80G tax exemption receipt is attached to this email. You can also download it from your dashboard at any time.</p>
     
     <div style="text-align:center;margin:25px 0;">
-      <a href="${process.env.FRONTEND_URL}/community" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Meet Our Community</a>
+      <a href="${FRONTEND_URL}/community" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">Meet Our Community</a>
     </div>
   `),
 });
@@ -142,7 +148,7 @@ const shippingUpdateEmail = (userName, orderId, status) => {
       <p style="line-height:1.6;">Hi ${userName},</p>
       <p style="line-height:1.6;">${statusMessages[status] || `Your order status has been updated to: ${status}`}</p>
       <div style="text-align:center;margin:25px 0;">
-        <a href="${process.env.FRONTEND_URL}/dashboard" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">View Order Details</a>
+        <a href="${FRONTEND_URL}/dashboard" style="display:inline-block;padding:12px 30px;background:${brandColors.gold};color:${brandColors.bgDark};text-decoration:none;border-radius:8px;font-weight:bold;">View Order Details</a>
       </div>
     `),
   };

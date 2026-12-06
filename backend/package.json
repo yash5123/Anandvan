@@ -1,7 +1,7 @@
 {
   "name": "anandvan-backend",
   "version": "1.0.0",
-  "description": "Backend API for AnandVan Agrotourism & Organic Farm Resort",
+  "description": "Backend API for AnandVan — Maharogi Sewa Samiti artisan community and donation platform",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

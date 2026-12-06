@@ -19,7 +19,7 @@ const Pillars = () => {
     {
       title: "Community First",
       icon: <HeartHandshake className="w-8 h-8 text-nature-600" />,
-      desc: "More than a resort, AnandVan is a family. Your support directly funds healthcare, housing, and education."
+      desc: "More than a workshop, AnandVan is a family. Your support directly funds healthcare, housing, and education."
     }
   ];
 

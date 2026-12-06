@@ -13,48 +13,12 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-// Single image upload
-const uploadSingle = multer({
-  storage,
-  fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
-}).single('image');
-
 // Multiple images upload (max 5)
 const uploadMultiple = multer({
   storage,
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 },
 }).array('images', 5);
-
-/**
- * Middleware: Upload single image to Cloudinary
- * Attaches result to req.cloudinaryResult
- */
-const handleSingleUpload = (folder) => {
-  return async (req, res, next) => {
-    uploadSingle(req, res, async (err) => {
-      if (err) {
-        if (err instanceof multer.MulterError) {
-          return res.status(400).json({ success: false, message: `Upload error: ${err.message}` });
-        }
-        return res.status(400).json({ success: false, message: err.message });
-      }
-
-      if (!req.file) {
-        return next(); // No file uploaded, continue
-      }
-
-      try {
-        const result = await uploadToCloudinary(req.file.buffer, `anandvan/${folder}`);
-        req.cloudinaryResult = result;
-        next();
-      } catch (uploadErr) {
-        return res.status(500).json({ success: false, message: 'Image upload failed.' });
-      }
-    });
-  };
-};
 
 /**
  * Middleware: Upload multiple images to Cloudinary
@@ -81,11 +45,11 @@ const handleMultipleUpload = (folder) => {
         );
         req.cloudinaryResults = await Promise.all(uploadPromises);
         next();
-      } catch (uploadErr) {
+      } catch {
         return res.status(500).json({ success: false, message: 'Image upload failed.' });
       }
     });
   };
 };
 
-module.exports = { handleSingleUpload, handleMultipleUpload };
+module.exports = { handleMultipleUpload };

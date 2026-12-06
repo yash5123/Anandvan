@@ -43,6 +43,14 @@ const userSchema = new mongoose.Schema(
         ref: 'Product',
       },
     ],
+    authCodeHash: {
+      type: String,
+      select: false,
+    },
+    authCodeExpires: {
+      type: Date,
+      select: false,
+    },
   },
   {
     timestamps: true,

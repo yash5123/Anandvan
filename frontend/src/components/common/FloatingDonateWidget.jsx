@@ -14,7 +14,7 @@ const FloatingDonateWidget = () => {
     >
       <Link to="/donate">
         <motion.div 
-          className="bg-white/80 dark:bg-nature-950/80 backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.1)] border border-white/40 dark:border-white/10 rounded-full flex items-center p-2 cursor-pointer overflow-hidden group hover:shadow-[0_8px_32px_rgba(74,222,128,0.3)] transition-shadow duration-300"
+          className="bg-white/80 backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.1)] border border-white/40 rounded-full flex items-center p-2 cursor-pointer overflow-hidden group hover:shadow-[0_8px_32px_rgba(74,222,128,0.3)] transition-shadow duration-300"
           animate={{
             width: isHovered ? "auto" : "56px",
           }}
@@ -40,10 +40,10 @@ const FloatingDonateWidget = () => {
                 className="overflow-hidden whitespace-nowrap pl-3 pr-4"
               >
                 <div className="flex flex-col">
-                  <span className="font-bold text-sm text-nature-700 dark:text-nature-400 uppercase tracking-wider leading-none">
+                  <span className="font-bold text-sm text-nature-700 uppercase tracking-wider leading-none">
                     Support
                   </span>
-                  <span className="font-serif font-bold text-earth-900 dark:text-white leading-tight">
+                  <span className="font-serif font-bold text-earth-900 leading-tight">
                     Anandwan
                   </span>
                 </div>

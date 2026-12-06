@@ -1,95 +1,42 @@
-import React, { useState } from 'react';
-import { Search } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Search, AlertCircle, RefreshCw } from 'lucide-react';
 import ProductCard from '../components/common/ProductCard';
+import { useProducts } from '../hooks/useProducts';
 
-// Placeholder data - replace with API fetch later
-const mockProducts = [
-  {
-    _id: '1',
-    title: "Handwoven Cotton Saree",
-    price: 3500,
-    images: ["/images/shop/saree.jpg"],
-    category: "Clothing",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '2',
-    title: "Khadi Cotton Kurta",
-    price: 1800,
-    images: ["/images/shop/kurta.jpg"],
-    category: "Clothing",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '3',
-    title: "Indigo Handloom Dupatta",
-    price: 950,
-    images: ["/images/shop/dupatta.jpg"],
-    category: "Clothing",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '4',
-    title: "Organic Cotton Stole",
-    price: 750,
-    images: ["/images/shop/stole.jpg"],
-    category: "Accessories",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '5',
-    title: "Woven Cotton Bedcover",
-    price: 2400,
-    images: ["/images/shop/Bedcover.jpg"],
-    category: "Home",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '6',
-    title: "Artisan Cotton Bag",
-    price: 650,
-    images: ["/images/shop/bag.jpg"],
-    category: "Accessories",
-    maker: { name: "AnandVan Weavers" }
-  },
-  {
-    _id: '7',
-    title: "Swan and Flowers Painting",
-    price: 1200,
-    images: ["/images/shop/cloth_paint_1.jpg"],
-    category: "Cloth Painting",
-    maker: { name: "AnandVan Artisans" }
-  },
-  {
-    _id: '8',
-    title: "Plumeria Flower Painting",
-    price: 900,
-    images: ["/images/shop/cloth_paint_2.jpg"],
-    category: "Cloth Painting",
-    maker: { name: "AnandVan Artisans" }
-  }
+const categories = [
+  'All',
+  'Sarees',
+  'Kurtas & Kurtis',
+  'Shawls & Dupattas',
+  "Kids' Wear",
+  'Accessories',
+  'Home',
+  'Cloth Painting',
 ];
 
-const categories = ["All", "Clothing", "Home", "Accessories", "Cloth Painting"];
-
 const Shop = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  const filteredProducts = mockProducts.filter(p => {
-    const matchCategory = activeCategory === "All" || p.category === activeCategory;
-    const matchSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchCategory && matchSearch;
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchInput), 250);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const { products, loading, error, refetch } = useProducts({
+    category: activeCategory,
+    search: debouncedSearch,
   });
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-earth-50 dark:bg-nature-900 transition-colors duration-300">
+    <div className="pt-24 pb-20 min-h-screen bg-earth-50 transition-colors duration-300">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="relative rounded-3xl overflow-hidden glass-panel shadow-sm border border-earth-200 dark:border-nature-700/50 flex flex-col md:flex-row bg-white/60 dark:bg-nature-800/60">
+        <div className="relative rounded-3xl overflow-hidden glass-panel shadow-sm border border-earth-200 flex flex-col md:flex-row bg-white/60">
           <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center text-center md:text-left">
-            <h1 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl mb-4 tracking-tight text-earth-900 dark:text-nature-50">Artisan Shop</h1>
-            <p className="text-lg md:text-xl text-earth-600 dark:text-earth-300">
+            <h1 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl mb-4 tracking-tight text-earth-900">Artisan Shop</h1>
+            <p className="text-lg md:text-xl text-earth-600">
               Every piece tells a story of an unbroken spirit. Shop our premium, handcrafted, and organic goods.
             </p>
           </div>
@@ -112,10 +59,10 @@ const Shop = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-full whitespace-nowrap transition-all font-medium ${
+                className={`px-5 py-2 rounded-full whitespace-nowrap transition-all font-medium text-sm ${
                   activeCategory === cat 
-                    ? 'bg-nature-600 dark:bg-nature-500 text-white shadow-md transform -translate-y-0.5' 
-                    : 'bg-white dark:bg-nature-800 text-earth-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 border border-transparent dark:border-nature-700/50'
+                    ? 'bg-nature-600 text-white shadow-md transform -translate-y-0.5' 
+                    : 'bg-white text-earth-600 hover:bg-nature-50'
                 }`}
               >
                 {cat}
@@ -125,34 +72,56 @@ const Shop = () => {
 
           <div className="flex w-full md:w-auto gap-4">
             <div className="relative w-full md:w-64">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400 dark:text-nature-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-earth-400" />
               <input 
                 type="text" 
                 placeholder="Search products..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-full bg-white dark:bg-nature-800 border border-earth-200 dark:border-nature-700 text-earth-900 dark:text-earth-100 placeholder:text-earth-400 dark:placeholder:text-nature-500 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-earth-200 text-earth-900 placeholder:text-earth-400 focus:outline-none focus:ring-2 focus:ring-nature-500 focus:border-transparent transition-all"
               />
             </div>
           </div>
         </div>
 
-        {filteredProducts.length > 0 ? (
+        {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProducts.map(product => (
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div key={idx} className="rounded-2xl bg-white/70 p-4 border border-earth-100 animate-pulse space-y-4">
+                <div className="w-full aspect-square bg-earth-200/70 rounded-xl" />
+                <div className="h-5 bg-earth-200/70 rounded w-3/4" />
+                <div className="h-4 bg-earth-200/60 rounded w-1/2" />
+                <div className="h-10 bg-earth-200/70 rounded-xl" />
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div className="text-center py-20 bg-white rounded-3xl glass-panel">
+            <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
+            <h3 className="text-2xl font-serif text-earth-800 mb-2">Unable to load products</h3>
+            <p className="text-earth-500 mb-6">{error}</p>
+            <button onClick={refetch} className="btn-outline inline-flex items-center gap-2">
+              <RefreshCw className="w-4 h-4" /> Retry
+            </button>
+          </div>
+        ) : products.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {products.map(product => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white dark:bg-nature-800/80 rounded-3xl glass-panel transition-colors duration-300">
-            <h3 className="text-2xl font-serif text-earth-800 dark:text-nature-100 mb-2">No products found</h3>
-            <p className="text-earth-500 dark:text-nature-400">Try adjusting your filters or search query.</p>
-            <button 
-              onClick={() => { setActiveCategory("All"); setSearchQuery(""); }}
-              className="mt-6 btn-outline"
-            >
-              Clear Filters
-            </button>
+          <div className="text-center py-20 bg-white rounded-3xl glass-panel">
+            <h3 className="text-2xl font-serif text-earth-800 mb-2">No products found</h3>
+            <p className="text-earth-500">Try adjusting your filters or search query.</p>
+            {(activeCategory !== 'All' || searchInput) && (
+              <button 
+                onClick={() => { setActiveCategory('All'); setSearchInput(''); }}
+                className="mt-6 btn-outline"
+              >
+                Clear Filters
+              </button>
+            )}
           </div>
         )}
 

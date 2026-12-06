@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const mongoose = require('mongoose');
 const { requireAuth } = require('../middleware/auth');
 const { validate, profileUpdateSchema } = require('../utils/validators');
 const Order = require('../models/Order');
@@ -104,6 +105,9 @@ router.get('/me/wishlist', async (req, res, next) => {
 router.put('/me/wishlist/:productId', async (req, res, next) => {
   try {
     const { productId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(productId)) {
+      return res.status(400).json({ success: false, message: 'Invalid product ID.' });
+    }
 
     // Verify product exists
     const product = await Product.findById(productId);
@@ -112,16 +116,16 @@ router.put('/me/wishlist/:productId', async (req, res, next) => {
     }
 
     const user = await User.findById(req.user._id);
-    const index = user.wishlist.indexOf(productId);
+    const exists = user.wishlist.some((id) => id.toString() === productId);
 
-    if (index > -1) {
+    if (exists) {
       // Remove from wishlist
-      user.wishlist.splice(index, 1);
+      user.wishlist = user.wishlist.filter((id) => id.toString() !== productId);
       await user.save();
       res.json({ success: true, message: 'Removed from wishlist.', inWishlist: false });
     } else {
       // Add to wishlist
-      user.wishlist.push(productId);
+      user.wishlist.push(product._id);
       await user.save();
       res.json({ success: true, message: 'Added to wishlist.', inWishlist: true });
     }

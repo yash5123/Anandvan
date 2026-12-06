@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const slugify = require('slugify');
+const { createUniqueSlug } = require('../utils/slugify');
 
 const residentSchema = new mongoose.Schema(
   {
@@ -59,24 +59,10 @@ residentSchema.virtual('products', {
   foreignField: 'madeBy',
 });
 
-// Auto-generate slug before save
-residentSchema.pre('save', function (next) {
-  if (this.isModified('name') || !this.slug) {
-    this.slug = slugify(this.name, { lower: true, strict: true });
-  }
-  next();
-});
-
-// Ensure slug uniqueness
+// Auto-generate unique slug when name changes or slug is missing
 residentSchema.pre('save', async function (next) {
-  if (this.isModified('slug') || this.isNew) {
-    const existingSlug = await this.constructor.findOne({
-      slug: this.slug,
-      _id: { $ne: this._id },
-    });
-    if (existingSlug) {
-      this.slug = `${this.slug}-${Date.now().toString(36)}`;
-    }
+  if (this.isModified('name') || !this.slug) {
+    this.slug = await createUniqueSlug(this.name, this.constructor, this._id);
   }
   next();
 });

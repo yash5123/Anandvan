@@ -2,7 +2,7 @@
  * Seed script for AnandVan database
  * Run with: npm run seed
  *
- * Seeds: 10 residents, 15 products, 20 gallery images, 5 sample donations
+ * Seeds: 10 residents, 18 products, 20 gallery images, 5 sample donations
  */
 
 require('dotenv').config();
@@ -129,7 +129,7 @@ const productTemplates = [
     fabric: 'Handloom Silk Cotton',
     colors: ['Maroon', 'Gold'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1610030469668-74e476850e74?w=600'],
+    images: ['/images/shop/saree.jpg'],
     madeByIndex: 0, // Kamla Bai
     stock: 3,
     featured: true,
@@ -207,7 +207,7 @@ const productTemplates = [
     fabric: 'Mulmul Cotton',
     colors: ['Marigold', 'Brown'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1610030469668-74e476850e74?w=600'],
+    images: ['/images/shop/dupatta.jpg'],
     madeByIndex: 5, // Ganesh
     stock: 15,
     featured: false,
@@ -272,7 +272,7 @@ const productTemplates = [
     fabric: 'Canvas & Cotton',
     colors: ['Natural', 'Red'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1544816155-12df9643f363?w=600'],
+    images: ['/images/shop/bag.jpg'],
     madeByIndex: 6,
     stock: 10,
     featured: false,
@@ -285,7 +285,7 @@ const productTemplates = [
     fabric: 'Cotton',
     colors: ['Earth Brown', 'Cream'],
     sizes: ['Free Size'],
-    images: ['https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600'],
+    images: ['/images/shop/stole.jpg'],
     madeByIndex: 0,
     stock: 18,
     featured: false,
@@ -311,9 +311,48 @@ const productTemplates = [
     fabric: 'Organic Cotton',
     colors: ['White', 'Pastel Blue'],
     sizes: ['S', 'M', 'L', 'XL'],
-    images: ['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600'],
+    images: ['/images/shop/kurta.jpg'],
     madeByIndex: 7, // Baburao
     stock: 10,
+    featured: false,
+  },
+  {
+    name: 'Woven Cotton Bedcover',
+    description: 'Generously sized handwoven cotton bedcover crafted on traditional wooden looms at AnandVan with breathable organic yarn.',
+    price: 2400,
+    category: 'Home',
+    fabric: 'Organic Cotton',
+    colors: ['Natural', 'Terracotta'],
+    sizes: ['Queen', 'King'],
+    images: ['/images/shop/Bedcover.jpg'],
+    madeByIndex: 0,
+    stock: 6,
+    featured: true,
+  },
+  {
+    name: 'Swan and Flowers Cloth Painting',
+    description: 'Original hand-painted cloth artwork depicting swans amidst blooming lotuses, created with natural pigments by AnandVan artists.',
+    price: 1200,
+    category: 'Cloth Painting',
+    fabric: 'Handspun Cotton Canvas',
+    colors: ['Ivory', 'Emerald', 'Gold'],
+    sizes: ['18 x 24 in'],
+    images: ['/images/shop/cloth_paint_1.jpg'],
+    madeByIndex: 4, // Priya Meshram
+    stock: 4,
+    featured: false,
+  },
+  {
+    name: 'Plumeria Flower Cloth Painting',
+    description: 'Delicate botanical cloth painting featuring plumeria blossoms on handloom cotton, framed ready for wall display.',
+    price: 900,
+    category: 'Cloth Painting',
+    fabric: 'Handspun Cotton Canvas',
+    colors: ['Cream', 'Coral'],
+    sizes: ['12 x 16 in'],
+    images: ['/images/shop/cloth_paint_2.jpg'],
+    madeByIndex: 4, // Priya Meshram
+    stock: 5,
     featured: false,
   },
 ];
