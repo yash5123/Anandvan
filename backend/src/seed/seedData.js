@@ -2,7 +2,7 @@
  * Seed script for AnandVan database
  * Run with: npm run seed
  *
- * Seeds: 10 residents, 18 products, 20 gallery images, 5 sample donations
+ * Seeds: 10 residents, 10 products, 20 gallery images, 5 sample donations
  */
 
 require('dotenv').config();
@@ -14,6 +14,7 @@ const Product = require('../models/Product');
 const Gallery = require('../models/Gallery');
 const Donation = require('../models/Donation');
 const Counter = require('../models/Counter');
+const User = require('../models/User');
 
 //  Resident Data 
 const residents = [
@@ -119,8 +120,19 @@ const residents = [
   },
 ];
 
-//  Product Data 
+//  Product Data (10 products, each with a unique image)
 // Products will be created after residents so we can link madeBy
+const DUPLICATE_SEEDED_PRODUCT_NAMES = [
+  'Indigo Dreams Cotton Saree',
+  'Sunset Merino Wool Shawl',
+  'Mirror Work Anarkali Kurti',
+  'Embroidered A-Line Kurti',
+  'Kutch Mirror Dupatta',
+  'Little Pearl Kids Kurta Set',
+  'Handcrafted Leather Belt',
+  'Natural Dye Silk Scarf',
+];
+
 const productTemplates = [
   {
     name: 'Golden Sunrise Paithani Saree',
@@ -136,19 +148,6 @@ const productTemplates = [
     featured: true,
   },
   {
-    name: 'Indigo Dreams Cotton Saree',
-    description: 'A naturally dyed cotton saree in deep indigo with hand-block-printed paisley borders. The indigo is extracted from natural plants grown on the AnandVan farm.',
-    price: 2800,
-    category: 'Sarees',
-    fabric: 'Organic Cotton',
-    colors: ['Indigo', 'White'],
-    sizes: ['Free Size'],
-    images: ['/images/shop/saree.jpg'],
-    madeByIndex: 0,
-    stock: 5,
-    featured: false,
-  },
-  {
     name: 'Forest Whisper Pashmina Shawl',
     description: 'A luxuriously soft pashmina shawl in forest green with hand-embroidered floral borders. Woven entirely by touch, each piece is unique - no two shawls are identical.',
     price: 3200,
@@ -159,45 +158,6 @@ const productTemplates = [
     images: ['https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600'],
     madeByIndex: 1, // Ramkumar
     stock: 4,
-    featured: false,
-  },
-  {
-    name: 'Sunset Merino Wool Shawl',
-    description: 'Warm merino wool shawl in sunset orange tones with hand-woven geometric patterns. Perfect for winter evenings. Naturally dyed with marigold and turmeric extracts.',
-    price: 2500,
-    category: 'Shawls & Dupattas',
-    fabric: 'Merino Wool',
-    colors: ['Orange', 'Rust'],
-    sizes: ['Free Size'],
-    images: ['/images/shop/stole.jpg'],
-    madeByIndex: 1,
-    stock: 6,
-    featured: false,
-  },
-  {
-    name: 'Mirror Work Anarkali Kurti',
-    description: 'A stunning hand-embroidered Anarkali kurti with intricate mirror work on the yoke and sleeves. Made with organic cotton and naturally dyed in deep teal.',
-    price: 1800,
-    category: 'Kurtas & Kurtis',
-    fabric: 'Organic Cotton',
-    colors: ['Teal', 'Silver'],
-    sizes: ['S', 'M', 'L', 'XL'],
-    images: ['/images/shop/kurta.jpg'],
-    madeByIndex: 2, // Sunita
-    stock: 8,
-    featured: false,
-  },
-  {
-    name: 'Embroidered A-Line Kurti',
-    description: 'Elegant A-line kurti with delicate thread embroidery along the neckline and hem. Comfortable enough for daily wear, beautiful enough for special occasions.',
-    price: 1200,
-    category: 'Kurtas & Kurtis',
-    fabric: 'Cotton Blend',
-    colors: ['Ivory', 'Gold'],
-    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    images: ['/images/shop/kurta.jpg'],
-    madeByIndex: 2,
-    stock: 12,
     featured: false,
   },
   {
@@ -214,32 +174,6 @@ const productTemplates = [
     featured: true,
   },
   {
-    name: 'Kutch Mirror Dupatta',
-    description: 'A vibrant dupatta adorned with Kutch-style mirror embroidery in traditional Rajasthani colors. Each mirror is hand-stitched with colored thread framework.',
-    price: 1500,
-    category: 'Shawls & Dupattas',
-    fabric: 'Georgette',
-    colors: ['Red', 'Blue', 'Green'],
-    sizes: ['Free Size'],
-    images: ['/images/shop/dupatta.jpg'],
-    madeByIndex: 6, // Lakshmi
-    stock: 7,
-    featured: false,
-  },
-  {
-    name: 'Little Pearl Kids Kurta Set',
-    description: 'Adorable hand-embroidered kurta set for kids (3-8 years). Soft organic cotton with delicate pearl button details and tiny mirror work accents.',
-    price: 900,
-    category: "Kids' Wear",
-    fabric: 'Organic Cotton',
-    colors: ['Light Blue', 'White'],
-    sizes: ['3-4Y', '5-6Y', '7-8Y'],
-    images: ['/images/shop/kurta.jpg'],
-    madeByIndex: 2,
-    stock: 10,
-    featured: false,
-  },
-  {
     name: 'Rainbow Bloom Kids Frock',
     description: 'A cheerful hand-block-printed cotton frock for girls with rainbow-colored floral prints. Naturally dyed and super soft on young skin.',
     price: 750,
@@ -250,19 +184,6 @@ const productTemplates = [
     images: ['https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600'],
     madeByIndex: 5,
     stock: 8,
-    featured: false,
-  },
-  {
-    name: 'Handcrafted Leather Belt',
-    description: 'A premium handcrafted leather belt with hand-tooled traditional motifs. Made from ethically sourced vegetable-tanned leather.',
-    price: 650,
-    category: 'Accessories',
-    fabric: 'Genuine Leather',
-    colors: ['Brown', 'Tan'],
-    sizes: ['S', 'M', 'L'],
-    images: ['/images/shop/stole.jpg'],
-    madeByIndex: 9, // Vikram
-    stock: 20,
     featured: false,
   },
   {
@@ -289,19 +210,6 @@ const productTemplates = [
     images: ['/images/shop/stole.jpg'],
     madeByIndex: 0,
     stock: 18,
-    featured: false,
-  },
-  {
-    name: 'Natural Dye Silk Scarf',
-    description: 'A luxurious silk scarf dyed with natural plant extracts - turmeric yellow with indigo accents. Each scarf has unique color variations making it one-of-a-kind.',
-    price: 1400,
-    category: 'Accessories',
-    fabric: 'Pure Silk',
-    colors: ['Yellow', 'Indigo'],
-    sizes: ['Free Size'],
-    images: ['/images/shop/stole.jpg'],
-    madeByIndex: 3, // Mohan Lal
-    stock: 5,
     featured: false,
   },
   {
@@ -391,7 +299,7 @@ const sampleDonations = [
   { guestDonor: { name: 'Vikash Kumar', email: 'vikash.k@example.com' }, amount: 500, cause: 'Healthcare', isPublic: false, message: '' },
 ];
 
-const CATALOG_SEED_VERSION = 3;
+const CATALOG_SEED_VERSION = 4;
 
 /**
  * Idempotent one-time catalog sync for auto-deploys (Render).
@@ -405,6 +313,19 @@ const syncCatalogData = async () => {
   }
 
   console.log('   Catalog Data  : Syncing default residents & products...');
+
+  // Remove previously seeded duplicate-image products and clean stale wishlist refs
+  const duplicateProducts = await Product.find({ name: { $in: DUPLICATE_SEEDED_PRODUCT_NAMES } })
+    .select('_id')
+    .lean();
+  if (duplicateProducts.length > 0) {
+    const dupIds = duplicateProducts.map((d) => d._id);
+    await Promise.all([
+      Product.deleteMany({ _id: { $in: dupIds } }),
+      User.updateMany({}, { $pull: { wishlist: { $in: dupIds } } }),
+    ]);
+  }
+
   const residentDocs = [];
   for (const r of residents) {
     let doc = await Resident.findOne({ name: r.name });
