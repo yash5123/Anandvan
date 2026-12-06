@@ -234,9 +234,8 @@ Create `backend/.env` with the required variables:
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | For uploads | Cloudinary credentials for `/api/admin/*` image uploads |
 | `SMTP_EMAIL`, `SMTP_PASSWORD` | For emails | Gmail SMTP credentials for welcome, order, shipping, and donation receipt emails |
 
-Seed sample residents, products, gallery items, and donations (the `Village` record auto-seeds on server boot), then start the API:
+Default village, resident, product, and gallery data auto-syncs safely on server boot; to reset sample data manually, run `npm run seed`. Start the API:
 ```bash
-npm run seed
 npm run dev
 ```
 

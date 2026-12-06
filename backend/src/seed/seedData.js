@@ -13,6 +13,7 @@ const Resident = require('../models/Resident');
 const Product = require('../models/Product');
 const Gallery = require('../models/Gallery');
 const Donation = require('../models/Donation');
+const Counter = require('../models/Counter');
 
 //  Resident Data 
 const residents = [
@@ -390,7 +391,72 @@ const sampleDonations = [
   { guestDonor: { name: 'Vikash Kumar', email: 'vikash.k@example.com' }, amount: 500, cause: 'Healthcare', isPublic: false, message: '' },
 ];
 
-//  Seed Function 
+const CATALOG_SEED_VERSION = 2;
+
+/**
+ * Idempotent one-time catalog sync for auto-deploys (Render).
+ * Runs when catalogSeedVersion < CATALOG_SEED_VERSION without wiping user/admin data.
+ */
+const syncCatalogData = async () => {
+  const versionDoc = await Counter.findById('catalogSeedVersion').lean();
+  if (versionDoc && versionDoc.seq >= CATALOG_SEED_VERSION) {
+    console.log('   Catalog Data  : Synced ✓');
+    return;
+  }
+
+  console.log('   Catalog Data  : Syncing default residents & products...');
+  const residentDocs = [];
+  for (const r of residents) {
+    let doc = await Resident.findOne({ name: r.name });
+    if (!doc) {
+      doc = await Resident.create(r);
+    } else if (!doc.slug) {
+      await doc.save();
+    }
+    residentDocs.push(doc);
+  }
+
+  for (const p of productTemplates) {
+    const { madeByIndex, ...productData } = p;
+    const existing = await Product.findOne({ name: productData.name });
+
+    if (!existing) {
+      await Product.create({
+        ...productData,
+        madeBy: residentDocs[madeByIndex]._id,
+      });
+    } else {
+      let changed = false;
+      if (
+        productData.images[0]?.startsWith('/images/shop/') &&
+        (!existing.images?.length || existing.images[0].startsWith('https://images.unsplash.com'))
+      ) {
+        existing.images = productData.images;
+        changed = true;
+      }
+      if (!existing.slug || changed) {
+        await existing.save();
+      }
+    }
+  }
+
+  if ((await Gallery.countDocuments()) === 0) {
+    await Gallery.insertMany(galleryImages);
+  }
+
+  if ((await Donation.countDocuments()) === 0) {
+    await Donation.insertMany(sampleDonations);
+  }
+
+  await Counter.findByIdAndUpdate(
+    'catalogSeedVersion',
+    { $set: { seq: CATALOG_SEED_VERSION } },
+    { upsert: true }
+  );
+  console.log('   Catalog Data  : Synced ✓');
+};
+
+//  Seed Function (manual full reset via `npm run seed`)
 const seedDB = async () => {
   try {
     await connectDB();
@@ -405,18 +471,23 @@ const seedDB = async () => {
       Donation.deleteMany({}),
     ]);
 
-    // Seed residents
+    // Seed residents one by one so slug pre-save hooks run
     console.log('👥 Seeding residents...');
-    const createdResidents = await Resident.insertMany(residents);
+    const createdResidents = [];
+    for (const r of residents) {
+      createdResidents.push(await Resident.create(r));
+    }
     console.log(`   ✓ ${createdResidents.length} residents created`);
 
-    // Seed products (linking to residents)
+    // Seed products one by one so slug pre-save hooks run
     console.log('🧵 Seeding products...');
-    const products = productTemplates.map((p) => {
+    const createdProducts = [];
+    for (const p of productTemplates) {
       const { madeByIndex, ...productData } = p;
-      return { ...productData, madeBy: createdResidents[madeByIndex]._id };
-    });
-    const createdProducts = await Product.insertMany(products);
+      createdProducts.push(
+        await Product.create({ ...productData, madeBy: createdResidents[madeByIndex]._id })
+      );
+    }
     console.log(`   ✓ ${createdProducts.length} products created`);
 
     // Seed gallery
@@ -428,6 +499,12 @@ const seedDB = async () => {
     console.log('💛 Seeding sample donations...');
     const createdDonations = await Donation.insertMany(sampleDonations);
     console.log(`   ✓ ${createdDonations.length} donations created`);
+
+    await Counter.findByIdAndUpdate(
+      'catalogSeedVersion',
+      { $set: { seq: CATALOG_SEED_VERSION } },
+      { upsert: true }
+    );
 
     console.log('\n✅ Seed complete!\n');
     console.log('Summary:');
@@ -445,4 +522,8 @@ const seedDB = async () => {
   }
 };
 
-seedDB();
+if (require.main === module) {
+  seedDB();
+}
+
+module.exports = { syncCatalogData };

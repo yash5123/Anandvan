@@ -3,6 +3,7 @@ require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');
 const Village = require('./models/Village');
+const { syncCatalogData } = require('./seed/seedData');
 
 const PORT = process.env.PORT || 5000;
 
@@ -92,6 +93,7 @@ const startServer = async () => {
   try {
     await connectDB();
     await autoSeedVillage();
+    await syncCatalogData();
     app.listen(PORT, () => {
       console.log(`\n🌿 AnandVan API Server`);
       console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`);
